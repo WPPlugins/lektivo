@@ -1,0 +1,1457 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Lektivo 1.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lektivo\n"
+"POT-Creation-Date: 2026-10-12T17:19:27+00:00\n"
+"PO-Revision-Date: 2026-10-08 07:20+0000\n"
+"Last-Translator: Lektivo <dev@jugasit.com>\n"
+"Language-Team: Swedish <sv@li.org>\n"
+"Language: sv_SE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: lektivo\n"
+
+#. Plugin Name of the plugin
+#: lektivo.php
+msgid "Lektivo"
+msgstr "Lektivo"
+
+#. Plugin URI of the plugin
+#: lektivo.php
+msgid "https://jugasit.com/lektivo"
+msgstr "https://jugasit.com/lektivo"
+
+#. Description of the plugin
+#: lektivo.php
+msgid ""
+"Manage courses, instructors, locations, and schedules with Gutenberg blocks. "
+"Booking stays with your external provider."
+msgstr ""
+"Hantera kurser, instruktörer, platser och scheman med Gutenberg-block. "
+"Bokning sköts av din externa leverantör."
+
+#. Author of the plugin
+#: lektivo.php
+msgid "Jugas IT"
+msgstr "Jugas IT"
+
+#. Author URI of the plugin
+#: lektivo.php
+msgid "https://jugasit.com"
+msgstr "https://jugasit.com"
+
+#: src/Admin/AdminAssets.php:118 src/Admin/CourseMetaBox.php:143
+#: src/Admin/InstructorMetaBox.php:107 src/Admin/LocationMetaBox.php:135
+msgid "Remove"
+msgstr "Ta bort"
+
+#: src/Admin/AdminAssets.php:119 src/Admin/CourseMetaBox.php:135
+msgid "Label"
+msgstr "Etikett"
+
+#: src/Admin/AdminAssets.php:120 src/Admin/CourseMetaBox.php:140
+msgid "Price"
+msgstr "Pris"
+
+#: src/Admin/CourseMetaBox.php:42 templates/single-lektivo_course.php:50
+msgid "Course Details"
+msgstr "Kursinformation"
+
+#: src/Admin/CourseMetaBox.php:73 src/Admin/ScheduleMetaBox.php:234
+msgid "Booking URL"
+msgstr "Boknings-URL"
+
+#: src/Admin/CourseMetaBox.php:86 templates/single-lektivo_course.php:53
+msgid "Duration"
+msgstr "Längd"
+
+#: src/Admin/CourseMetaBox.php:100
+msgid "Sessions Count"
+msgstr "Antal tillfällen"
+
+#: src/Admin/CourseMetaBox.php:113 templates/single-lektivo_course.php:61
+msgid "Max Participants"
+msgstr "Max antal deltagare"
+
+#: src/Admin/CourseMetaBox.php:125
+msgid "Pricing Tiers"
+msgstr "Prisnivåer"
+
+#: src/Admin/CourseMetaBox.php:150
+msgid "Add Tier"
+msgstr "Lägg till prisnivå"
+
+#: src/Admin/CourseMetaBox.php:157
+msgid "Highlights"
+msgstr "Höjdpunkter"
+
+#: src/Admin/CourseMetaBox.php:164
+msgid "One highlight per line"
+msgstr "En höjdpunkt per rad"
+
+#: src/Admin/CourseMetaBox.php:167
+msgid "Bullet points shown on the course card. One item per line."
+msgstr "Punkter som visas på kurskortet. En post per rad."
+
+#. translators: 1: plugin name, 2: email address
+#: src/Admin/FreemiusIntegration.php:71
+#, php-format
+msgid ""
+"%1$s is waiting for you to confirm the activation email sent to %2$s. Check "
+"that inbox (and the spam folder) and click the confirmation link."
+msgstr ""
+"%1$s väntar på att du bekräftar aktiveringsmejlet som skickades till %2$s. "
+"Kontrollera inkorgen (och skräpposten) och klicka på bekräftelselänken."
+
+#: src/Admin/FreemiusIntegration.php:75 src/Licensing.php:276
+msgid "Lektivo Professional"
+msgstr "Lektivo Professional"
+
+#: src/Admin/InstructorMetaBox.php:42
+msgid "Instructor Details"
+msgstr "Instruktörsdetaljer"
+
+#: src/Admin/InstructorMetaBox.php:70
+msgid "Role"
+msgstr "Roll"
+
+#: src/Admin/InstructorMetaBox.php:84
+msgid "Email"
+msgstr "E-post"
+
+#: src/Admin/InstructorMetaBox.php:96
+#: templates/single-lektivo_instructor.php:59
+msgid "Specialties"
+msgstr "Specialiteter"
+
+#: src/Admin/InstructorMetaBox.php:114
+msgid "Add Specialty"
+msgstr "Lägg till specialitet"
+
+#: src/Admin/LocationMetaBox.php:44
+msgid "Location Details"
+msgstr "Lokaldetaljer"
+
+#: src/Admin/LocationMetaBox.php:71
+msgid ""
+"No address or city is set. Course cards will show this location's title "
+"instead."
+msgstr ""
+"Ingen adress eller stad är angiven. Kurskort visar lokalens titel i stället."
+
+#: src/Admin/LocationMetaBox.php:82 templates/single-lektivo_location.php:51
+msgid "Address"
+msgstr "Adress"
+
+#: src/Admin/LocationMetaBox.php:95
+msgid "City"
+msgstr "Stad"
+
+#: src/Admin/LocationMetaBox.php:108
+msgid "Map coordinates"
+msgstr "Kartkoordinater"
+
+#: src/Admin/LocationMetaBox.php:118
+msgid ""
+"Paste the coordinates from Google Maps. Right-click any spot on the map and "
+"click the coordinates to copy them."
+msgstr ""
+"Klistra in koordinaterna från Google Maps. Högerklicka på valfri plats på "
+"kartan och klicka på koordinaterna för att kopiera dem."
+
+#: src/Admin/LocationMetaBox.php:124 templates/single-lektivo_location.php:58
+msgid "Rooms"
+msgstr "Salar"
+
+#: src/Admin/LocationMetaBox.php:142
+msgid "Add Room"
+msgstr "Lägg till rum"
+
+#: src/Admin/ScheduleMetaBox.php:57
+msgid "Schedule Details"
+msgstr "Schemadetaljer"
+
+#: src/Admin/ScheduleMetaBox.php:116 src/PostTypes/Course.php:39
+#: templates/single-lektivo_schedule.php:49
+msgid "Course"
+msgstr "Kurs"
+
+#: src/Admin/ScheduleMetaBox.php:123 src/Admin/ScheduleMetaBox.php:144
+#: src/Admin/ScheduleMetaBox.php:165
+msgid "— Select —"
+msgstr "— Välj —"
+
+#: src/Admin/ScheduleMetaBox.php:137 src/CourseFilters.php:56
+#: src/PostTypes/Instructor.php:39 src/Schedule/ScheduleFilters.php:123
+#: templates/single-lektivo_schedule.php:58
+msgid "Instructor"
+msgstr "Instruktör"
+
+#: src/Admin/ScheduleMetaBox.php:158 src/CourseFilters.php:57
+#: src/PostTypes/Location.php:39 src/Schedule/ScheduleFilters.php:124
+#: templates/single-lektivo_schedule.php:67
+msgid "Location"
+msgstr "Lokal"
+
+#: src/Admin/ScheduleMetaBox.php:179 templates/single-lektivo_schedule.php:75
+msgid "Day of Week"
+msgstr "Veckodag"
+
+#: src/Admin/ScheduleMetaBox.php:197 templates/single-lektivo_schedule.php:79
+msgid "Start Time"
+msgstr "Starttid"
+
+#: src/Admin/ScheduleMetaBox.php:209 templates/single-lektivo_schedule.php:84
+msgid "End Time"
+msgstr "Sluttid"
+
+#: src/Admin/ScheduleMetaBox.php:221 templates/single-lektivo_schedule.php:89
+msgid "Room"
+msgstr "Rum"
+
+#: src/Admin/ScheduleMetaBox.php:244
+msgid "Optional override. Falls back to the course booking URL."
+msgstr "Valfri override. Faller tillbaka på kursens boknings-URL."
+
+#: src/Admin/TestimonialMetaBox.php:44
+msgid "Testimonial Details"
+msgstr "Omdömesinformation"
+
+#: src/Admin/TestimonialMetaBox.php:65
+msgid ""
+"Use the title field for the person's name, the editor for their quote, and "
+"the featured image for an optional photo."
+msgstr ""
+"Använd titelfältet för personens namn, redigeraren för citatet och utvald "
+"bild för ett valfritt foto."
+
+#: src/Admin/TestimonialMetaBox.php:71
+msgid "Rating"
+msgstr "Betyg"
+
+#: src/Admin/TestimonialMetaBox.php:77
+msgid "No rating"
+msgstr "Inget betyg"
+
+#. translators: %d: star count
+#: src/Admin/TestimonialMetaBox.php:85
+#, php-format
+msgid "%d star"
+msgid_plural "%d stars"
+msgstr[0] "%d stjärna"
+msgstr[1] "%d stjärnor"
+
+#: src/blocks/CourseList.php:185 src/PostTypes/Course.php:46
+#: templates/archive-lektivo_course.php:53
+msgid "No courses found."
+msgstr "Inga kurser hittades."
+
+#: src/blocks/InstructorGrid.php:120 src/PostTypes/Instructor.php:46
+#: templates/archive-lektivo_instructor.php:58
+msgid "No instructors found."
+msgstr "Inga instruktörer hittades."
+
+#: src/blocks/LocationMap.php:125 src/PostTypes/Location.php:46
+#: templates/archive-lektivo_location.php:52
+msgid "No locations found."
+msgstr "Inga lokaler hittades."
+
+#: src/blocks/LocationMap.php:198
+msgid "View on Map"
+msgstr "Visa på karta"
+
+#. translators: 1: start time, 2: end time
+#: src/blocks/ScheduleViewer.php:214 src/blocks/ScheduleViewerPremium.php:320
+#, php-format
+msgid "%1$s – %2$s"
+msgstr "%1$s – %2$s"
+
+#: src/blocks/ScheduleViewerPremium.php:174
+msgid "No schedules match your filters."
+msgstr "Inga scheman matchar dina filter."
+
+#: src/blocks/ScheduleViewerPremium.php:176
+msgid "No schedules found for this semester."
+msgstr "Inga scheman hittades för denna termin."
+
+#: src/blocks/ScheduleViewerPremium.php:178 src/PostTypes/Schedule.php:50
+#: templates/archive-lektivo_schedule.php:78
+msgid "No schedules found."
+msgstr "Inga scheman hittades."
+
+#. translators: %s: location name
+#: src/blocks/ScheduleViewerPremium.php:257
+#, php-format
+msgid "Schedule at %s"
+msgstr "Schema på %s"
+
+#: src/CourseCard.php:158 src/CourseCard.php:170
+msgid "Show more"
+msgstr "Visa mer"
+
+#: src/CourseCard.php:159
+msgid "Show less"
+msgstr "Visa mindre"
+
+#: src/CourseCard.php:202
+msgid "Read more"
+msgstr "Läs mer"
+
+#: src/CourseCard.php:208 src/CourseCard.php:288
+msgid "Book now"
+msgstr "Boka nu"
+
+#. translators: %d: number of sessions
+#: src/CourseCard.php:390 src/CourseCard.php:405
+#, php-format
+msgid "%d session"
+msgid_plural "%d sessions"
+msgstr[0] "%d tillfälle"
+msgstr[1] "%d tillfällen"
+
+#: src/CourseFilters.php:53 src/Schedule/ScheduleFilters.php:120
+msgid "Category"
+msgstr "Kategori"
+
+#: src/CourseFilters.php:54 src/Schedule/ScheduleFilters.php:121
+#: src/Taxonomies/Difficulty.php:60 src/blocks/course-list/edit.js:296
+msgid "Difficulty"
+msgstr "Svårighet"
+
+#: src/CourseFilters.php:55 src/Schedule/ScheduleFilters.php:122
+#: src/blocks/course-list/edit.js:306
+msgid "Style"
+msgstr "Stil"
+
+#: src/CourseFilters.php:61 src/blocks/course-list/edit.js:272
+msgid "Term"
+msgstr "Termin"
+
+#: src/CourseFilters.php:80 src/Schedule/ScheduleFilters.php:143
+msgid "Any"
+msgstr "Alla"
+
+#: src/CourseLifecycle.php:119
+msgid "In progress"
+msgstr "Pågår"
+
+#: src/CourseLifecycle.php:123
+msgid "Course has ended"
+msgstr "Kursen är avslutad"
+
+#: src/CourseLifecycle.php:127
+msgid "Booking opens soon"
+msgstr "Bokning öppnar snart"
+
+#: src/CourseLifecycle.php:247
+msgid "Upcoming courses"
+msgstr "Kommande kurser"
+
+#: src/CourseLifecycle.php:249
+msgid "Running now"
+msgstr "Pågår just nu"
+
+#: src/CourseLifecycle.php:251
+msgid "Past courses"
+msgstr "Tidigare kurser"
+
+#: src/CourseLifecycle.php:253 src/PostTypes/Course.php:38
+#: src/PostTypes/Course.php:49
+msgid "Courses"
+msgstr "Kurser"
+
+#. translators: %d: number of running courses
+#: src/CourseLifecycle.php:267
+#, php-format
+msgid "Running courses (%d)"
+msgstr "Pågående kurser (%d)"
+
+#: src/FilterForm.php:116
+msgid "Filters apply as soon as you change a selection."
+msgstr "Filtren tillämpas så fort du ändrar ett val."
+
+#: src/FilterForm.php:120
+msgid "Applying filters…"
+msgstr "Tillämpar filter…"
+
+#: src/FilterForm.php:126
+msgid "Apply filters"
+msgstr "Tillämpa filter"
+
+#: src/FilterForm.php:138
+msgid "Reset filters"
+msgstr "Återställ filter"
+
+#: src/Helpers.php:62
+msgid "Monday"
+msgstr "Måndag"
+
+#: src/Helpers.php:63
+msgid "Tuesday"
+msgstr "Tisdag"
+
+#: src/Helpers.php:64
+msgid "Wednesday"
+msgstr "Onsdag"
+
+#: src/Helpers.php:65
+msgid "Thursday"
+msgstr "Torsdag"
+
+#: src/Helpers.php:66
+msgid "Friday"
+msgstr "Fredag"
+
+#: src/Helpers.php:67
+msgid "Saturday"
+msgstr "Lördag"
+
+#: src/Helpers.php:68
+msgid "Sunday"
+msgstr "Söndag"
+
+#: src/Helpers.php:95
+msgid "Mondays"
+msgstr "Måndagar"
+
+#: src/Helpers.php:96
+msgid "Tuesdays"
+msgstr "Tisdagar"
+
+#: src/Helpers.php:97
+msgid "Wednesdays"
+msgstr "Onsdagar"
+
+#: src/Helpers.php:98
+msgid "Thursdays"
+msgstr "Torsdagar"
+
+#: src/Helpers.php:99
+msgid "Fridays"
+msgstr "Fredagar"
+
+#: src/Helpers.php:100
+msgid "Saturdays"
+msgstr "Lördagar"
+
+#: src/Helpers.php:101
+msgid "Sundays"
+msgstr "Söndagar"
+
+#: src/Licensing.php:209
+msgid ""
+"Lektivo Professional activation is pending. Check the licence owner’s inbox "
+"for the confirmation email and confirm it."
+msgstr ""
+"Aktivering av Lektivo Professional väntar. Be licenssägaren kontrollera "
+"inkorgen efter bekräftelsemejlet och bekräfta det."
+
+#. translators: %s: plan name
+#: src/Licensing.php:223
+#, php-format
+msgid "Lektivo Professional trial is active (%s)."
+msgstr "Provperioden för Lektivo Professional är aktiv (%s)."
+
+#. translators: %s: plan name
+#: src/Licensing.php:239
+#, php-format
+msgid "Lektivo Professional is active (%s)."
+msgstr "Lektivo Professional är aktiv (%s)."
+
+#: src/Lifecycle.php:347
+msgid ""
+"Lektivo cannot run while CourseKit is still active. Deactivate and delete "
+"the old CourseKit plugin, then activate Lektivo again. Your content will be "
+"migrated automatically."
+msgstr ""
+"Lektivo kan inte köras medan CourseKit fortfarande är aktivt. Inaktivera och "
+"ta bort det gamla CourseKit-tillägget och aktivera sedan Lektivo igen. Ditt "
+"innehåll migreras automatiskt."
+
+#: src/Lifecycle.php:371
+msgid ""
+"Lektivo found an older copy installed under the coursekit/ folder and "
+"deactivated it so only the lektivo/ install stays active. Your courses, "
+"schedules, and settings are unchanged. You can delete the unused coursekit/ "
+"folder under wp-content/plugins/."
+msgstr ""
+"Lektivo hittade en äldre kopia installerad under mappen coursekit/ och "
+"inaktiverade den så att endast installationen under lektivo/ förblir aktiv. "
+"Dina kurser, scheman och inställningar är oförändrade. Du kan ta bort den "
+"oanvända mappen coursekit/ under wp-content/plugins/."
+
+#: src/PostTypes/Course.php:40
+msgid "Add New Course"
+msgstr "Lägg till ny kurs"
+
+#: src/PostTypes/Course.php:41
+msgid "Edit Course"
+msgstr "Redigera kurs"
+
+#: src/PostTypes/Course.php:42
+msgid "New Course"
+msgstr "Ny kurs"
+
+#: src/PostTypes/Course.php:43
+msgid "View Course"
+msgstr "Visa kurs"
+
+#: src/PostTypes/Course.php:44
+msgid "View Courses"
+msgstr "Visa kurser"
+
+#: src/PostTypes/Course.php:45
+msgid "Search Courses"
+msgstr "Sök kurser"
+
+#: src/PostTypes/Course.php:47
+msgid "No courses found in Trash."
+msgstr "Inga kurser hittades i papperskorgen."
+
+#: src/PostTypes/Course.php:48
+msgid "All Courses"
+msgstr "Alla kurser"
+
+#: src/PostTypes/Course.php:77
+msgid "External booking URL for the course."
+msgstr "Extern boknings-URL för kursen."
+
+#: src/PostTypes/Course.php:78
+msgid "JSON-encoded pricing tiers (label/price pairs)."
+msgstr "JSON-kodade prisnivåer (etikett/pris-par)."
+
+#: src/PostTypes/Course.php:79
+msgid "Course duration text, e.g. \"55 min\" or \"10 weeks\"."
+msgstr "Kurslängdstext, t.ex. \"55 min\" eller \"10 veckor\"."
+
+#: src/PostTypes/Course.php:80
+msgid "Bullet-point highlights, one per line."
+msgstr "Höjdpunkter i punktform, en per rad."
+
+#: src/PostTypes/Course.php:102
+msgid "Number of sessions in the course."
+msgstr "Antal tillfällen i kursen."
+
+#: src/PostTypes/Course.php:103
+msgid "Maximum number of participants."
+msgstr "Maximalt antal deltagare."
+
+#: src/PostTypes/Instructor.php:38 src/PostTypes/Instructor.php:49
+msgid "Instructors"
+msgstr "Instruktörer"
+
+#: src/PostTypes/Instructor.php:40
+msgid "Add New Instructor"
+msgstr "Lägg till ny instruktör"
+
+#: src/PostTypes/Instructor.php:41
+msgid "Edit Instructor"
+msgstr "Redigera instruktör"
+
+#: src/PostTypes/Instructor.php:42
+msgid "New Instructor"
+msgstr "Ny instruktör"
+
+#: src/PostTypes/Instructor.php:43
+msgid "View Instructor"
+msgstr "Visa instruktör"
+
+#: src/PostTypes/Instructor.php:44
+msgid "View Instructors"
+msgstr "Visa instruktörer"
+
+#: src/PostTypes/Instructor.php:45
+msgid "Search Instructors"
+msgstr "Sök instruktörer"
+
+#: src/PostTypes/Instructor.php:47
+msgid "No instructors found in Trash."
+msgstr "Inga instruktörer hittades i papperskorgen."
+
+#: src/PostTypes/Instructor.php:48
+msgid "All Instructors"
+msgstr "Alla instruktörer"
+
+#: src/PostTypes/Instructor.php:74
+msgid "Role or title of the instructor, e.g. \"Lead Instructor\"."
+msgstr "Instruktörens roll eller titel, t.ex. \"Huvudinstruktör\"."
+
+#: src/PostTypes/Instructor.php:75
+msgid "Contact email address for the instructor."
+msgstr "Instruktörens kontakt-e-postadress."
+
+#: src/PostTypes/Instructor.php:76
+msgid "JSON-encoded array of instructor specialties."
+msgstr "JSON-kodat fält med instruktörens specialiteter."
+
+#: src/PostTypes/Location.php:38 src/PostTypes/Location.php:49
+msgid "Locations"
+msgstr "Lokaler"
+
+#: src/PostTypes/Location.php:40
+msgid "Add New Location"
+msgstr "Lägg till ny lokal"
+
+#: src/PostTypes/Location.php:41
+msgid "Edit Location"
+msgstr "Redigera lokal"
+
+#: src/PostTypes/Location.php:42
+msgid "New Location"
+msgstr "Ny lokal"
+
+#: src/PostTypes/Location.php:43
+msgid "View Location"
+msgstr "Visa lokal"
+
+#: src/PostTypes/Location.php:44
+msgid "View Locations"
+msgstr "Visa lokaler"
+
+#: src/PostTypes/Location.php:45
+msgid "Search Locations"
+msgstr "Sök lokaler"
+
+#: src/PostTypes/Location.php:47
+msgid "No locations found in Trash."
+msgstr "Inga lokaler hittades i papperskorgen."
+
+#: src/PostTypes/Location.php:48
+msgid "All Locations"
+msgstr "Alla lokaler"
+
+#: src/PostTypes/Location.php:77
+msgid "Street address of the location."
+msgstr "Lokalens gatuadress."
+
+#: src/PostTypes/Location.php:78
+msgid "City where the location is situated."
+msgstr "Staden där lokalen ligger."
+
+#: src/PostTypes/Location.php:79
+msgid "JSON-encoded array of room names at the location."
+msgstr "JSON-kodat fält med rumsnamn på lokalen."
+
+#: src/PostTypes/Location.php:80
+msgid "Map coordinates as \"lat, lng\" (e.g. \"59.3293, 18.0686\")."
+msgstr "Kartkoordinater som \"lat, lng\" (t.ex. \"59.3293, 18.0686\")."
+
+#: src/PostTypes/Schedule.php:42 src/PostTypes/Schedule.php:53
+msgid "Schedules"
+msgstr "Scheman"
+
+#: src/PostTypes/Schedule.php:43 src/blocks/course-list/edit.js:330
+#: src/blocks/schedule-viewer/edit.js:79
+msgid "Schedule"
+msgstr "Schema"
+
+#: src/PostTypes/Schedule.php:44
+msgid "Add New Schedule"
+msgstr "Lägg till nytt schema"
+
+#: src/PostTypes/Schedule.php:45
+msgid "Edit Schedule"
+msgstr "Redigera schema"
+
+#: src/PostTypes/Schedule.php:46
+msgid "New Schedule"
+msgstr "Nytt schema"
+
+#: src/PostTypes/Schedule.php:47
+msgid "View Schedule"
+msgstr "Visa schema"
+
+#: src/PostTypes/Schedule.php:48
+msgid "View Schedules"
+msgstr "Visa scheman"
+
+#: src/PostTypes/Schedule.php:49
+msgid "Search Schedules"
+msgstr "Sök scheman"
+
+#: src/PostTypes/Schedule.php:51
+msgid "No schedules found in Trash."
+msgstr "Inga scheman hittades i papperskorgen."
+
+#: src/PostTypes/Schedule.php:52
+msgid "All Schedules"
+msgstr "Alla scheman"
+
+#: src/PostTypes/Schedule.php:81
+msgid "Links to a Course post."
+msgstr "Länk till ett kursinlägg."
+
+#: src/PostTypes/Schedule.php:82
+msgid "Links to an Instructor post."
+msgstr "Länk till ett instruktörsinlägg."
+
+#: src/PostTypes/Schedule.php:83
+msgid "Links to a Location post."
+msgstr "Länk till ett lokalinlägg."
+
+#: src/PostTypes/Schedule.php:84
+msgid "Day of week, 0 = Monday through 6 = Sunday."
+msgstr "Veckodag, 0 = måndag till 6 = söndag."
+
+#: src/PostTypes/Schedule.php:102
+msgid "Start time in HH:MM format."
+msgstr "Starttid i formatet HH:MM."
+
+#: src/PostTypes/Schedule.php:103
+msgid "End time in HH:MM format."
+msgstr "Sluttid i formatet HH:MM."
+
+#: src/PostTypes/Schedule.php:104
+msgid "Override booking URL; falls back to the course booking URL."
+msgstr "Alternativ boknings-URL; används om kursens URL inte är satt."
+
+#: src/PostTypes/Schedule.php:105
+msgid "Room name at the location."
+msgstr "Rumsnamn på lokalen."
+
+#: src/PostTypes/Testimonial.php:45 src/PostTypes/Testimonial.php:56
+msgid "Testimonials"
+msgstr "Omdömen"
+
+#: src/PostTypes/Testimonial.php:46
+msgid "Testimonial"
+msgstr "Omdöme"
+
+#: src/PostTypes/Testimonial.php:47
+msgid "Add New Testimonial"
+msgstr "Lägg till nytt omdöme"
+
+#: src/PostTypes/Testimonial.php:48
+msgid "Edit Testimonial"
+msgstr "Redigera omdöme"
+
+#: src/PostTypes/Testimonial.php:49
+msgid "New Testimonial"
+msgstr "Nytt omdöme"
+
+#: src/PostTypes/Testimonial.php:50
+msgid "View Testimonial"
+msgstr "Visa omdöme"
+
+#: src/PostTypes/Testimonial.php:51
+msgid "View Testimonials"
+msgstr "Visa omdömen"
+
+#: src/PostTypes/Testimonial.php:52
+msgid "Search Testimonials"
+msgstr "Sök omdömen"
+
+#: src/PostTypes/Testimonial.php:53
+msgid "No testimonials found."
+msgstr "Inga omdömen hittades."
+
+#: src/PostTypes/Testimonial.php:54
+msgid "No testimonials found in Trash."
+msgstr "Inga omdömen hittades i papperskorgen."
+
+#: src/PostTypes/Testimonial.php:55
+msgid "All Testimonials"
+msgstr "Alla omdömen"
+
+#: src/PostTypes/Testimonial.php:88
+msgid "Optional star rating from 1 to 5."
+msgstr "Valfritt stjärnbetyg från 1 till 5."
+
+#: src/PostTypes/Testimonial.php:130
+msgid "Name (who said this)"
+msgstr "Namn (vem som sagt detta)"
+
+#: src/Schedule/ScheduleQuery.php:228
+msgid "Unassigned"
+msgstr "Ej tilldelad"
+
+#: src/Taxonomies/CourseCategory.php:39
+msgid "Course Categories"
+msgstr "Kurskategorier"
+
+#: src/Taxonomies/CourseCategory.php:40 src/blocks/course-list/edit.js:286
+msgid "Course Category"
+msgstr "Kurskategori"
+
+#: src/Taxonomies/CourseCategory.php:41
+msgid "Search Categories"
+msgstr "Sök kategorier"
+
+#: src/Taxonomies/CourseCategory.php:42 src/blocks/course-list/edit.js:89
+msgid "All Categories"
+msgstr "Alla kategorier"
+
+#: src/Taxonomies/CourseCategory.php:43
+msgid "Parent Category"
+msgstr "Överordnad kategori"
+
+#: src/Taxonomies/CourseCategory.php:44
+msgid "Parent Category:"
+msgstr "Överordnad kategori:"
+
+#: src/Taxonomies/CourseCategory.php:45
+msgid "Edit Category"
+msgstr "Redigera kategori"
+
+#: src/Taxonomies/CourseCategory.php:46
+msgid "Update Category"
+msgstr "Uppdatera kategori"
+
+#: src/Taxonomies/CourseCategory.php:47
+msgid "Add New Category"
+msgstr "Lägg till ny kategori"
+
+#: src/Taxonomies/CourseCategory.php:48
+msgid "New Category Name"
+msgstr "Nytt kategorinamn"
+
+#: src/Taxonomies/CourseCategory.php:49
+msgid "Categories"
+msgstr "Kategorier"
+
+#: src/Taxonomies/Difficulty.php:51
+msgid "Difficulty Levels"
+msgstr "Svårighetsgrader"
+
+#: src/Taxonomies/Difficulty.php:52
+msgid "Difficulty Level"
+msgstr "Svårighetsgrad"
+
+#: src/Taxonomies/Difficulty.php:53
+msgid "Search Difficulty Levels"
+msgstr "Sök svårighetsgrader"
+
+#: src/Taxonomies/Difficulty.php:54 src/blocks/course-list/edit.js:97
+msgid "All Difficulty Levels"
+msgstr "Alla svårighetsgrader"
+
+#: src/Taxonomies/Difficulty.php:55
+msgid "Edit Difficulty Level"
+msgstr "Redigera svårighetsgrad"
+
+#: src/Taxonomies/Difficulty.php:56
+msgid "Update Difficulty Level"
+msgstr "Uppdatera svårighetsgrad"
+
+#: src/Taxonomies/Difficulty.php:57
+msgid "Add New Difficulty Level"
+msgstr "Lägg till ny svårighetsgrad"
+
+#: src/Taxonomies/Difficulty.php:58
+msgid "New Difficulty Level Name"
+msgstr "Nytt namn på svårighetsgrad"
+
+#: src/Taxonomies/Difficulty.php:59
+msgid "No difficulty levels found."
+msgstr "Inga svårighetsgrader hittades."
+
+#: src/Taxonomies/Difficulty.php:91
+msgid "Hex colour for this difficulty level."
+msgstr "Hexfärg för denna svårighetsgrad."
+
+#: src/Taxonomies/Difficulty.php:106
+msgid "Sort order (lower = easier)."
+msgstr "Sorteringsordning (lägre = enklare)."
+
+#: src/Taxonomies/Difficulty.php:128 src/Taxonomies/Difficulty.php:168
+#: src/Taxonomies/Difficulty.php:232
+msgid "Color"
+msgstr "Färg"
+
+#: src/Taxonomies/Difficulty.php:133 src/Taxonomies/Difficulty.php:176
+msgid "Accent colour shown on course cards for this difficulty level."
+msgstr "Accentfärg som visas på kurskort för denna svårighetsgrad."
+
+#: src/Taxonomies/Difficulty.php:138 src/Taxonomies/Difficulty.php:183
+#: src/Taxonomies/Difficulty.php:233
+msgid "Sort Order"
+msgstr "Sorteringsordning"
+
+#: src/Taxonomies/Difficulty.php:143 src/Taxonomies/Difficulty.php:192
+msgid "Lower numbers sort first (e.g. 10 = beginner, 20 = intermediate)."
+msgstr ""
+"Lägre siffror sorteras först (t.ex. 10 = nybörjare, 20 = fortsättning)."
+
+#: src/Taxonomies/Semester.php:53 src/Taxonomies/Semester.php:63
+msgid "Semesters"
+msgstr "Terminer"
+
+#: src/Taxonomies/Semester.php:54 templates/single-lektivo_schedule.php:94
+#: src/blocks/schedule-viewer/edit.js:81
+msgid "Semester"
+msgstr "Termin"
+
+#: src/Taxonomies/Semester.php:55
+msgid "Search Semesters"
+msgstr "Sök terminer"
+
+#: src/Taxonomies/Semester.php:56
+msgid "All Semesters"
+msgstr "Alla terminer"
+
+#: src/Taxonomies/Semester.php:57
+msgid "Parent Semester"
+msgstr "Överordnad termin"
+
+#: src/Taxonomies/Semester.php:58
+msgid "Parent Semester:"
+msgstr "Överordnad termin:"
+
+#: src/Taxonomies/Semester.php:59
+msgid "Edit Semester"
+msgstr "Redigera termin"
+
+#: src/Taxonomies/Semester.php:60
+msgid "Update Semester"
+msgstr "Uppdatera termin"
+
+#: src/Taxonomies/Semester.php:61
+msgid "Add New Semester"
+msgstr "Lägg till ny termin"
+
+#: src/Taxonomies/Semester.php:62
+msgid "New Semester Name"
+msgstr "Nytt terminnamn"
+
+#: src/Taxonomies/Semester.php:93
+msgid "Date this semester opens for public booking (YYYY-MM-DD)."
+msgstr "Datum då denna termin öppnar för offentlig bokning (ÅÅÅÅ-MM-DD)."
+
+#: src/Taxonomies/Semester.php:94
+msgid "Optional semester start date for display (YYYY-MM-DD)."
+msgstr "Valfritt startdatum för visning (ÅÅÅÅ-MM-DD)."
+
+#: src/Taxonomies/Semester.php:95
+msgid "Optional semester end date for display (YYYY-MM-DD)."
+msgstr "Valfritt slutdatum för visning (ÅÅÅÅ-MM-DD)."
+
+#: src/Taxonomies/Semester.php:152 src/Taxonomies/Semester.php:214
+#: src/Taxonomies/Semester.php:314
+msgid "Open for booking"
+msgstr "Öppen för bokning"
+
+#: src/Taxonomies/Semester.php:158 src/Taxonomies/Semester.php:223
+msgid ""
+"From this date (inclusive), this semester may be selected as the public "
+"bookable semester. When several semesters are open, the latest open-for-"
+"booking date wins."
+msgstr ""
+"Från och med detta datum kan denna termin väljas som den offentligt "
+"bokningsbara terminen. När flera terminer är öppna vinner det senaste öppen-"
+"för-bokning-datumet."
+
+#: src/Taxonomies/Semester.php:167 src/Taxonomies/Semester.php:234
+msgid "Display start date (optional)"
+msgstr "Visningsstartdatum (valfritt)"
+
+#: src/Taxonomies/Semester.php:173 src/Taxonomies/Semester.php:243
+msgid ""
+"Optional calendar start for archive heroes and week labels. Not required "
+"when \"Open for booking\" is set. Schedule posts only store weekday/time, so "
+"a display range cannot be derived automatically yet."
+msgstr ""
+"Valfri kalenderstart för arkivsidors hero och veckoetiketter. Krävs inte när "
+"\"Öppen för bokning\" är ifyllt. Schemaposter lagrar bara veckodag/tid, så "
+"ett visningsintervall kan ännu inte härledas automatiskt."
+
+#: src/Taxonomies/Semester.php:182 src/Taxonomies/Semester.php:254
+msgid "Display end date (optional)"
+msgstr "Visningsslutdatum (valfritt)"
+
+#: src/Taxonomies/Semester.php:188 src/Taxonomies/Semester.php:263
+msgid ""
+"Optional calendar end for archive heroes and week labels. Leave blank to "
+"omit the date/week subtitle."
+msgstr ""
+"Valfritt kalenderslut för arkivsidors hero och veckoetiketter. Lämna tomt "
+"för att utelämna datum-/veckounderrubriken."
+
+#: src/Taxonomies/Semester.php:333
+msgid "—"
+msgstr "—"
+
+#: src/Taxonomies/Style.php:39
+msgid "Course Styles"
+msgstr "Kursstilar"
+
+#: src/Taxonomies/Style.php:40
+msgid "Course Style"
+msgstr "Kursstil"
+
+#: src/Taxonomies/Style.php:41
+msgid "Search Styles"
+msgstr "Sök stilar"
+
+#: src/Taxonomies/Style.php:42 src/blocks/course-list/edit.js:105
+msgid "All Styles"
+msgstr "Alla stilar"
+
+#: src/Taxonomies/Style.php:43
+msgid "Edit Style"
+msgstr "Redigera stil"
+
+#: src/Taxonomies/Style.php:44
+msgid "Update Style"
+msgstr "Uppdatera stil"
+
+#: src/Taxonomies/Style.php:45
+msgid "Add New Style"
+msgstr "Lägg till ny stil"
+
+#: src/Taxonomies/Style.php:46
+msgid "New Style Name"
+msgstr "Nytt stilnamn"
+
+#: src/Taxonomies/Style.php:47
+msgid "No styles found."
+msgstr "Inga stilar hittades."
+
+#: src/Taxonomies/Style.php:48
+msgid "Styles"
+msgstr "Stilar"
+
+#: templates/single-lektivo_course.php:57
+msgid "Sessions"
+msgstr "Tillfällen"
+
+#: templates/single-lektivo_course.php:70
+msgid "Pricing"
+msgstr "Priser"
+
+#: templates/single-lektivo_course.php:91
+#: templates/single-lektivo_schedule.php:104
+msgid "Book Now"
+msgstr "Boka nu"
+
+#: templates/single-lektivo_location.php:69
+msgid "Map"
+msgstr "Karta"
+
+#: src/blocks/course-filters/edit.js:25
+msgid "Filters"
+msgstr "Filter"
+
+#: src/blocks/course-filters/edit.js:27
+msgid "Show term filter"
+msgstr "Visa terminsfilter"
+
+#: src/blocks/course-filters/edit.js:28
+msgid ""
+"Adds a semester (term) dropdown that filters courses via schedule links."
+msgstr ""
+"Lägger till en rullgardinsmeny för termin som filtrerar kurser via "
+"schemakopplingar."
+
+#: src/blocks/course-filters/edit.js:45
+msgid ""
+"Professional archive filters update the course list via URL parameters on "
+"the frontend."
+msgstr ""
+"Professional-arkivfilter uppdaterar kurslistan via URL-parametrar på "
+"frontenden."
+
+#: src/blocks/course-list/edit.js:114
+msgid "Current term (auto)"
+msgstr "Aktuell termin (auto)"
+
+#: src/blocks/course-list/edit.js:118
+msgid "All terms"
+msgstr "Alla terminer"
+
+#: src/blocks/course-list/edit.js:132 src/blocks/instructor-grid/edit.js:42
+#: src/blocks/location-map/edit.js:43 src/blocks/schedule-viewer/edit.js:95
+msgid "Layout"
+msgstr "Layout"
+
+#: src/blocks/course-list/edit.js:134 src/blocks/instructor-grid/edit.js:44
+#: src/blocks/location-map/edit.js:45
+msgid "Columns"
+msgstr "Kolumner"
+
+#: src/blocks/course-list/edit.js:143 src/blocks/instructor-grid/edit.js:53
+#: src/blocks/location-map/edit.js:54
+msgid "Posts per page"
+msgstr "Inlägg per sida"
+
+#: src/blocks/course-list/edit.js:152 src/blocks/instructor-grid/edit.js:62
+#: src/blocks/location-map/edit.js:63
+msgid "Display"
+msgstr "Visning"
+
+#: src/blocks/course-list/edit.js:154 src/blocks/instructor-grid/edit.js:64
+#: src/blocks/location-map/edit.js:65
+msgid "Show image"
+msgstr "Visa bild"
+
+#: src/blocks/course-list/edit.js:161
+msgid "Show excerpt"
+msgstr "Visa utdrag"
+
+#: src/blocks/course-list/edit.js:168
+msgid "Show difficulty"
+msgstr "Visa svårighetsgrad"
+
+#: src/blocks/course-list/edit.js:175
+msgid "Show style"
+msgstr "Visa stil"
+
+#: src/blocks/course-list/edit.js:182
+msgid "Show pricing"
+msgstr "Visa priser"
+
+#: src/blocks/course-list/edit.js:190
+msgid "Lifecycle"
+msgstr "Livscykel"
+
+#: src/blocks/course-list/edit.js:194
+msgid "Group by upcoming, running, and past"
+msgstr "Gruppera kommande, pågående och tidigare"
+
+#: src/blocks/course-list/edit.js:198
+msgid ""
+"When enabled, upcoming courses are shown first. Running courses collapse "
+"behind a disclosure when upcoming courses exist."
+msgstr ""
+"När det är aktiverat visas kommande kurser först. Pågående kurser läggs i en "
+"hopfällbar sektion när det finns kommande kurser."
+
+#: src/blocks/course-list/edit.js:209
+msgid "Lifecycle filter"
+msgstr "Livscyselfilter"
+
+#: src/blocks/course-list/edit.js:213
+msgid "All courses"
+msgstr "Alla kurser"
+
+#: src/blocks/course-list/edit.js:217
+msgid "Upcoming only"
+msgstr "Endast kommande"
+
+#: src/blocks/course-list/edit.js:221
+msgid "Running now only"
+msgstr "Endast pågående"
+
+#: src/blocks/course-list/edit.js:225
+msgid "Past only"
+msgstr "Endast tidigare"
+
+#: src/blocks/course-list/edit.js:236
+msgid "Show past courses section"
+msgstr "Visa avsnittet tidigare kurser"
+
+#: src/blocks/course-list/edit.js:247
+msgid "Booking button"
+msgstr "Bokningsknapp"
+
+#: src/blocks/course-list/edit.js:251
+msgid "Always when a booking URL is set"
+msgstr "Alltid när en boknings-URL finns"
+
+#: src/blocks/course-list/edit.js:258
+msgid "Only on upcoming courses"
+msgstr "Endast på kommande kurser"
+
+#: src/blocks/course-list/edit.js:270
+msgid "Filter"
+msgstr "Filter"
+
+#: src/blocks/course-list/edit.js:273
+msgid ""
+"Current term follows the active bookable semester (open-for-booking date, "
+"with calendar fallback), matching the Schedule Viewer. Choose All terms to "
+"list every published course, or lock the list to one semester."
+msgstr ""
+"Aktuell termin följer den aktiva bokningsbara terminen (öppen-för-bokning-"
+"datum, med kalender som reserv), samma som Schemaöversikten. Välj Alla "
+"terminer för att lista alla publicerade kurser, eller lås listan till en "
+"termin."
+
+#: src/blocks/course-list/edit.js:316 src/blocks/instructor-grid/edit.js:92
+#: src/blocks/location-map/edit.js:100
+msgid "Order"
+msgstr "Sortering"
+
+#: src/blocks/course-list/edit.js:318 src/blocks/instructor-grid/edit.js:94
+#: src/blocks/location-map/edit.js:102
+msgid "Order by"
+msgstr "Sortera efter"
+
+#: src/blocks/course-list/edit.js:322 src/blocks/instructor-grid/edit.js:98
+#: src/blocks/location-map/edit.js:106
+msgid "Title"
+msgstr "Titel"
+
+#: src/blocks/course-list/edit.js:326 src/blocks/instructor-grid/edit.js:102
+#: src/blocks/location-map/edit.js:110
+msgid "Date"
+msgstr "Datum"
+
+#: src/blocks/instructor-grid/edit.js:71
+msgid "Show role"
+msgstr "Visa roll"
+
+#: src/blocks/instructor-grid/edit.js:78
+msgid "Show specialties"
+msgstr "Visa specialiteter"
+
+#: src/blocks/instructor-grid/edit.js:85
+msgid "Show email"
+msgstr "Visa e-post"
+
+#: src/blocks/location-map/edit.js:72
+msgid "Show address"
+msgstr "Visa adress"
+
+#: src/blocks/location-map/edit.js:79
+msgid "Show city"
+msgstr "Visa stad"
+
+#: src/blocks/location-map/edit.js:86
+msgid "Show rooms"
+msgstr "Visa salar"
+
+#: src/blocks/location-map/edit.js:93
+msgid "Show map link"
+msgstr "Visa kartlänk"
+
+#: src/blocks/schedule-viewer/edit.js:41
+msgid "Current semester (auto)"
+msgstr "Aktuell termin (auto)"
+
+#: src/blocks/schedule-viewer/edit.js:52
+msgid "Responsive (grid on large screens)"
+msgstr "Responsiv (rutnät på stora skärmar)"
+
+#: src/blocks/schedule-viewer/edit.js:56
+msgid "Compact list (all screen sizes)"
+msgstr "Kompakt lista (alla skärmstorlekar)"
+
+#: src/blocks/schedule-viewer/edit.js:67
+msgid ""
+"Compact week list (Professional). Shows day cards on every screen size. Turn "
+"off Show filters to hide the archive filter form."
+msgstr ""
+"Kompakt veckolista (Professional). Visar dagkort på varje skärmstorlek. "
+"Stäng av Visa filter för att dölja arkivfilterformuläret."
+
+#: src/blocks/schedule-viewer/edit.js:71
+msgid ""
+"Interactive weekly timetable (Professional). Shows a day/time-ordered class "
+"list on free sites and one grid per location with archive filters on "
+"Professional. On phones the Pro viewer uses day cards; choose Compact list "
+"to keep that layout on larger screens too."
+msgstr ""
+"Interaktivt veckoschema (Professional). Visar en klasslista ordnad efter dag "
+"och tid på gratiswebbplatser och ett rutnät per plats med arkivfilter på "
+"Professional. På telefoner använder Pro-vyn dagkort; välj Kompakt lista för "
+"att behålla den layouten även på större skärmar."
+
+#: src/blocks/schedule-viewer/edit.js:82
+msgid ""
+"Leave on Current semester to follow the active bookable term (open-for-"
+"booking date, with calendar fallback). Choose a specific semester to lock "
+"the embed."
+msgstr ""
+"Lämna på Aktuell termin för att följa den aktiva bokningsbara terminen "
+"(öppen-för-bokning-datum, med kalender som reserv). Välj en specifik termin "
+"för att låsa inbäddningen."
+
+#: src/blocks/schedule-viewer/edit.js:96
+msgid ""
+"Responsive shows the timetable grid on large screens and day cards on "
+"phones. Compact list keeps the day cards on every screen size — useful on a "
+"front page."
+msgstr ""
+"Responsiv visar schematabellen på stora skärmar och dagkort på telefoner. "
+"Kompakt lista behåller dagkorten på varje skärmstorlek — praktiskt på en "
+"startsida."
+
+#: src/blocks/schedule-viewer/edit.js:112
+msgid "Show filters"
+msgstr "Visa filter"
+
+#: src/blocks/schedule-viewer/edit.js:113
+msgid ""
+"When on, Professional sites show the archive filter form above the schedule. "
+"Turn off for a front-page embed without filters."
+msgstr ""
+"När det är på visar Professional-webbplatser arkivfilterformuläret ovanför "
+"schemat. Stäng av för en startsida-inbäddning utan filter."
+
+#: src/blocks/schedule-viewer/edit.js:126
+msgid "Schedule Viewer"
+msgstr "Schemaöversikt"
+
+#: src/blocks/course-filters/block.json
+msgctxt "block title"
+msgid "Course Filters"
+msgstr "Kursfilter"
+
+#: src/blocks/course-filters/block.json
+msgctxt "block description"
+msgid ""
+"Professional course archive filters: category, difficulty, style, "
+"instructor, and location."
+msgstr ""
+"Professional-filter för kursarkivet: kategori, svårighetsgrad, stil, "
+"instruktör och plats."
+
+#: src/blocks/course-list/block.json
+msgctxt "block title"
+msgid "Course List"
+msgstr "Kurslista"
+
+#: src/blocks/course-list/block.json
+msgctxt "block description"
+msgid ""
+"Displays a list of courses for the current term by default, with optional "
+"filtering by category, difficulty, style, semester, or lifecycle (upcoming, "
+"running, past)."
+msgstr ""
+"Visar en lista med kurser för aktuell termin som standard, med valfri "
+"filtrering efter kategori, svårighetsgrad, stil, termin eller livscykel "
+"(kommande, pågående, tidigare)."
+
+#: src/blocks/instructor-grid/block.json
+msgctxt "block title"
+msgid "Instructor Grid"
+msgstr "Instruktörsgalleri"
+
+#: src/blocks/instructor-grid/block.json
+msgctxt "block description"
+msgid ""
+"Displays a grid of instructor cards with photo, name, role, and specialties."
+msgstr ""
+"Visar ett galleri med instruktörskort med foto, namn, roll och specialiteter."
+
+#: src/blocks/location-map/block.json
+msgctxt "block title"
+msgid "Location List"
+msgstr "Lokallista"
+
+#: src/blocks/location-map/block.json
+msgctxt "block description"
+msgid "Displays locations with address details and links to maps."
+msgstr "Visar lokaler med adressinformation och kartlänkar."
+
+#: src/blocks/schedule-viewer/block.json
+msgctxt "block title"
+msgid "Schedule Viewer"
+msgstr "Schemaöversikt"
+
+#: src/blocks/schedule-viewer/block.json
+msgctxt "block description"
+msgid ""
+"Interactive weekly schedule timetable with one grid per location, weekday "
+"columns, time rows, and archive filters. Professional feature."
+msgstr ""
+"Interaktivt veckoschema med ett rutnät per plats, veckodagskolumner, "
+"tidsrader och arkivfilter. Professional-funktion."
+
+#~ msgid ""
+#~ "WordPress plugin for managing courses, instructors, locations, and "
+#~ "schedules."
+#~ msgstr ""
+#~ "WordPress-tillägg för att hantera kurser, instruktörer, platser och "
+#~ "scheman."
+
+#~ msgid "Upgrade to Professional"
+#~ msgstr "Uppgradera till Professional"
+
+#, php-format
+#~ msgid "Upgrade: %s"
+#~ msgstr "Uppgradera: %s"
+
+#~ msgid "Interactive schedule viewer"
+#~ msgstr "Interaktiv schemaöversikt"
+
+#~ msgid ""
+#~ "See your weekly timetable at a glance — filter by category, style, "
+#~ "instructor, or location, with links through to each course."
+#~ msgstr ""
+#~ "Se ditt veckoschema i ett ögonkast — filtrera efter kategori, stil, "
+#~ "instruktör eller plats, med länkar till varje kurs."
+
+#~ msgid "Upgrade to Lektivo Professional"
+#~ msgstr "Uppgradera till Lektivo Professional"
+
+#~ msgid "Available with Lektivo Professional."
+#~ msgstr "Tillgängligt med Lektivo Professional."
+
+#, php-format
+#~ msgid ""
+#~ "Lektivo Free includes %2$d instructor (you currently have %1$d). Upgrade "
+#~ "to Lektivo Professional for unlimited instructors."
+#~ msgid_plural ""
+#~ "Lektivo Free includes %2$d instructors (you currently have %1$d). Upgrade "
+#~ "to Lektivo Professional for unlimited instructors."
+#~ msgstr[0] ""
+#~ "Lektivo Free inkluderar %2$d instruktör (du har just nu %1$d). Uppgradera "
+#~ "till Lektivo Professional för obegränsat antal instruktörer."
+#~ msgstr[1] ""
+#~ "Lektivo Free inkluderar %2$d instruktörer (du har just nu %1$d). "
+#~ "Uppgradera till Lektivo Professional för obegränsat antal instruktörer."
+
+#, php-format
+#~ msgid ""
+#~ "Lektivo Free includes %2$d course (you currently have %1$d). Upgrade to "
+#~ "Lektivo Professional for unlimited courses."
+#~ msgid_plural ""
+#~ "Lektivo Free includes %2$d courses (you currently have %1$d). Upgrade to "
+#~ "Lektivo Professional for unlimited courses."
+#~ msgstr[0] ""
+#~ "Lektivo Free inkluderar %2$d kurs (du har just nu %1$d). Uppgradera till "
+#~ "Lektivo Professional för obegränsat antal kurser."
+#~ msgstr[1] ""
+#~ "Lektivo Free inkluderar %2$d kurser (du har just nu %1$d). Uppgradera "
+#~ "till Lektivo Professional för obegränsat antal kurser."
+
+#, php-format
+#~ msgid ""
+#~ "Lektivo Free includes %2$d location (you currently have %1$d). Upgrade to "
+#~ "Lektivo Professional for unlimited locations."
+#~ msgid_plural ""
+#~ "Lektivo Free includes %2$d locations (you currently have %1$d). Upgrade "
+#~ "to Lektivo Professional for unlimited locations."
+#~ msgstr[0] ""
+#~ "Lektivo Free inkluderar %2$d plats (du har just nu %1$d). Uppgradera till "
+#~ "Lektivo Professional för obegränsat antal platser."
+#~ msgstr[1] ""
+#~ "Lektivo Free inkluderar %2$d platser (du har just nu %1$d). Uppgradera "
+#~ "till Lektivo Professional för obegränsat antal platser."
+
+#~ msgid "Upgrade to Lektivo Professional to create more content."
+#~ msgstr "Uppgradera till Lektivo Professional för att skapa mer innehåll."
+
+#~ msgid ""
+#~ "Lektivo Free instructor limit reached. Upgrade to Lektivo Professional to "
+#~ "add more."
+#~ msgstr ""
+#~ "Gränsen för instruktörer i Lektivo Free är nådd. Uppgradera till Lektivo "
+#~ "Professional för att lägga till fler."
+
+#~ msgid ""
+#~ "Lektivo Free course limit reached. Upgrade to Lektivo Professional to add "
+#~ "more."
+#~ msgstr ""
+#~ "Gränsen för kurser i Lektivo Free är nådd. Uppgradera till Lektivo "
+#~ "Professional för att lägga till fler."
+
+#~ msgid ""
+#~ "Lektivo Free location limit reached. Upgrade to Lektivo Professional to "
+#~ "add more."
+#~ msgstr ""
+#~ "Gränsen för platser i Lektivo Free är nådd. Uppgradera till Lektivo "
+#~ "Professional för att lägga till fler."
+
+#~ msgid ""
+#~ "Lektivo Free limit reached. Upgrade to Lektivo Professional to add more."
+#~ msgstr ""
+#~ "Gränsen i Lektivo Free är nådd. Uppgradera till Lektivo Professional för "
+#~ "att lägga till fler."
+
+#, php-format
+#~ msgid "You are on Lektivo Free. %1$s or enter a licence key on %2$s."
+#~ msgstr "Du använder Lektivo Free. %1$s eller ange en licensnyckel på %2$s."

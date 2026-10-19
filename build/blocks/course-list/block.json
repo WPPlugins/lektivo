@@ -1,0 +1,86 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "lektivo/course-list",
+  "version": "0.1.0",
+  "title": "Course List",
+  "category": "widgets",
+  "icon": "list-view",
+  "description": "Displays a list of courses for the current term by default, with optional filtering by category, difficulty, style, semester, or lifecycle (upcoming, running, past).",
+  "supports": {
+    "align": [
+      "wide",
+      "full"
+    ],
+    "html": false
+  },
+  "textdomain": "lektivo",
+  "attributes": {
+    "columns": {
+      "type": "integer",
+      "default": 1
+    },
+    "showImage": {
+      "type": "boolean",
+      "default": true
+    },
+    "showExcerpt": {
+      "type": "boolean",
+      "default": true
+    },
+    "showDifficulty": {
+      "type": "boolean",
+      "default": true
+    },
+    "showStyle": {
+      "type": "boolean",
+      "default": true
+    },
+    "showPricing": {
+      "type": "boolean",
+      "default": true
+    },
+    "postsPerPage": {
+      "type": "integer",
+      "default": 12
+    },
+    "courseCategory": {
+      "type": "integer",
+      "default": 0
+    },
+    "difficulty": {
+      "type": "integer",
+      "default": 0
+    },
+    "style": {
+      "type": "integer",
+      "default": 0
+    },
+    "semesterId": {
+      "type": "integer"
+    },
+    "orderBy": {
+      "type": "string",
+      "default": "title"
+    },
+    "groupByLifecycle": {
+      "type": "boolean",
+      "default": false
+    },
+    "lifecycleFilter": {
+      "type": "string",
+      "default": "all"
+    },
+    "bookingPolicy": {
+      "type": "string",
+      "default": "always"
+    },
+    "showPastSection": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "editorStyle": "file:./index.css"
+}

@@ -1,0 +1,134 @@
+/* Lektivo public stylesheet — minimal, unopinionated base styles */
+
+/* ── Shared wrappers ──────────────────────────────────────────────── */
+
+.lektivo-single,
+.lektivo-archive {
+	max-width: var(--wp--style--global--content-size, 1200px);
+	margin-left: auto;
+	margin-right: auto;
+	padding: 2rem 1rem;
+}
+
+.lektivo-featured-image {
+	margin-bottom: 1.5em;
+}
+
+.lektivo-featured-image img {
+	max-width: 100%;
+	height: auto;
+	display: block;
+}
+
+/* ── Detail / description lists ──────────────────────────────────── */
+
+.lektivo-details dl,
+.lektivo-schedule-details {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 0.25em 1em;
+	margin: 0 0 1.5em;
+}
+
+.lektivo-details dt,
+.lektivo-schedule-details dt {
+	font-weight: 600;
+}
+
+/* ── Pricing tiers ───────────────────────────────────────────────── */
+
+.lektivo-pricing {
+	margin-bottom: 1.5em;
+}
+
+.lektivo-pricing-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.lektivo-pricing-tier {
+	display: flex;
+	justify-content: space-between;
+	gap: 1em;
+	padding: 0.4em 0;
+	border-bottom: 1px solid currentcolor;
+	opacity: 0.8;
+}
+
+.lektivo-pricing-tier:last-child {
+	border-bottom: none;
+}
+
+.lektivo-tier-label {
+	flex: 1;
+}
+
+.lektivo-tier-price {
+	white-space: nowrap;
+	font-weight: 600;
+}
+
+/* ── Booking button ──────────────────────────────────────────────── */
+
+.lektivo-booking {
+	margin: 1.5em 0;
+}
+
+.lektivo-btn {
+	display: inline-block;
+	padding: 0.6em 1.4em;
+	text-decoration: none;
+	border: 2px solid currentcolor;
+	cursor: pointer;
+}
+
+/* ── Taxonomy terms ──────────────────────────────────────────────── */
+
+.lektivo-taxonomies {
+	margin-top: 1.5em;
+}
+
+.lektivo-terms {
+	margin: 0.25em 0;
+}
+
+/* ── Archive list ────────────────────────────────────────────────── */
+
+.lektivo-archive-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.lektivo-archive-item {
+	display: flex;
+	gap: 1em;
+	padding: 1em 0;
+	border-bottom: 1px solid currentcolor;
+	opacity: 0.9;
+}
+
+.lektivo-archive-item:last-child {
+	border-bottom: none;
+}
+
+.lektivo-archive-thumb img {
+	display: block;
+	width: 100px;
+	height: auto;
+	object-fit: cover;
+}
+
+.lektivo-archive-title {
+	margin: 0 0 0.4em;
+	font-size: 1.1em;
+}
+
+.lektivo-archive-title a {
+	text-decoration: none;
+}
+
+.lektivo-schedule-time {
+	margin: 0.25em 0;
+}

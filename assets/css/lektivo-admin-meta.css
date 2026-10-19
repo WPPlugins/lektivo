@@ -1,0 +1,26 @@
+/**
+ * Scoped styles for Lektivo admin meta boxes.
+ *
+ * Selectors are prefixed so they cannot restyle core wp-admin UI.
+ */
+
+.lektivo-row {
+	display: flex;
+	gap: 8px;
+	margin-bottom: 6px;
+	align-items: center;
+}
+
+.lektivo-row input {
+	flex: 1;
+}
+
+.lektivo-section {
+	margin-bottom: 16px;
+}
+
+.lektivo-label {
+	font-weight: 600;
+	display: block;
+	margin-bottom: 4px;
+}

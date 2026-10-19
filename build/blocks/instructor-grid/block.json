@@ -1,0 +1,51 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "lektivo/instructor-grid",
+  "version": "0.1.0",
+  "title": "Instructor Grid",
+  "category": "widgets",
+  "icon": "groups",
+  "description": "Displays a grid of instructor cards with photo, name, role, and specialties.",
+  "supports": {
+    "align": [
+      "wide",
+      "full"
+    ],
+    "html": false
+  },
+  "textdomain": "lektivo",
+  "attributes": {
+    "columns": {
+      "type": "integer",
+      "default": 3
+    },
+    "showImage": {
+      "type": "boolean",
+      "default": true
+    },
+    "showRole": {
+      "type": "boolean",
+      "default": true
+    },
+    "showSpecialties": {
+      "type": "boolean",
+      "default": true
+    },
+    "showEmail": {
+      "type": "boolean",
+      "default": false
+    },
+    "postsPerPage": {
+      "type": "integer",
+      "default": 12
+    },
+    "orderBy": {
+      "type": "string",
+      "default": "title"
+    }
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "editorStyle": "file:./index.css"
+}
