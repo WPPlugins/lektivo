@@ -130,6 +130,7 @@ class LocationMetaBox {
 							<input type="text"
 								name="_lektivo_location_rooms[]"
 								value="<?php echo esc_attr( (string) $room ); ?>"
+								aria-label="<?php esc_attr_e( 'Room', 'lektivo' ); ?>"
 								class="regular-text">
 							<button type="button" class="button lektivo-remove-row">
 								<?php esc_html_e( 'Remove', 'lektivo' ); ?>

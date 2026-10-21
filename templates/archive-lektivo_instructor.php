@@ -34,9 +34,10 @@ lektivo_get_header();
 			?>
 		<li class="lektivo-archive-item">
 			<?php if ( has_post_thumbnail() ) : ?>
-			<a href="<?php the_permalink(); ?>" class="lektivo-archive-thumb">
-				<?php the_post_thumbnail( 'thumbnail' ); ?>
-			</a>
+				<?php // Decorative thumbnail: the title link below is the sole permalink control (#61). ?>
+				<div class="lektivo-archive-thumb">
+					<?php the_post_thumbnail( 'thumbnail', array( 'alt' => '' ) ); ?>
+				</div>
 			<?php endif; ?>
 
 			<div class="lektivo-archive-body">

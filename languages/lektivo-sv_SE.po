@@ -126,6 +126,10 @@ msgstr "E-post"
 msgid "Specialties"
 msgstr "Specialiteter"
 
+#: src/Admin/AdminAssets.php:122 src/Admin/InstructorMetaBox.php:105
+msgid "Specialty"
+msgstr "Specialitet"
+
 #: src/Admin/InstructorMetaBox.php:114
 msgid "Add Specialty"
 msgstr "Lägg till specialitet"
@@ -282,10 +286,20 @@ msgid "No schedules found."
 msgstr "Inga scheman hittades."
 
 #. translators: %s: location name
-#: src/blocks/ScheduleViewerPremium.php:257
+#: src/blocks/ScheduleViewerPremium.php:267
 #, php-format
 msgid "Schedule at %s"
 msgstr "Schema på %s"
+
+#: src/blocks/ScheduleViewerPremium.php:241
+msgid "Skip schedule"
+msgstr "Hoppa över schemat"
+
+#. translators: 1: weekday name, 2: start time, 3: end time, 4: course title
+#: src/blocks/ScheduleViewerPremium.php:392
+#, php-format
+msgid "%1$s, %2$s – %3$s, %4$s"
+msgstr "%1$s, %2$s – %3$s, %4$s"
 
 #: src/CourseCard.php:158 src/CourseCard.php:170
 msgid "Show more"
@@ -302,6 +316,10 @@ msgstr "Läs mer"
 #: src/CourseCard.php:208 src/CourseCard.php:288
 msgid "Book now"
 msgstr "Boka nu"
+
+#: src/Helpers.php:640
+msgid "(opens in a new tab)"
+msgstr "(öppnas i en ny flik)"
 
 #. translators: %d: number of sessions
 #: src/CourseCard.php:390 src/CourseCard.php:405
@@ -368,19 +386,23 @@ msgstr "Kurser"
 msgid "Running courses (%d)"
 msgstr "Pågående kurser (%d)"
 
-#: src/FilterForm.php:116
-msgid "Filters apply as soon as you change a selection."
-msgstr "Filtren tillämpas så fort du ändrar ett val."
+#: src/CourseFilters.php:70
+msgid "Filter courses"
+msgstr "Filtrera kurser"
 
-#: src/FilterForm.php:120
+#: src/Schedule/ScheduleFilters.php:133
+msgid "Filter schedule"
+msgstr "Filtrera schema"
+
+#: src/FilterForm.php:101
 msgid "Applying filters…"
 msgstr "Tillämpar filter…"
 
-#: src/FilterForm.php:126
+#: src/FilterForm.php:106
 msgid "Apply filters"
 msgstr "Tillämpa filter"
 
-#: src/FilterForm.php:138
+#: src/FilterForm.php:112
 msgid "Reset filters"
 msgstr "Återställ filter"
 
@@ -1455,3 +1477,19 @@ msgstr ""
 #, php-format
 #~ msgid "You are on Lektivo Free. %1$s or enter a licence key on %2$s."
 #~ msgstr "Du använder Lektivo Free. %1$s eller ange en licensnyckel på %2$s."
+
+#: src/FilterForm.php
+msgid "1 course found."
+msgstr "1 kurs hittades."
+
+#: src/FilterForm.php
+msgid "%d courses found."
+msgstr "%d kurser hittades."
+
+#: src/FilterForm.php
+msgid "1 class shown."
+msgstr "1 lektion visas."
+
+#: src/FilterForm.php
+msgid "%d classes shown."
+msgstr "%d lektioner visas."

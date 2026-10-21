@@ -4,7 +4,7 @@ Tags: courses, classes, schedule, instructors, booking
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 1.3.2
+Stable tag: 1.3.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -68,6 +68,17 @@ No. Connection and optional analytics are opt-in. You stay in control from the F
 
 == Changelog ==
 
+= 1.3.3 =
+* CI: `package:wporg-free` fails when the free ZIP contains licence or plan checks (`bin/check-free-gates.php`).
+* Release: `release:wporg` always ships our own free build from `package:wporg-free` and no longer downloads the Freemius-generated free ZIP; `bin/freemius-download-free.php` is removed (#65).
+* Schedule Viewer layout and filter controls now come from a Professional-only editor script; the free editor shows only the semester picker.
+* “Book now” and “View on Map” links that open a new tab include a translated screen-reader cue “(opens in a new tab)” and a single visible ↗ cue (the legacy “Book now →” arrow is dropped so the link is not “Book now → ↗”) (#62).
+* Course, instructor and location card titles (and Schedule Viewer location headings) default to h2 so archives no longer skip from h1 to h3; Course List lifecycle sections use h2 with nested card h3, and static booking status no longer uses aria-live. Class-based CSS keeps the prior h3 card title size, weight and spacing so theme h2 styles do not enlarge the cards (#64).
+* Pricing tier, specialty and room fields in the admin meta boxes expose programmatic labels on existing rows and on rows added with “Add Tier” / “Add Specialty” / “Add Room” (#63).
+* Course and schedule filters update results in place when JavaScript is available (URL stays shareable; result count is announced to assistive tech), keep Apply for no-JS only, group fields with a fieldset legend, keep a visible focus outline on filter controls, and the course card Show more toggle exposes aria-expanded / aria-controls with a 24×24 hit target (#59).
+* Course, location and instructor cards: thumbnails are decorative (not nameless duplicate links), each course card keeps a single permalink (title) with a visible focus style, decorative info icons are hidden from assistive technology, and the plugin ships its own `.screen-reader-text` styles (#61).
+* Schedule Viewer timetable class cells expose weekday and time to assistive technology, title links meet a 24×24 minimum hit target, sticky columns no longer cover focused links, and a “Skip schedule” link bypasses long timetable regions (#60).
+* WordPress.org free build no longer ships licence-gated code (Guideline 5): course archive filtering, licence notices and the Course Filters / Location Map shortcodes are Professional-only (#65).
 = 1.3.2 =
 * Previous-release → candidate-build upgrade CI job
   (`test:upgrade-from-previous`): installs the last GitLab Release plugin

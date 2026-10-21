@@ -179,7 +179,11 @@ class CourseList {
 		}
 
 		if ( empty( $courses ) ) {
-			$empty_wrapper = get_block_wrapper_attributes();
+			$empty_wrapper = get_block_wrapper_attributes(
+				array(
+					'data-lektivo-filter-results' => 'courses',
+				)
+			);
 			return '<div ' . $empty_wrapper . '>'
 				. '<p class="lektivo-course-list__empty">'
 				. esc_html__( 'No courses found.', 'lektivo' )
@@ -204,7 +208,8 @@ class CourseList {
 
 		$wrapper_attributes = get_block_wrapper_attributes(
 			array(
-				'class' => $group_by_lifecycle ? 'lektivo-course-list--grouped' : '',
+				'class'                       => $group_by_lifecycle ? 'lektivo-course-list--grouped' : '',
+				'data-lektivo-filter-results' => 'courses',
 			)
 		);
 
@@ -321,12 +326,15 @@ class CourseList {
 			return '';
 		}
 
+		$section_options                 = $options;
+		$section_options['headingLevel'] = 3;
+
 		return '<section class="lektivo-course-list__section lektivo-course-list__section--'
 			. esc_attr( $phase ) . '">'
-			. '<h3 class="lektivo-course-list__section-heading">'
+			. '<h2 class="lektivo-course-list__section-heading">'
 			. esc_html( CourseLifecycle::get_section_heading( $phase ) )
-			. '</h3>'
-			. CourseCard::render_grid( $courses, $columns, $options )
+			. '</h2>'
+			. CourseCard::render_grid( $courses, $columns, $section_options )
 			. '</section>';
 	}
 

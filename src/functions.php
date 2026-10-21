@@ -163,7 +163,7 @@ if ( ! function_exists( 'lektivo_render_course_grid' ) ) {
 
 		$wrapper = esc_attr( lektivo_classes( 'wp-block-lektivo-course-list' ) );
 
-		return '<div class="' . $wrapper . '">' . $grid . '</div>';
+		return '<div class="' . $wrapper . '" data-lektivo-filter-results="courses">' . $grid . '</div>';
 	}
 }
 

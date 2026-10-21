@@ -102,6 +102,7 @@ class InstructorMetaBox {
 							<input type="text"
 								name="_lektivo_instructor_specialties[]"
 								value="<?php echo esc_attr( (string) $specialty ); ?>"
+								aria-label="<?php esc_attr_e( 'Specialty', 'lektivo' ); ?>"
 								class="regular-text">
 							<button type="button" class="button lektivo-remove-row">
 								<?php esc_html_e( 'Remove', 'lektivo' ); ?>

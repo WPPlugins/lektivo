@@ -28,6 +28,34 @@
 		);
 	}
 
+	function specialtyLabel() {
+		return (
+			( window.lektivoAdminMeta &&
+				window.lektivoAdminMeta.specialtyLabel ) ||
+			'Specialty'
+		);
+	}
+
+	function roomLabel() {
+		return (
+			( window.lektivoAdminMeta && window.lektivoAdminMeta.roomLabel ) ||
+			'Room'
+		);
+	}
+
+	/**
+	 * Escape a value for use inside a double-quoted HTML attribute.
+	 *
+	 * @param {string} value Raw attribute value.
+	 * @return {string} Escaped value.
+	 */
+	function escapeAttr( value ) {
+		return String( value )
+			.replace( /&/g, '&amp;' )
+			.replace( /"/g, '&quot;' )
+			.replace( /</g, '&lt;' );
+	}
+
 	/**
 	 * Next unique pricing-tier index for POST field names.
 	 *
@@ -78,13 +106,18 @@
 		const index = nextPricingIndex( container );
 		const row = document.createElement( 'div' );
 		row.className = 'lektivo-row';
+		const labelText = escapeAttr( labelPlaceholder() );
+		const priceText = escapeAttr( pricePlaceholder() );
 		row.innerHTML =
 			'<input type="text"' +
 			' name="_lektivo_course_pricing[' +
 			index +
 			'][label]"' +
 			' placeholder="' +
-			labelPlaceholder().replace( /"/g, '&quot;' ) +
+			labelText +
+			'"' +
+			' aria-label="' +
+			labelText +
 			'"' +
 			' class="regular-text">' +
 			' <input type="text"' +
@@ -92,7 +125,10 @@
 			index +
 			'][price]"' +
 			' placeholder="' +
-			pricePlaceholder().replace( /"/g, '&quot;' ) +
+			priceText +
+			'"' +
+			' aria-label="' +
+			priceText +
 			'"' +
 			' class="regular-text">' +
 			' <button type="button" class="button lektivo-remove-row">' +
@@ -114,6 +150,9 @@
 		row.innerHTML =
 			'<input type="text"' +
 			' name="_lektivo_instructor_specialties[]"' +
+			' aria-label="' +
+			escapeAttr( specialtyLabel() ) +
+			'"' +
 			' class="regular-text">' +
 			' <button type="button" class="button lektivo-remove-row">' +
 			removeLabel() +
@@ -134,6 +173,9 @@
 		row.innerHTML =
 			'<input type="text"' +
 			' name="_lektivo_location_rooms[]"' +
+			' aria-label="' +
+			escapeAttr( roomLabel() ) +
+			'"' +
 			' class="regular-text">' +
 			' <button type="button" class="button lektivo-remove-row">' +
 			removeLabel() +

@@ -570,4 +570,19 @@ class Helpers {
 
 		return '' !== $address ? $address : $city;
 	}
+
+	/**
+	 * Markup appended to links that open in a new tab.
+	 *
+	 * Includes a translated screen-reader cue and a visible indicator (#62).
+	 *
+	 * @since 1.3.3
+	 * @return string Escaped HTML suffix for the link contents.
+	 */
+	public static function new_tab_link_suffix(): string {
+		return '<span class="screen-reader-text"> '
+			. esc_html__( '(opens in a new tab)', 'lektivo' )
+			. '</span>'
+			. '<span class="lektivo-new-tab" aria-hidden="true">&#8599;</span>';
+	}
 }

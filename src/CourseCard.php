@@ -44,6 +44,7 @@ class CourseCard {
 			'showPricing'    => true,
 			'bookingPolicy'  => CourseLifecycle::DEFAULT_BOOKING_POLICY,
 			'semesterId'     => 0,
+			'headingLevel'   => 2,
 		);
 	}
 
@@ -56,7 +57,7 @@ class CourseCard {
 	 * @since 0.2.0
 	 * @param array<int, int|\WP_Post>       $courses Course IDs or post objects, in display order.
 	 * @param int                            $columns Number of columns (1-3).
-	 * @param array<string, bool|string|int> $options Display flags: showDifficulty, showExcerpt, showPricing, bookingPolicy, semesterId.
+	 * @param array<string, bool|string|int> $options Display flags: showDifficulty, showExcerpt, showPricing, bookingPolicy, semesterId, headingLevel.
 	 * @return string Rendered HTML, or empty string when there are no courses.
 	 */
 	public static function render_grid( array $courses, int $columns = 1, array $options = array() ): string {
@@ -89,7 +90,7 @@ class CourseCard {
 	 *
 	 * @since 0.2.0
 	 * @param int                            $post_id Course post ID.
-	 * @param array<string, bool|string|int> $options Display flags: showDifficulty, showExcerpt, showPricing, semesterId.
+	 * @param array<string, bool|string|int> $options Display flags: showDifficulty, showExcerpt, showPricing, semesterId, headingLevel (2–6, default 2).
 	 * @return string Rendered HTML, or empty string when the post is not a published course.
 	 */
 	public static function render_card( int $post_id, array $options = array() ): string {
@@ -103,6 +104,7 @@ class CourseCard {
 		$show_pricing    = (bool) ( $options['showPricing'] ?? true );
 		$booking_policy  = (string) ( $options['bookingPolicy'] ?? CourseLifecycle::DEFAULT_BOOKING_POLICY );
 		$semester_id     = (int) ( $options['semesterId'] ?? 0 );
+		$heading_level   = self::sanitize_heading_level( $options['headingLevel'] ?? 2 );
 
 		$permalink = (string) get_permalink( $post_id );
 		$terms     = self::get_course_terms( $post_id );
@@ -135,11 +137,12 @@ class CourseCard {
 		}
 		echo '</div>';
 
-		// Title.
-		echo '<h3 class="lektivo-course-card__title">';
+		// Title (h2 by default so archives go h1 → h2; nested lists can pass headingLevel 3).
+		$title_tag = 'h' . $heading_level;
+		echo '<' . esc_html( $title_tag ) . ' class="lektivo-course-card__title">';
 		echo '<a href="' . esc_url( $permalink ) . '">'
 			. esc_html( $course_post->post_title ) . '</a>';
-		echo '</h3>';
+		echo '</' . esc_html( $title_tag ) . '>';
 
 		$info_items = self::build_info_items( $post_id, true, $show_pricing, $semester_id );
 
@@ -154,9 +157,11 @@ class CourseCard {
 			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core content filter.
 			$content = apply_filters( 'the_content', $course_post->post_content );
 			if ( ! empty( $content ) ) {
+				self::enqueue_toggle_assets();
+
 				$unique_id  = 'lektivo-desc-' . $post_id;
-				$show_label = esc_attr__( 'Show more', 'lektivo' );
-				$hide_label = esc_attr__( 'Show less', 'lektivo' );
+				$show_label = __( 'Show more', 'lektivo' );
+				$hide_label = __( 'Show less', 'lektivo' );
 
 				echo '<div class="lektivo-course-card__description" id="' . esc_attr( $unique_id ) . '">';
 				echo '<div class="lektivo-course-card__excerpt">'
@@ -164,10 +169,10 @@ class CourseCard {
 					. '</div>';
 				echo '</div>';
 				echo '<button type="button" class="lektivo-course-card__toggle" '
-					. 'onclick="var t=document.getElementById(\'' . esc_js( $unique_id ) . '\');'
-					. 'var o=t.classList.toggle(\'is-open\');'
-					. 'this.textContent=o?\'' . esc_js( $hide_label ) . '\':\'' . esc_js( $show_label ) . '\';">'
-					. esc_html__( 'Show more', 'lektivo' )
+					. 'aria-expanded="false" aria-controls="' . esc_attr( $unique_id ) . '" '
+					. 'data-lektivo-show-label="' . esc_attr( $show_label ) . '" '
+					. 'data-lektivo-hide-label="' . esc_attr( $hide_label ) . '">'
+					. esc_html( $show_label )
 					. '</button>';
 			}
 		}
@@ -195,27 +200,29 @@ class CourseCard {
 			echo '</ul>';
 		}
 
-		echo '<div class="lektivo-course-card__footer">';
+		// Title link above is the sole permalink; omit a second “Read more” (#61).
+		// Book / status sit in the footer (different destination or static text).
+		$booking_enabled = CourseLifecycle::is_booking_link_enabled( $post_id, $booking_policy );
+		$status_label    = $booking_enabled
+			? ''
+			: CourseLifecycle::get_booking_status_label( $post_id, $booking_policy );
 
-		// Read more link — left-aligned at the bottom.
-		echo '<a class="lektivo-course-card__read-more" href="' . esc_url( $permalink ) . '">'
-			. esc_html__( 'Read more', 'lektivo' ) . '</a>';
-
-		// Book now link — right-aligned at the bottom.
-		if ( CourseLifecycle::is_booking_link_enabled( $post_id, $booking_policy ) ) {
-			echo '<a class="lektivo-course-card__book-link" href="'
-				. esc_url( $booking_url ) . '" target="_blank" rel="noopener">'
-				. esc_html__( 'Book now', 'lektivo' )
-				. ' &rarr;</a>';
-		} else {
-			$status_label = CourseLifecycle::get_booking_status_label( $post_id, $booking_policy );
-			if ( '' !== $status_label ) {
-				echo '<span class="lektivo-course-card__book-status" aria-live="polite">'
+		if ( $booking_enabled || '' !== $status_label ) {
+			echo '<div class="lektivo-course-card__footer">';
+			if ( $booking_enabled ) {
+				echo '<a class="lektivo-course-card__book-link" href="'
+					. esc_url( $booking_url ) . '" target="_blank" rel="noopener">'
+					. esc_html__( 'Book now', 'lektivo' )
+					. Helpers::new_tab_link_suffix() // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in helper.
+					. '</a>';
+			} else {
+				// Static server-rendered status — no aria-live (#64).
+				echo '<span class="lektivo-course-card__book-status">'
 					. esc_html( $status_label )
 					. '</span>';
 			}
+			echo '</div>';
 		}
-		echo '</div>';
 
 		echo '</div>'; // .lektivo-course-card__body
 		echo '</li>';
@@ -286,6 +293,7 @@ class CourseCard {
 			echo '<a class="lektivo-course-sidebar__book-link wp-block-button__link wp-element-button" href="'
 				. esc_url( $booking_url ) . '" target="_blank" rel="noopener">'
 				. esc_html__( 'Book now', 'lektivo' )
+				. Helpers::new_tab_link_suffix() // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in helper.
 				. '</a>';
 			echo '</div>';
 		}
@@ -293,6 +301,69 @@ class CourseCard {
 		echo '</div>';
 
 		return Compat\LegacyCourseKit::dualize_css_classes( (string) ob_get_clean() );
+	}
+
+	/**
+	 * Enqueues the Show more toggle script and hit-target styles once per request.
+	 *
+	 * Inline onclick is avoided so aria-expanded stays in sync with is-open
+	 * (WCAG 4.1.2). Min 24×24 hit target overrides theme padding:0 (2.5.8) (#59).
+	 *
+	 * @since 1.3.3
+	 * @return void
+	 */
+	private static function enqueue_toggle_assets(): void {
+		static $enqueued = false;
+
+		if ( $enqueued ) {
+			return;
+		}
+
+		$enqueued    = true;
+		$plugin_file = dirname( __DIR__, 1 ) . '/lektivo.php';
+		$relative    = 'src/js/course-card-toggle.js';
+		$path        = dirname( $plugin_file ) . '/' . $relative;
+		$version     = is_readable( $path ) ? (string) filemtime( $path ) : '1.3.3';
+
+		wp_enqueue_script(
+			'lektivo-course-card-toggle',
+			plugins_url( $relative, $plugin_file ),
+			array(),
+			$version,
+			true
+		);
+
+		$style_handle = 'lektivo-course-card-toggle';
+		wp_register_style( $style_handle, false, array(), $version );
+		wp_enqueue_style( $style_handle );
+		wp_add_inline_style(
+			$style_handle,
+			'.lektivo-course-card__toggle{'
+			. 'box-sizing:border-box;'
+			. 'display:inline-flex;'
+			. 'align-items:center;'
+			. 'justify-content:center;'
+			. 'min-width:24px;'
+			. 'min-height:24px;'
+			. 'padding:0.25rem 0.5rem;'
+			. 'margin:0;'
+			. 'border:0;'
+			. 'background:transparent;'
+			. 'font:inherit;'
+			. 'line-height:1.25;'
+			. 'color:inherit;'
+			. 'text-decoration:underline;'
+			. 'cursor:pointer;'
+			. '}'
+			. '.lektivo-course-card__toggle:focus{'
+			. 'outline:2px solid currentcolor;'
+			. 'outline-offset:2px;'
+			. '}'
+			. '.lektivo-course-card__toggle:focus-visible{'
+			. 'outline:2px solid currentcolor;'
+			. 'outline-offset:2px;'
+			. '}'
+		);
 	}
 
 	/**
@@ -544,7 +615,7 @@ class CourseCard {
 	 * @return string
 	 */
 	private static function svg_icon_calendar(): string {
-		return '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
+		return '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
 	}
 
 	/**
@@ -554,7 +625,7 @@ class CourseCard {
 	 * @return string
 	 */
 	private static function svg_icon_clock(): string {
-		return '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>';
+		return '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>';
 	}
 
 	/**
@@ -564,7 +635,7 @@ class CourseCard {
 	 * @return string
 	 */
 	private static function svg_icon_location(): string {
-		return '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+		return '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
 	}
 
 	/**
@@ -574,7 +645,7 @@ class CourseCard {
 	 * @return string
 	 */
 	private static function svg_icon_price(): string {
-		return '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>';
+		return '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>';
 	}
 
 	/**
@@ -584,7 +655,7 @@ class CourseCard {
 	 * @return string
 	 */
 	private static function svg_icon_category(): string {
-		return '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v6"/><path d="M8 11 5 8"/><path d="m16 9 4-4"/><path d="M12 13l-2 9"/><path d="m12 13 5 7"/></svg>';
+		return '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="2"/><path d="M12 7v6"/><path d="M8 11 5 8"/><path d="m16 9 4-4"/><path d="M12 13l-2 9"/><path d="m12 13 5 7"/></svg>';
 	}
 
 	/**
@@ -594,7 +665,7 @@ class CourseCard {
 	 * @return string
 	 */
 	private static function svg_icon_style(): string {
-		return '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
+		return '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
 	}
 
 	/**
@@ -604,6 +675,24 @@ class CourseCard {
 	 * @return string
 	 */
 	private static function svg_icon_difficulty(): string {
-		return '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14V9"/><path d="M4.93 19A9 9 0 0 1 12 5"/><path d="M19.07 19A9 9 0 0 0 12 5"/></svg>';
+		return '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 14V9"/><path d="M4.93 19A9 9 0 0 1 12 5"/><path d="M19.07 19A9 9 0 0 0 12 5"/></svg>';
+	}
+
+	/**
+	 * Clamps a card title heading level to the allowed range (2–6).
+	 *
+	 * Defaults to 2 so archive outlines go from page h1 to card h2 (#64).
+	 *
+	 * @since 1.3.3
+	 * @param mixed $level Requested heading level.
+	 * @return int
+	 */
+	private static function sanitize_heading_level( mixed $level ): int {
+		$normalized = (int) $level;
+		if ( $normalized < 2 || $normalized > 6 ) {
+			return 2;
+		}
+
+		return $normalized;
 	}
 }

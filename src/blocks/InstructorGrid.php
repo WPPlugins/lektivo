@@ -143,18 +143,23 @@ class InstructorGrid {
 			echo '<li class="lektivo-instructor-card">';
 
 			if ( $show_image && has_post_thumbnail( $post_id ) ) {
+				// Decorative thumbnail: the name link below is the sole permalink (#61).
 				echo '<div class="lektivo-instructor-card__image">';
-				echo get_the_post_thumbnail( $post_id, 'thumbnail' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo get_the_post_thumbnail( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					$post_id,
+					'thumbnail',
+					array( 'alt' => '' )
+				);
 				echo '</div>';
 			}
 
 			echo '<div class="lektivo-instructor-card__body">';
 
-			echo '<h3 class="lektivo-instructor-card__name">';
+			echo '<h2 class="lektivo-instructor-card__name">';
 			echo '<a href="' . esc_url( (string) $permalink ) . '">'
 				. esc_html( $instructor_post->post_title )
 				. '</a>';
-			echo '</h3>';
+			echo '</h2>';
 
 			if ( $show_role && '' !== $role ) {
 				echo '<p class="lektivo-instructor-card__role">'

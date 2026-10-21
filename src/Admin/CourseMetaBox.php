@@ -133,11 +133,13 @@ class CourseMetaBox {
 								name="_lektivo_course_pricing[<?php echo (int) $i; ?>][label]"
 								value="<?php echo esc_attr( (string) ( $tier['label'] ?? '' ) ); ?>"
 								placeholder="<?php esc_attr_e( 'Label', 'lektivo' ); ?>"
+								aria-label="<?php esc_attr_e( 'Label', 'lektivo' ); ?>"
 								class="regular-text">
 							<input type="text"
 								name="_lektivo_course_pricing[<?php echo (int) $i; ?>][price]"
 								value="<?php echo esc_attr( (string) ( $tier['price'] ?? '' ) ); ?>"
 								placeholder="<?php esc_attr_e( 'Price', 'lektivo' ); ?>"
+								aria-label="<?php esc_attr_e( 'Price', 'lektivo' ); ?>"
 								class="regular-text">
 							<button type="button" class="button lektivo-remove-row">
 								<?php esc_html_e( 'Remove', 'lektivo' ); ?>

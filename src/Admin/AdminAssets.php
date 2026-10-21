@@ -115,9 +115,11 @@ class AdminAssets {
 			$js_handle,
 			'lektivoAdminMeta',
 			array(
-				'removeLabel' => __( 'Remove', 'lektivo' ),
-				'labelLabel'  => __( 'Label', 'lektivo' ),
-				'priceLabel'  => __( 'Price', 'lektivo' ),
+				'removeLabel'    => __( 'Remove', 'lektivo' ),
+				'labelLabel'     => __( 'Label', 'lektivo' ),
+				'priceLabel'     => __( 'Price', 'lektivo' ),
+				'specialtyLabel' => __( 'Specialty', 'lektivo' ),
+				'roomLabel'      => __( 'Room', 'lektivo' ),
 			)
 		);
 

@@ -120,6 +120,50 @@
 	object-fit: cover;
 }
 
+/*
+ * Bundled so plugin markup using .screen-reader-text works without a theme
+ * that ships the WordPress core helper class (#61).
+ */
+.screen-reader-text {
+	border: 0;
+	clip: rect(1px, 1px, 1px, 1px);
+	clip-path: inset(50%);
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute;
+	width: 1px;
+	word-wrap: normal !important;
+}
+
+/* Visible cue for links that open in a new tab (#62). */
+.lektivo-new-tab {
+	display: inline-block;
+	font-weight: 600;
+	margin-inline-start: 0.2em;
+}
+
+.screen-reader-text:focus {
+	background-color: #f1f1f1;
+	border-radius: 3px;
+	box-shadow: 0 0 2px 2px rgba(0, 0, 0, 0.6);
+	clip: auto !important;
+	clip-path: none;
+	color: #21759b;
+	display: block;
+	font-size: 0.875rem;
+	font-weight: 700;
+	height: auto;
+	left: 5px;
+	line-height: normal;
+	padding: 15px 23px 14px;
+	text-decoration: none;
+	top: 5px;
+	width: auto;
+	z-index: 100000;
+}
+
 .lektivo-archive-title {
 	margin: 0 0 0.4em;
 	font-size: 1.1em;
@@ -127,6 +171,48 @@
 
 .lektivo-archive-title a {
 	text-decoration: none;
+}
+
+/*
+ * Card / section headings stay visually at the old h3 size when markup uses
+ * h2 for heading order (#64). Themes style h2 and h3 differently; class rules
+ * keep the prior card look without relying on the element tag.
+ */
+.lektivo-course-card__title {
+	margin: 0 0 0.75rem;
+	font-size: 1.2rem;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+.lektivo-instructor-card__name,
+.lektivo-location-card__name {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--medium, 1.125rem);
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.lektivo-course-list__section-heading {
+	margin: 0 0 var(--wp--preset--spacing--30, 1.25rem);
+	font-size: var(--wp--preset--font-size--large, 1.35rem);
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.lektivo-schedule-viewer__grid-location {
+	margin: 0 0 0.85rem;
+	font-size: 0.85rem;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	line-height: 1.3;
+	text-transform: uppercase;
+}
+
+/* Visible focus for the sole course-card permalink (#61). */
+.lektivo-course-card__title a:focus-visible {
+	outline: 2px solid currentcolor;
+	outline-offset: 2px;
 }
 
 .lektivo-schedule-time {
