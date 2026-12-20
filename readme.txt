@@ -2,9 +2,9 @@
 Contributors: ephracis
 Tags: courses, classes, schedule, instructors, booking
 Requires at least: 7.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 1.3.3
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,7 +26,7 @@ Lektivo handles **content and structure**. Booking and payment stay with your ex
 
 * Interactive timetable Schedule Viewer (location panels, weekday grid, mobile day cards)
 * Course and schedule archive filters (Professional only, including trials)
-* Location Map block and map embeds
+* Location Map block and map embeds (Google iframe by default; optional address card)
 * Testimonials (CPT, admin meta, theme showcase support)
 * Related-course and instructor-course showcase helpers for rich theme cards
 * Freemius updates and priority support
@@ -36,6 +36,8 @@ Style sample packs and testimonial sample data (latin-heat and other Dance lab p
 = Privacy note =
 
 Lektivo uses the Freemius SDK for licensing and optional opt-in analytics. Freemius only connects after you choose to opt in or start an upgrade. The free plugin on WordPress.org does not phone home without consent.
+
+On Lektivo Professional, location map embeds use a Google Maps iframe by default, so the visitor’s browser loads content from Google when the page is viewed. Under Settings → Lektivo you can switch to an address card with a Directions button instead; then Google Maps is contacted only when someone opens directions (and on iOS an Apple Maps link is also offered). See docs/LOCATION-MAP.md.
 
 == Installation ==
 
@@ -66,7 +68,37 @@ Yes. Your courses, instructors, locations, and schedules stay in place. Professi
 
 No. Connection and optional analytics are opt-in. You stay in control from the Freemius screens in wp-admin.
 
+= How do I get updates? =
+
+**Lektivo Free** on WordPress.org receives updates through the Plugins screen when a new version is published on wordpress.org. **Lektivo Professional** receives updates through Freemius while your licence is active (renew or connect under Freemius in wp-admin). The companion **Lektivo Dance** theme updates from wordpress.org on the Themes screen.
+
+WordPress does not turn on automatic updates by itself. After you activate Lektivo, an administrator may see a one-time notice offering to enable automatic updates for Lektivo and, when the Dance theme is installed, for Lektivo Dance. You can turn automatic updates off again on **Plugins → Installed Plugins** (Lektivo) or **Appearance → Themes** (Lektivo Dance).
+
+== Screenshots ==
+
+1. Course archive with upcoming course cards, session times, locations, and booking details.
+2. Instructor grid with photos, roles, and short bios.
+3. Schedule Viewer on the free plan: classes listed by day and time.
+4. Professional Schedule Viewer: weekly timetable with course archive filters.
+5. Professional Location Map: venue cards with addresses and embedded maps.
+
 == Changelog ==
+
+= 1.4.0 =
+* Lektivo is now available in German (de_DE). Course and schedule pages, block editor controls and wp-admin screens follow the site language when German is selected.
+* Courses can have an optional difficulty range, for example Beginner – Intermediate, shown on course cards and single course pages and respected by filters. Courses with a single level keep working as before.
+* Each schedule can have its own number of sessions, duration and pricing tiers. On upgrade, published schedules copy these values from their course when their own fields are still empty.
+* Terms can have optional holidays and breaks text, shown at the top of the courses page and the Course List (also as shortcode) for current and upcoming terms.
+* A term's Open for booking date can include a time of day in the site timezone, so booking opens and the current term switches at that time instead of at midnight.
+* Settings → Lektivo can switch location maps to an address card with the venue name, address and a Directions button (plus Apple Maps on iOS), so Google is only contacted when a visitor opens directions. The embedded Google map stays the default.
+* Administrators see a one-time notice offering to turn on automatic updates for Lektivo and, if installed, the Lektivo Dance theme.
+* Tested with WordPress 7.2.
+* The Course List groups courses under Upcoming courses and Running now headings. The Past courses section is off by default; turn on Show past courses section to include it.
+* Sessions, duration and pricing are edited on each schedule instead of on the course. Course cards and single course pages show the schedule's values and fall back to the course's, and pricing tiers are listed next to duration and sessions.
+* Location cards use one layout for both map modes, with the venue name and address shown once. The venue name links to the location page, and so does the rest of the card except the map and the Directions buttons.
+* Semester admin screens now explain that start and end dates decide when courses count as upcoming, running or past, and warn when the date range is incomplete or reversed.
+* Course cards and the single course sidebar pick the schedule of the open or listed term before linking to booking, follow the term's open-for-booking date, and show "Booking opens soon" until then.
+* The Course List shows "No courses found." when every matching course is past and Show past courses section is off, instead of an empty list. This is common between terms.
 
 = 1.3.3 =
 * CI: `package:wporg-free` fails when the free ZIP contains licence or plan checks (`bin/check-free-gates.php`).

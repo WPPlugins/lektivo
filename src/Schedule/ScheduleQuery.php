@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Lektivo\Schedule;
 
+use Lektivo\CourseDifficulty;
 use Lektivo\CourseQuery;
 use Lektivo\Helpers;
 use Lektivo\LinkedPost;
@@ -256,19 +257,17 @@ class ScheduleQuery {
 	 * @return array{name: string, color: string}
 	 */
 	private function difficulty_for_course( int $course_id ): array {
-		$terms = get_the_terms( $course_id, 'lektivo_difficulty' );
-		if ( ! is_array( $terms ) || array() === $terms ) {
+		$from = CourseDifficulty::get_from_term( $course_id );
+		if ( null === $from ) {
 			return array(
 				'name'  => '',
 				'color' => '#D4A843',
 			);
 		}
 
-		$term = $terms[0];
-
 		return array(
-			'name'  => (string) $term->name,
-			'color' => Difficulty::get_color( (int) $term->term_id ),
+			'name'  => CourseDifficulty::get_display_name( $course_id ),
+			'color' => Difficulty::get_color( (int) $from->term_id ),
 		);
 	}
 }

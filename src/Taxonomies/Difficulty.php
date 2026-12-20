@@ -273,6 +273,17 @@ class Difficulty {
 	}
 
 	/**
+	 * Returns the configured sort order for a difficulty term.
+	 *
+	 * @since 1.4.0
+	 * @param int $term_id Difficulty term ID.
+	 * @return int
+	 */
+	public static function get_sort_order( int $term_id ): int {
+		return (int) get_term_meta( $term_id, '_lektivo_difficulty_sort_order', true );
+	}
+
+	/**
 	 * Returns a lighter variant of a hex colour for badge backgrounds.
 	 *
 	 * @since 0.2.0

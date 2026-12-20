@@ -147,7 +147,7 @@ class CourseList {
 		$booking_policy     = CourseLifecycle::BOOKING_UPCOMING_ONLY === $booking_policy_raw
 			? CourseLifecycle::BOOKING_UPCOMING_ONLY
 			: CourseLifecycle::DEFAULT_BOOKING_POLICY;
-		$show_past_section  = (bool) ( $attributes['showPastSection'] ?? true );
+		$show_past_section  = (bool) ( $attributes['showPastSection'] ?? false );
 
 		$phase_filter_active = in_array(
 			$lifecycle_filter,
@@ -198,6 +198,8 @@ class CourseList {
 			$courses = array_slice( $courses, 0, $posts_per_page );
 		}
 
+		$semester_attribute = (int) ( $attributes['semesterId'] ?? 0 );
+
 		$options = array(
 			'showDifficulty' => $show_difficulty,
 			'showExcerpt'    => $show_excerpt,
@@ -213,28 +215,37 @@ class CourseList {
 			)
 		);
 
-		$inner = $group_by_lifecycle
-			? $this->render_grouped( $courses, $columns, $options, $show_past_section )
-			: CourseCard::render_grid( $courses, $columns, $options );
+		if ( $group_by_lifecycle ) {
+			$inner = $this->render_grouped( $courses, $columns, $options, $show_past_section, $semester_attribute );
+			// Past-only pools with showPastSection off yield no sections — still
+			// show the empty message so archives are not a blank wrapper.
+			if ( '' === $inner ) {
+				return '<div ' . $wrapper_attributes . '>'
+					. '<p class="lektivo-course-list__empty">'
+					. esc_html__( 'No courses found.', 'lektivo' )
+					. '</p>'
+					. '</div>';
+			}
+		} else {
+			$holidays = Helpers::render_course_list_holidays_notices( $semester_attribute, $courses );
+			$inner    = $holidays . CourseCard::render_grid( $courses, $columns, $options );
+		}
 
 		return '<div ' . $wrapper_attributes . '>' . $inner . '</div>';
 	}
 
 	/**
-	 * Renders lifecycle sections: upcoming grid first, running in a disclosure.
-	 *
-	 * When exactly one of upcoming, running, or past has courses, returns a
-	 * plain grid with no section heading or disclosure — headings only help
-	 * when more than one group is present.
+	 * Renders lifecycle sections with headings for each visible group.
 	 *
 	 * @since 1.1.0
 	 * @param array<int, \WP_Post>       $courses           Sorted course posts.
 	 * @param int                        $columns           Grid columns.
 	 * @param array<string, bool|string> $options           CourseCard options.
 	 * @param bool                       $show_past_section Whether to include past courses.
+	 * @param int                        $semester_filter   Block `semesterId` (-1, 0, or term ID).
 	 * @return string
 	 */
-	private function render_grouped( array $courses, int $columns, array $options, bool $show_past_section ): string {
+	private function render_grouped( array $courses, int $columns, array $options, bool $show_past_section, int $semester_filter ): string {
 		$groups = CourseLifecycle::group_courses( $courses );
 
 		$upcoming = $groups[ CourseLifecycle::PHASE_UPCOMING ];
@@ -248,67 +259,19 @@ class CourseList {
 			$past = array();
 		}
 
-		$non_empty = array_filter(
-			array(
-				CourseLifecycle::PHASE_UPCOMING => $upcoming,
-				CourseLifecycle::PHASE_RUNNING  => $running,
-				CourseLifecycle::PHASE_PAST     => $past,
-			)
-		);
+		$sections = array();
 
-		if ( 1 === count( $non_empty ) ) {
-			return CourseCard::render_grid( reset( $non_empty ), $columns, $options );
+		if ( ! empty( $upcoming ) ) {
+			$sections[ CourseLifecycle::PHASE_UPCOMING ] = $upcoming;
 		}
-
-		if ( empty( $upcoming ) ) {
-			return $this->render_stacked_sections(
-				array(
-					CourseLifecycle::PHASE_RUNNING => $running,
-					CourseLifecycle::PHASE_PAST    => $past,
-				),
-				$columns,
-				$options
-			);
-		}
-
-		$html = CourseCard::render_grid( $upcoming, $columns, $options );
-
 		if ( ! empty( $running ) ) {
-			$html .= $this->render_running_disclosure( $running, $columns, $options );
+			$sections[ CourseLifecycle::PHASE_RUNNING ] = $running;
 		}
-
 		if ( ! empty( $past ) ) {
-			$html .= $this->render_lifecycle_section(
-				CourseLifecycle::PHASE_PAST,
-				$past,
-				$columns,
-				$options
-			);
+			$sections[ CourseLifecycle::PHASE_PAST ] = $past;
 		}
 
-		return $html;
-	}
-
-	/**
-	 * Renders running courses inside a native details/summary disclosure.
-	 *
-	 * @since 1.1.0
-	 * @param array<int, \WP_Post>       $running Running course posts.
-	 * @param int                        $columns Grid columns.
-	 * @param array<string, bool|string> $options CourseCard options.
-	 * @return string
-	 */
-	private function render_running_disclosure( array $running, int $columns, array $options ): string {
-		$count = count( $running );
-
-		return '<details class="lektivo-course-list__disclosure lektivo-course-list__disclosure--running">'
-			. '<summary class="lektivo-course-list__disclosure-summary">'
-			. esc_html( CourseLifecycle::get_running_disclosure_label( $count ) )
-			. '</summary>'
-			. '<div class="lektivo-course-list__disclosure-content">'
-			. CourseCard::render_grid( $running, $columns, $options )
-			. '</div>'
-			. '</details>';
+		return $this->render_stacked_sections( $sections, $columns, $options, $semester_filter );
 	}
 
 	/**
@@ -318,10 +281,11 @@ class CourseList {
 	 * @param string                     $phase   Lifecycle phase slug.
 	 * @param array<int, \WP_Post>       $courses Course posts for the phase.
 	 * @param int                        $columns Grid columns.
-	 * @param array<string, bool|string> $options CourseCard options.
+	 * @param array<string, bool|string> $options         CourseCard options.
+	 * @param int                        $semester_filter Block `semesterId` (-1, 0, or term ID).
 	 * @return string
 	 */
-	private function render_lifecycle_section( string $phase, array $courses, int $columns, array $options ): string {
+	private function render_lifecycle_section( string $phase, array $courses, int $columns, array $options, int $semester_filter ): string {
 		if ( empty( $courses ) ) {
 			return '';
 		}
@@ -329,11 +293,14 @@ class CourseList {
 		$section_options                 = $options;
 		$section_options['headingLevel'] = 3;
 
+		$holidays = Helpers::render_grouped_section_holidays_notices( $phase, $courses, $semester_filter );
+
 		return '<section class="lektivo-course-list__section lektivo-course-list__section--'
 			. esc_attr( $phase ) . '">'
 			. '<h2 class="lektivo-course-list__section-heading">'
 			. esc_html( CourseLifecycle::get_section_heading( $phase ) )
 			. '</h2>'
+			. $holidays
 			. CourseCard::render_grid( $courses, $columns, $section_options )
 			. '</section>';
 	}
@@ -344,14 +311,15 @@ class CourseList {
 	 * @since 1.1.0
 	 * @param array<string, array<int, \WP_Post>> $sections Phase => courses.
 	 * @param int                                 $columns  Grid columns.
-	 * @param array<string, bool|string>          $options  CourseCard options.
+	 * @param array<string, bool|string>          $options         CourseCard options.
+	 * @param int                                 $semester_filter Block `semesterId` (-1, 0, or term ID).
 	 * @return string
 	 */
-	private function render_stacked_sections( array $sections, int $columns, array $options ): string {
+	private function render_stacked_sections( array $sections, int $columns, array $options, int $semester_filter ): string {
 		$html = '';
 
 		foreach ( $sections as $phase => $phase_courses ) {
-			$html .= $this->render_lifecycle_section( (string) $phase, $phase_courses, $columns, $options );
+			$html .= $this->render_lifecycle_section( (string) $phase, $phase_courses, $columns, $options, $semester_filter );
 		}
 
 		return $html;

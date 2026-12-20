@@ -110,9 +110,9 @@ class CourseCard {
 		$terms     = self::get_course_terms( $post_id );
 
 		// Course meta.
-		$booking_url = (string) get_post_meta( $post_id, '_lektivo_course_booking_url', true );
 		$highlights  = Helpers::get_highlights( $post_id );
-		$pricing     = Helpers::get_pricing_tiers( $post_id );
+		$schedule_id = CourseLifecycle::get_booking_schedule_id( $post_id, $semester_id );
+		$pricing     = Helpers::get_pricing_tiers( $post_id, $schedule_id );
 
 		ob_start();
 
@@ -202,10 +202,19 @@ class CourseCard {
 
 		// Title link above is the sole permalink; omit a second “Read more” (#61).
 		// Book / status sit in the footer (different destination or static text).
-		$booking_enabled = CourseLifecycle::is_booking_link_enabled( $post_id, $booking_policy );
+		$booking_enabled = CourseLifecycle::is_booking_link_enabled( $post_id, $booking_policy, $semester_id );
 		$status_label    = $booking_enabled
 			? ''
-			: CourseLifecycle::get_booking_status_label( $post_id, $booking_policy );
+			: CourseLifecycle::get_booking_status_label( $post_id, $booking_policy, $semester_id );
+		$booking_url     = '';
+		if ( $booking_enabled ) {
+			$schedule_id = CourseLifecycle::get_booking_schedule_id( $post_id, $semester_id );
+			if ( $schedule_id > 0 ) {
+				$booking_url = Helpers::get_booking_url( $schedule_id );
+			} else {
+				$booking_url = (string) get_post_meta( $post_id, '_lektivo_course_booking_url', true );
+			}
+		}
 
 		if ( $booking_enabled || '' !== $status_label ) {
 			echo '<div class="lektivo-course-card__footer">';
@@ -247,12 +256,12 @@ class CourseCard {
 		}
 
 		$terms       = self::get_course_terms( $post_id );
-		$booking_url = (string) get_post_meta( $post_id, '_lektivo_course_booking_url', true );
 		$highlights  = Helpers::get_highlights( $post_id );
-		$pricing     = Helpers::get_pricing_tiers( $post_id );
+		$schedule_id = CourseLifecycle::get_booking_schedule_id( $post_id, 0 );
+		$pricing     = Helpers::get_pricing_tiers( $post_id, $schedule_id );
 		$info_items  = array_merge(
 			self::build_sidebar_term_items( $terms ),
-			self::build_info_items( $post_id, false, false )
+			self::build_info_items( $post_id, false, false, 0, $schedule_id )
 		);
 
 		ob_start();
@@ -288,13 +297,34 @@ class CourseCard {
 			echo '</ul>';
 		}
 
-		if ( '' !== $booking_url ) {
+		$booking_policy  = CourseLifecycle::DEFAULT_BOOKING_POLICY;
+		$booking_enabled = CourseLifecycle::is_booking_link_enabled( $post_id, $booking_policy );
+		$status_label    = $booking_enabled
+			? ''
+			: CourseLifecycle::get_booking_status_label( $post_id, $booking_policy );
+		$booking_url     = '';
+		if ( $booking_enabled ) {
+			$schedule_id = CourseLifecycle::get_booking_schedule_id( $post_id );
+			if ( $schedule_id > 0 ) {
+				$booking_url = Helpers::get_booking_url( $schedule_id );
+			} else {
+				$booking_url = (string) get_post_meta( $post_id, '_lektivo_course_booking_url', true );
+			}
+		}
+
+		if ( $booking_enabled ) {
 			echo '<div class="lektivo-course-sidebar__book">';
 			echo '<a class="lektivo-course-sidebar__book-link wp-block-button__link wp-element-button" href="'
 				. esc_url( $booking_url ) . '" target="_blank" rel="noopener">'
 				. esc_html__( 'Book now', 'lektivo' )
 				. Helpers::new_tab_link_suffix() // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in helper.
 				. '</a>';
+			echo '</div>';
+		} elseif ( '' !== $status_label ) {
+			echo '<div class="lektivo-course-sidebar__book">';
+			echo '<span class="lektivo-course-sidebar__book-status wp-block-button__link wp-element-button">'
+				. esc_html( $status_label )
+				. '</span>';
 			echo '</div>';
 		}
 
@@ -375,12 +405,10 @@ class CourseCard {
 	 */
 	private static function get_course_terms( int $post_id ): array {
 		$diff_color = '#D4A843';
-		$diff_name  = '';
-		$diff_terms = get_the_terms( $post_id, 'lektivo_difficulty' );
-		if ( is_array( $diff_terms ) && ! empty( $diff_terms ) ) {
-			$diff_term  = $diff_terms[0];
-			$diff_name  = $diff_term->name;
-			$diff_color = Difficulty::get_color( $diff_term->term_id );
+		$diff_name  = CourseDifficulty::get_display_name( $post_id );
+		$from_term  = CourseDifficulty::get_from_term( $post_id );
+		if ( null !== $from_term ) {
+			$diff_color = Difficulty::get_color( (int) $from_term->term_id );
 		}
 
 		$cat_name  = '';
@@ -442,16 +470,18 @@ class CourseCard {
 	 * Builds HTML list items for the course info block (day, time, location, price).
 	 *
 	 * @since 0.2.0
-	 * @param int  $post_id        Course post ID.
-	 * @param bool $include_price  Whether to append the first pricing tier.
-	 * @param bool $show_pricing   Whether pricing is enabled for this render context.
-	 * @param int  $semester_id    Preferred semester term ID for schedule day/time (0 = any).
+	 * @param int  $post_id                Course post ID.
+	 * @param bool $include_price          Whether to append the first pricing tier.
+	 * @param bool $show_pricing           Whether pricing is enabled for this render context.
+	 * @param int  $semester_id            Preferred semester term ID for schedule day/time (0 = any).
+	 * @param int  $schedule_id_override   Explicit schedule for sessions/pricing (0 = from semester data).
 	 * @return array<int, string>
 	 */
-	private static function build_info_items( int $post_id, bool $include_price = true, bool $show_pricing = true, int $semester_id = 0 ): array {
+	private static function build_info_items( int $post_id, bool $include_price = true, bool $show_pricing = true, int $semester_id = 0, int $schedule_id_override = 0 ): array {
 		$schedule_data  = self::get_schedule_data( $post_id, $semester_id );
-		$sessions_count = (int) get_post_meta( $post_id, '_lektivo_course_sessions_count', true );
-		$pricing        = Helpers::get_pricing_tiers( $post_id );
+		$schedule_id    = $schedule_id_override > 0 ? $schedule_id_override : (int) ( $schedule_data['schedule_id'] ?? 0 );
+		$sessions_count = Helpers::get_sessions_count( $post_id, $schedule_id );
+		$pricing        = Helpers::get_pricing_tiers( $post_id, $schedule_id );
 		$info_items     = array();
 
 		$day_label = $schedule_data['day'] ?? '';
@@ -525,7 +555,7 @@ class CourseCard {
 	 * @since 0.2.0
 	 * @param int $course_id   The course post ID.
 	 * @param int $semester_id Preferred lektivo_semester term ID (0 = any).
-	 * @return array{day: string, time: string, location: string}
+	 * @return array{day: string, time: string, location: string, schedule_id: int}
 	 */
 	private static function get_schedule_data( int $course_id, int $semester_id = 0 ): array {
 		static $cache = array();
@@ -537,44 +567,19 @@ class CourseCard {
 		}
 
 		$result = array(
-			'day'      => '',
-			'time'     => '',
-			'location' => '',
+			'day'         => '',
+			'time'        => '',
+			'location'    => '',
+			'schedule_id' => 0,
 		);
 
-		$query_args = array(
-			'post_type'      => 'lektivo_schedule',
-			'posts_per_page' => 1,
-			'post_status'    => 'publish',
-			'meta_key'       => '_lektivo_schedule_course_id', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
-			'meta_value'     => $course_id, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
-			'no_found_rows'  => true,
-		);
-
-		if ( $semester_id > 0 ) {
-			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Prefer schedule in the displayed term.
-			$query_args['tax_query'] = array(
-				array(
-					'taxonomy' => 'lektivo_semester',
-					'field'    => 'term_id',
-					'terms'    => $semester_id,
-				),
-			);
-		}
-
-		$schedules = get_posts( $query_args );
-
-		if ( empty( $schedules ) && $semester_id > 0 ) {
-			unset( $query_args['tax_query'] );
-			$schedules = get_posts( $query_args );
-		}
-
-		if ( empty( $schedules ) ) {
+		$schedule_id = CourseLifecycle::get_booking_schedule_id( $course_id, $semester_id );
+		if ( $schedule_id <= 0 ) {
 			$cache[ $cache_key ] = $result;
 			return $result;
 		}
 
-		$schedule_id = $schedules[0]->ID;
+		$result['schedule_id'] = $schedule_id;
 
 		// Day of week → plural day name (e.g. "Thursdays" / "Torsdagar").
 		$day_of_week   = (int) get_post_meta( $schedule_id, '_lektivo_schedule_day_of_week', true );

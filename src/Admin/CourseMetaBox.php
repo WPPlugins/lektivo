@@ -9,6 +9,9 @@ declare( strict_types=1 );
 
 namespace Lektivo\Admin;
 
+use Lektivo\CourseDifficulty;
+use Lektivo\Taxonomies\Difficulty;
+
 /**
  * Registers and renders the "Course Details" meta box on lektivo_course posts.
  *
@@ -27,7 +30,18 @@ class CourseMetaBox {
 	 */
 	public function register(): void {
 		add_action( 'add_meta_boxes', array( $this, 'add' ) );
+		add_action( 'add_meta_boxes', array( $this, 'remove_default_difficulty_metabox' ), 20 );
 		add_action( 'save_post_lektivo_course', array( $this, 'save' ) );
+	}
+
+	/**
+	 * Hides the core difficulty taxonomy box; levels are set in Course Details.
+	 *
+	 * @since 1.4.0
+	 * @return void
+	 */
+	public function remove_default_difficulty_metabox(): void {
+		remove_meta_box( 'tagsdiv-lektivo_difficulty', 'lektivo_course', 'side' );
 	}
 
 	/**
@@ -55,14 +69,12 @@ class CourseMetaBox {
 	 * @return void
 	 */
 	public function render( \WP_Post $post ): void {
-		$booking_url = (string) get_post_meta( $post->ID, '_lektivo_course_booking_url', true );
-		$duration    = (string) get_post_meta( $post->ID, '_lektivo_course_duration', true );
-		$sessions    = (int) get_post_meta( $post->ID, '_lektivo_course_sessions_count', true );
-		$max_p       = (int) get_post_meta( $post->ID, '_lektivo_course_max_participants', true );
-		$raw_pricing = (string) get_post_meta( $post->ID, '_lektivo_course_pricing', true );
-		$tiers       = json_decode( '' !== $raw_pricing ? $raw_pricing : '[]', true );
-		$tiers       = is_array( $tiers ) ? $tiers : array();
-		$highlights  = (string) get_post_meta( $post->ID, '_lektivo_course_highlights', true );
+		$booking_url  = (string) get_post_meta( $post->ID, '_lektivo_course_booking_url', true );
+		$max_p        = (int) get_post_meta( $post->ID, '_lektivo_course_max_participants', true );
+		$highlights   = (string) get_post_meta( $post->ID, '_lektivo_course_highlights', true );
+		$from_id      = CourseDifficulty::get_from_term_id( (int) $post->ID );
+		$to_id        = CourseDifficulty::get_to_term_id( (int) $post->ID );
+		$difficulties = $this->get_difficulty_term_options();
 
 		wp_nonce_field( self::NONCE_ACTION, self::NONCE_FIELD );
 		?>
@@ -78,33 +90,51 @@ class CourseMetaBox {
 						name="_lektivo_course_booking_url"
 						value="<?php echo esc_attr( $booking_url ); ?>"
 						class="regular-text">
+					<p class="description">
+						<?php
+						esc_html_e(
+							'Default booking link when a schedule does not override it. Session count, duration, and pricing are edited on each schedule.',
+							'lektivo'
+						);
+						?>
+					</p>
 				</td>
 			</tr>
 			<tr>
 				<th scope="row">
-					<label for="lektivo_duration">
-						<?php esc_html_e( 'Duration', 'lektivo' ); ?>
+					<label for="lektivo_difficulty_from">
+						<?php esc_html_e( 'Difficulty (from)', 'lektivo' ); ?>
 					</label>
 				</th>
 				<td>
-					<input type="text" id="lektivo_duration"
-						name="_lektivo_course_duration"
-						value="<?php echo esc_attr( $duration ); ?>"
-						class="regular-text"
-						placeholder="55 min">
+					<select id="lektivo_difficulty_from" name="lektivo_difficulty_from">
+						<option value="0"><?php esc_html_e( '— None —', 'lektivo' ); ?></option>
+						<?php foreach ( $difficulties as $term ) : ?>
+							<option value="<?php echo (int) $term['id']; ?>" <?php selected( $from_id, (int) $term['id'] ); ?>>
+								<?php echo esc_html( $term['name'] ); ?>
+							</option>
+						<?php endforeach; ?>
+					</select>
 				</td>
 			</tr>
 			<tr>
 				<th scope="row">
-					<label for="lektivo_sessions">
-						<?php esc_html_e( 'Sessions Count', 'lektivo' ); ?>
+					<label for="lektivo_difficulty_to">
+						<?php esc_html_e( 'Difficulty (to)', 'lektivo' ); ?>
 					</label>
 				</th>
 				<td>
-					<input type="number" id="lektivo_sessions"
-						name="_lektivo_course_sessions_count"
-						value="<?php echo esc_attr( (string) $sessions ); ?>"
-						min="0" class="small-text">
+					<select id="lektivo_difficulty_to" name="lektivo_difficulty_to">
+						<option value="0"><?php esc_html_e( '— Same as from —', 'lektivo' ); ?></option>
+						<?php foreach ( $difficulties as $term ) : ?>
+							<option value="<?php echo (int) $term['id']; ?>" <?php selected( $to_id, (int) $term['id'] ); ?>>
+								<?php echo esc_html( $term['name'] ); ?>
+							</option>
+						<?php endforeach; ?>
+					</select>
+					<p class="description">
+						<?php esc_html_e( 'Optional upper level for a range (e.g. Beginner to Intermediate). Leave as “Same as from” for a single level.', 'lektivo' ); ?>
+					</p>
 				</td>
 			</tr>
 			<tr>
@@ -118,39 +148,6 @@ class CourseMetaBox {
 						name="_lektivo_course_max_participants"
 						value="<?php echo esc_attr( (string) $max_p ); ?>"
 						min="0" class="small-text">
-				</td>
-			</tr>
-			<tr>
-				<th scope="row">
-					<?php esc_html_e( 'Pricing Tiers', 'lektivo' ); ?>
-				</th>
-				<td>
-					<div id="lektivo-pricing-tiers"
-						data-next-index="<?php echo (int) count( $tiers ); ?>">
-					<?php foreach ( $tiers as $i => $tier ) : ?>
-						<div class="lektivo-row">
-							<input type="text"
-								name="_lektivo_course_pricing[<?php echo (int) $i; ?>][label]"
-								value="<?php echo esc_attr( (string) ( $tier['label'] ?? '' ) ); ?>"
-								placeholder="<?php esc_attr_e( 'Label', 'lektivo' ); ?>"
-								aria-label="<?php esc_attr_e( 'Label', 'lektivo' ); ?>"
-								class="regular-text">
-							<input type="text"
-								name="_lektivo_course_pricing[<?php echo (int) $i; ?>][price]"
-								value="<?php echo esc_attr( (string) ( $tier['price'] ?? '' ) ); ?>"
-								placeholder="<?php esc_attr_e( 'Price', 'lektivo' ); ?>"
-								aria-label="<?php esc_attr_e( 'Price', 'lektivo' ); ?>"
-								class="regular-text">
-							<button type="button" class="button lektivo-remove-row">
-								<?php esc_html_e( 'Remove', 'lektivo' ); ?>
-							</button>
-						</div>
-					<?php endforeach; ?>
-					</div>
-					<button type="button" class="button"
-						onclick="lektivoAddTierRow()">
-						<?php esc_html_e( 'Add Tier', 'lektivo' ); ?>
-					</button>
 				</td>
 			</tr>
 			<tr>
@@ -206,52 +203,73 @@ class CourseMetaBox {
 			? esc_url_raw( wp_unslash( (string) $_POST['_lektivo_course_booking_url'] ) )
 			: '';
 
-		$duration = isset( $_POST['_lektivo_course_duration'] )
-			? sanitize_text_field( wp_unslash( (string) $_POST['_lektivo_course_duration'] ) )
-			: '';
-
-		$sessions = isset( $_POST['_lektivo_course_sessions_count'] )
-			? absint( $_POST['_lektivo_course_sessions_count'] )
-			: 0;
-
 		$max_p = isset( $_POST['_lektivo_course_max_participants'] )
 			? absint( $_POST['_lektivo_course_max_participants'] )
 			: 0;
-
-		$raw_tiers = isset( $_POST['_lektivo_course_pricing'] )
-			&& is_array( $_POST['_lektivo_course_pricing'] )
-			? (array) wp_unslash( $_POST['_lektivo_course_pricing'] ) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-			: array();
-		// phpcs:enable WordPress.Security.NonceVerification.Missing
-
-		$tiers = array();
-		foreach ( $raw_tiers as $raw_tier ) {
-			if ( ! is_array( $raw_tier ) ) {
-				continue;
-			}
-			$label = isset( $raw_tier['label'] )
-				? sanitize_text_field( wp_unslash( (string) $raw_tier['label'] ) )
-				: '';
-			$price = isset( $raw_tier['price'] )
-				? sanitize_text_field( wp_unslash( (string) $raw_tier['price'] ) )
-				: '';
-			if ( '' !== $label || '' !== $price ) {
-				$tiers[] = array(
-					'label' => $label,
-					'price' => $price,
-				);
-			}
-		}
 
 		$highlights = isset( $_POST['_lektivo_course_highlights'] )
 			? sanitize_textarea_field( wp_unslash( (string) $_POST['_lektivo_course_highlights'] ) )
 			: '';
 
+		$from_term_id = isset( $_POST['lektivo_difficulty_from'] )
+			? absint( wp_unslash( (string) $_POST['lektivo_difficulty_from'] ) )
+			: 0;
+
+		$to_term_id = isset( $_POST['lektivo_difficulty_to'] )
+			? absint( wp_unslash( (string) $_POST['lektivo_difficulty_to'] ) )
+			: 0;
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
+
 		update_post_meta( $post_id, '_lektivo_course_booking_url', $booking_url );
-		update_post_meta( $post_id, '_lektivo_course_duration', $duration );
-		update_post_meta( $post_id, '_lektivo_course_sessions_count', $sessions );
 		update_post_meta( $post_id, '_lektivo_course_max_participants', $max_p );
-		update_post_meta( $post_id, '_lektivo_course_pricing', wp_json_encode( $tiers ) );
 		update_post_meta( $post_id, '_lektivo_course_highlights', $highlights );
+
+		CourseDifficulty::save_difficulty_range( $post_id, $from_term_id, $to_term_id );
+	}
+
+	/**
+	 * Difficulty terms for admin dropdowns, ordered easy → hard.
+	 *
+	 * @since 1.4.0
+	 * @return list<array{id: int, name: string}>
+	 */
+	private function get_difficulty_term_options(): array {
+		$terms = get_terms(
+			array(
+				'taxonomy'   => 'lektivo_difficulty',
+				'hide_empty' => false,
+			)
+		);
+
+		if ( ! is_array( $terms ) ) {
+			return array();
+		}
+
+		usort(
+			$terms,
+			static function ( \WP_Term $a, \WP_Term $b ): int {
+				$order_a = Difficulty::get_sort_order( (int) $a->term_id );
+				$order_b = Difficulty::get_sort_order( (int) $b->term_id );
+				if ( $order_a !== $order_b ) {
+					return $order_a - $order_b;
+				}
+
+				return strcmp( $a->name, $b->name );
+			}
+		);
+
+		$options = array();
+		foreach ( $terms as $term ) {
+			if ( ! $term instanceof \WP_Term ) {
+				continue;
+			}
+
+			$options[] = array(
+				'id'   => (int) $term->term_id,
+				'name' => (string) $term->name,
+			);
+		}
+
+		return $options;
 	}
 }

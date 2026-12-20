@@ -86,6 +86,7 @@ class Plugin {
 
 		if ( is_admin() ) {
 			( new Admin\AdminAssets() )->register();
+			( new Admin\AutoUpdatesNotice() )->register();
 			( new Admin\CourseMetaBox() )->register();
 			( new Admin\InstructorMetaBox() )->register();
 			( new Admin\LocationMetaBox() )->register();
@@ -143,6 +144,7 @@ class Plugin {
 	 */
 	public function maybe_migrate(): void {
 		Migration\LegacyCourseKit::maybe_run();
+		Migration\ScheduleFieldsFromCourse::maybe_run();
 	}
 
 	/**

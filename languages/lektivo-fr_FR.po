@@ -1,0 +1,1648 @@
+# Copyright (C) 2026 Jugas IT
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Lektivo 1.3.3\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lektivo\n"
+"POT-Creation-Date: 2026-11-30T17:01:32+00:00\n"
+"PO-Revision-Date: 2026-12-19 12:00+0000\n"
+"Last-Translator: Grok Bot CTO <jugas+cto@mail.grokbot.com>\n"
+"Language-Team: French\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Domain: lektivo\n"
+"X-Generator: WP-CLI 2.12.0\n"
+
+#. Plugin Name of the plugin
+#: lektivo.php src/Admin/Settings.php:70
+msgid "Lektivo"
+msgstr "Lektivo"
+
+#. Plugin URI of the plugin
+#: lektivo.php
+msgid "https://jugasit.com/lektivo"
+msgstr "https://jugasit.com/lektivo"
+
+#. Description of the plugin
+#: lektivo.php
+msgid ""
+"Manage courses, instructors, locations, and schedules with Gutenberg blocks."
+" Booking stays with your external provider."
+msgstr ""
+"Gérez les cours, les formateurs, les lieux et les horaires à l'aide des "
+"blocs Gutenberg. Les réservations sont effectuées par l'intermédiaire de "
+"votre prestataire externe."
+
+#. Author of the plugin
+#: lektivo.php
+msgid "Jugas IT"
+msgstr "Jugas IT"
+
+#. Author URI of the plugin
+#: lektivo.php
+msgid "https://jugasit.com"
+msgstr "https://jugasit.com"
+
+#: src/Admin/AdminAssets.php:119 src/Admin/InstructorMetaBox.php:108
+#: src/Admin/LocationMetaBox.php:136 src/Admin/ScheduleMetaBox.php:307
+msgid "Remove"
+msgstr "Supprimer"
+
+#: src/Admin/AdminAssets.php:120 src/Admin/ScheduleMetaBox.php:297
+#: src/Admin/ScheduleMetaBox.php:298
+msgid "Label"
+msgstr "Étiquette"
+
+#: src/Admin/AdminAssets.php:121 src/Admin/ScheduleMetaBox.php:303
+#: src/Admin/ScheduleMetaBox.php:304 templates/single-lektivo_course.php:39
+msgid "Price"
+msgstr "Prix"
+
+#: src/Admin/AdminAssets.php:122 src/Admin/InstructorMetaBox.php:105
+msgid "Specialty"
+msgstr "Spécialité"
+
+#: src/Admin/AdminAssets.php:123 src/Admin/LocationMetaBox.php:133
+#: src/Admin/ScheduleMetaBox.php:226 templates/single-lektivo_schedule.php:89
+msgid "Room"
+msgstr "Salle"
+
+#: src/Admin/AutoUpdatesNotice.php:101
+msgid "Turn on automatic updates"
+msgstr "Activer les mises à jour automatiques"
+
+#: src/Admin/AutoUpdatesNotice.php:103
+msgid "No thanks"
+msgstr "Non merci."
+
+#: src/Admin/AutoUpdatesNotice.php:116
+msgid ""
+"WordPress can install new Lektivo versions automatically when they are "
+"released. You can turn this off again at any time on the Plugins screen."
+msgstr ""
+"WordPress peut installer automatiquement les nouvelles versions de Lektivo "
+"lorsqu'elles sont publiées. Vous pouvez le désactiver à tout moment sur "
+"l'écran des plugins."
+
+#: src/Admin/AutoUpdatesNotice.php:123
+msgid "The same applies to the Lektivo Dance theme on the Themes screen."
+msgstr "Il en va de même pour le thème Lektivo Dance sur l'écran des thèmes."
+
+#: src/Admin/AutoUpdatesNotice.php:313 src/Admin/AutoUpdatesNotice.php:352
+msgid "Sorry, you are not allowed to do that."
+msgstr "Désolé, vous n'avez pas l'autorisation de faire cela."
+
+#: src/Admin/CourseMetaBox.php:56 templates/single-lektivo_course.php:108
+#: templates/single-lektivo_course.php:180
+msgid "Course Details"
+msgstr "Détails du cours"
+
+#: src/Admin/CourseMetaBox.php:85 src/Admin/ScheduleMetaBox.php:239
+msgid "Booking URL"
+msgstr "URL de réservation"
+
+#: src/Admin/CourseMetaBox.php:95
+msgid ""
+"Default booking link when a schedule does not override it. Session count, "
+"duration, and pricing are edited on each schedule."
+msgstr ""
+"Lien de réservation par défaut lorsqu'il n'est pas remplacé par un horaire. "
+"Le nombre de séances, la durée et les prix sont modifiés dans chaque "
+"horaire."
+
+#: src/Admin/CourseMetaBox.php:106
+msgid "Difficulty (from)"
+msgstr "Difficulté (à partir de)"
+
+#: src/Admin/CourseMetaBox.php:111
+msgid "— None —"
+msgstr "Aucune"
+
+#: src/Admin/CourseMetaBox.php:123
+msgid "Difficulty (to)"
+msgstr "Difficulté (jusqu'à)"
+
+#: src/Admin/CourseMetaBox.php:128
+msgid "— Same as from —"
+msgstr "— Comme depuis —"
+
+#: src/Admin/CourseMetaBox.php:136
+msgid ""
+"Optional upper level for a range (e.g. Beginner to Intermediate). Leave as "
+"“Same as from” for a single level."
+msgstr ""
+"Niveau supérieur facultatif pour une catégorie (par exemple, débutant à "
+"intermédiaire). Laissez-le sur « Identique à » pour un seul niveau."
+
+#: src/Admin/CourseMetaBox.php:143 templates/single-lektivo_course.php:110
+msgid "Max Participants"
+msgstr "Nombre maximum de participants"
+
+#: src/Admin/CourseMetaBox.php:156
+msgid "Highlights"
+msgstr "Destacados"
+
+#: src/Admin/CourseMetaBox.php:163
+msgid "One highlight per line"
+msgstr "Un élément mis en avant par ligne"
+
+#: src/Admin/CourseMetaBox.php:166
+msgid "Bullet points shown on the course card. One item per line."
+msgstr "Puces affichées sur la fiche du cours. Un élément par ligne."
+
+#. translators: 1: plugin name, 2: email address
+#: src/Admin/FreemiusIntegration.php:71
+#, php-format
+msgid ""
+"%1$s is waiting for you to confirm the activation email sent to %2$s. Check "
+"that inbox (and the spam folder) and click the confirmation link."
+msgstr ""
+"%1$s attend que vous confirmiez l'e-mail d'activation envoyé à l'adresse "
+"%2$s. Consultez cette boîte de réception (et le dossier des courriers "
+"indésirables) et cliquez sur le lien de confirmation."
+
+#: src/Admin/FreemiusIntegration.php:75 src/Licensing.php:276
+msgid "Lektivo Professional"
+msgstr "Lektivo Professional"
+
+#: src/Admin/InstructorMetaBox.php:42
+msgid "Instructor Details"
+msgstr "Détails de l'instructeur"
+
+#: src/Admin/InstructorMetaBox.php:70
+msgid "Role"
+msgstr "Rôle"
+
+#: src/Admin/InstructorMetaBox.php:84
+msgid "Email"
+msgstr "Email"
+
+#: src/Admin/InstructorMetaBox.php:96
+#: templates/single-lektivo_instructor.php:59
+msgid "Specialties"
+msgstr "Spécialités"
+
+#: src/Admin/InstructorMetaBox.php:115
+msgid "Add Specialty"
+msgstr "Ajouter une spécialité"
+
+#: src/Admin/LocationMetaBox.php:44
+msgid "Location Details"
+msgstr "Détails de le lieu"
+
+#: src/Admin/LocationMetaBox.php:71
+msgid ""
+"No address or city is set. Course cards will show this location's title "
+"instead."
+msgstr ""
+"Aucune adresse ni ville n'est configurée. Les cartes de cours afficheront le"
+" titre de ce lieu."
+
+#: src/Admin/LocationMetaBox.php:82 templates/single-lektivo_location.php:53
+msgid "Address"
+msgstr "Adresse ......"
+
+#: src/Admin/LocationMetaBox.php:95
+msgid "City"
+msgstr "Ville"
+
+#: src/Admin/LocationMetaBox.php:108
+msgid "Map coordinates"
+msgstr "Coordonnées de la carte"
+
+#: src/Admin/LocationMetaBox.php:118
+msgid ""
+"Paste the coordinates from Google Maps. Right-click any spot on the map and "
+"click the coordinates to copy them."
+msgstr ""
+"Collez les coordonnées de Google Maps. Faites un clic droit n'importe où sur"
+" la carte et cliquez sur les coordonnées pour les copier."
+
+#: src/Admin/LocationMetaBox.php:124 templates/single-lektivo_location.php:60
+msgid "Rooms"
+msgstr "Salles"
+
+#: src/Admin/LocationMetaBox.php:143
+msgid "Add Room"
+msgstr "Ajouter une salle"
+
+#: src/Admin/ScheduleMetaBox.php:57
+msgid "Schedule Details"
+msgstr "Détails de l'échéancier *"
+
+#: src/Admin/ScheduleMetaBox.php:121 src/PostTypes/Course.php:39
+#: templates/single-lektivo_schedule.php:49
+msgid "Course"
+msgstr "Cours"
+
+#: src/Admin/ScheduleMetaBox.php:128 src/Admin/ScheduleMetaBox.php:149
+#: src/Admin/ScheduleMetaBox.php:170
+msgid "— Select —"
+msgstr "Sélectionner"
+
+#: src/Admin/ScheduleMetaBox.php:142 src/CourseFilters.php:56
+#: src/PostTypes/Instructor.php:39 src/Schedule/ScheduleFilters.php:123
+#: templates/single-lektivo_schedule.php:58
+msgid "Instructor"
+msgstr "Instruction"
+
+#: src/Admin/ScheduleMetaBox.php:163 src/CourseFilters.php:57
+#: src/PostTypes/Location.php:39 src/Schedule/ScheduleFilters.php:124
+#: templates/single-lektivo_schedule.php:67
+msgid "Location"
+msgstr "Lieu"
+
+#: src/Admin/ScheduleMetaBox.php:184 templates/single-lektivo_schedule.php:75
+msgid "Day of Week"
+msgstr "Jour de la semaine"
+
+#: src/Admin/ScheduleMetaBox.php:202 templates/single-lektivo_schedule.php:79
+msgid "Start Time"
+msgstr "Heure de début"
+
+#: src/Admin/ScheduleMetaBox.php:214 templates/single-lektivo_schedule.php:84
+msgid "End Time"
+msgstr "Heure de fin"
+
+#: src/Admin/ScheduleMetaBox.php:249
+msgid ""
+"Overrides the course booking URL for this schedule. Set a distinct URL per "
+"term when the same course runs in multiple semesters."
+msgstr ""
+"Remplacez l'URL de réservation du cours pour cet horaire. Définissez une URL"
+" différente par session lorsque le même cours est dispensé sur plusieurs "
+"sessions."
+
+#: src/Admin/ScheduleMetaBox.php:260 templates/single-lektivo_course.php:154
+#: templates/single-lektivo_course.php:183
+msgid "Duration"
+msgstr "Durée"
+
+#: src/Admin/ScheduleMetaBox.php:274
+msgid "Sessions Count"
+msgstr "Nombre de séances"
+
+#: src/Admin/ScheduleMetaBox.php:286
+msgid "Pricing Tiers"
+msgstr "Niveaux de prix"
+
+#: src/Admin/ScheduleMetaBox.php:314
+msgid "Add Tier"
+msgstr "Ajouter niveau"
+
+#: src/Admin/Settings.php:69
+msgid "Lektivo Settings"
+msgstr "Paramètres de Lektivo"
+
+#: src/Admin/Settings.php:97
+msgid "Location map embeds"
+msgstr "Cartes de localisation intégrées"
+
+#: src/Admin/Settings.php:104
+msgid "Display mode"
+msgstr "Mode de visualisation"
+
+#: src/Admin/Settings.php:158
+msgid ""
+"Choose how location map embeds appear on the front end. The default Google "
+"Maps embed loads content from Google when the page is viewed. The address "
+"card shows the venue and a Directions button instead, so Google is contacted"
+" only when a visitor chooses to open directions."
+msgstr ""
+"Choisissez comment les cartes de localisation sont affichées sur le site. La"
+" carte Google Maps intégrée par défaut charge le contenu de Google lors de "
+"l'affichage de la page. La carte d'adresse affiche le lieu et un bouton "
+"Accès, de sorte que Google n'est contacté que lorsque le visiteur ouvre "
+"l'itinéraire."
+
+#: src/Admin/Settings.php:179
+msgid "Google Maps embed (default)"
+msgstr "Carte Google Maps intégrée (par défaut)"
+
+#: src/Admin/Settings.php:182
+msgid "Address card with Directions"
+msgstr "Carte d'adresse avec itinéraire d'accès"
+
+#: src/Admin/Settings.php:186
+msgid ""
+"Applies to location map embeds on single location pages and location blocks "
+"that use the map embed helper."
+msgstr ""
+"S'applique aux cartes intégrées dans des pages de localisation individuelles"
+" et aux blocs de localisation qui utilisent l'assistant de carte."
+
+#: src/Admin/TestimonialMetaBox.php:44
+msgid "Testimonial Details"
+msgstr "Détails du témoignage"
+
+#: src/Admin/TestimonialMetaBox.php:65
+msgid ""
+"Use the title field for the person's name, the editor for their quote, and "
+"the featured image for an optional photo."
+msgstr ""
+"Utilisez le champ du titre pour le nom de la personne, l'éditeur pour sa "
+"citation et l'image mise en avant pour une photo facultative."
+
+#: src/Admin/TestimonialMetaBox.php:71
+msgid "Rating"
+msgstr "Valoración"
+
+#: src/Admin/TestimonialMetaBox.php:77
+msgid "No rating"
+msgstr "Sans évaluation"
+
+#. translators: %d: star count
+#: src/Admin/TestimonialMetaBox.php:85
+#, php-format
+msgid "%d star"
+msgid_plural "%d stars"
+msgstr[0] "%d étoile"
+msgstr[1] "%d étoiles"
+
+#: src/blocks/CourseList.php:189 src/FilterForm.php:151
+#: src/PostTypes/Course.php:46 templates/archive-lektivo_course.php:58
+msgid "No courses found."
+msgstr "Aucun cours n'a été trouvé."
+
+#: src/blocks/InstructorGrid.php:120 src/PostTypes/Instructor.php:46
+#: templates/archive-lektivo_instructor.php:59
+msgid "No instructors found."
+msgstr "Aucun instructeur n'a été trouvé."
+
+#: src/blocks/LocationMap.php:128 src/PostTypes/Location.php:46
+#: templates/archive-lektivo_location.php:52
+msgid "No locations found."
+msgstr "Aucun lieu trouvé."
+
+#: src/blocks/LocationMap.php:206
+msgid "View on Map"
+msgstr "Voir sur la carte"
+
+#: src/blocks/LocationMap.php:414
+msgid "Directions"
+msgstr "S'y rendre"
+
+#: src/blocks/LocationMap.php:430
+msgid "Apple Maps"
+msgstr "Apple Maps"
+
+#. translators: 1: start time, 2: end time
+#: src/blocks/ScheduleViewer.php:232 src/blocks/ScheduleViewerPremium.php:343
+#, php-format
+msgid "%1$s – %2$s"
+msgstr "%1$s – %2$s"
+
+#: src/blocks/ScheduleViewerPremium.php:174 src/FilterForm.php:143
+msgid "No schedules match your filters."
+msgstr "Aucun horaire ne correspond à vos filtres."
+
+#: src/blocks/ScheduleViewerPremium.php:176
+msgid "No schedules found for this semester."
+msgstr "Aucun horaire n'a été trouvé pour cette session."
+
+#: src/blocks/ScheduleViewerPremium.php:178 src/PostTypes/Schedule.php:50
+#: templates/archive-lektivo_schedule.php:78
+msgid "No schedules found."
+msgstr "Aucun horaire n'a été trouvé."
+
+#: src/blocks/ScheduleViewerPremium.php:243
+msgid "Skip schedule"
+msgstr "Passer l'horaire"
+
+#. translators: %s: location name
+#: src/blocks/ScheduleViewerPremium.php:269
+#, php-format
+msgid "Schedule at %s"
+msgstr "Horaire à %s"
+
+#. translators: 1: weekday name, 2: start time, 3: end time, 4: course title
+#: src/blocks/ScheduleViewerPremium.php:397
+#, php-format
+msgid "%1$s, %2$s – %3$s, %4$s"
+msgstr "%1$s, %2$s – %3$s, %4$s"
+
+#: src/CourseCard.php:163
+msgid "Show more"
+msgstr "Afficher plus"
+
+#: src/CourseCard.php:164
+msgid "Show less"
+msgstr "Afficher moins"
+
+#: src/CourseCard.php:224 src/CourseCard.php:319
+msgid "Book now"
+msgstr "Réserver maintenant"
+
+#. translators: %d: number of sessions
+#: src/CourseCard.php:491 src/CourseCard.php:506
+#, php-format
+msgid "%d session"
+msgid_plural "%d sessions"
+msgstr[0] "%d séance"
+msgstr[1] "%d séances"
+
+#: src/CourseDifficulty.php:144 src/CourseDifficulty.php:224
+msgid " – "
+msgstr "–"
+
+#: src/CourseFilters.php:53 src/Schedule/ScheduleFilters.php:120
+msgid "Category"
+msgstr "Catégorie"
+
+#: src/CourseFilters.php:54 src/Schedule/ScheduleFilters.php:121
+#: src/Taxonomies/Difficulty.php:60 src/blocks/course-list/edit.js:296
+msgid "Difficulty"
+msgstr "Difficulté"
+
+#: src/CourseFilters.php:55 src/Schedule/ScheduleFilters.php:122
+#: src/blocks/course-list/edit.js:306
+msgid "Style"
+msgstr "Style"
+
+#: src/CourseFilters.php:61 src/blocks/course-list/edit.js:272
+msgid "Term"
+msgstr "Session"
+
+#: src/CourseFilters.php:70
+msgid "Filter courses"
+msgstr "Filtrer les cours"
+
+#: src/CourseFilters.php:82 src/Schedule/ScheduleFilters.php:145
+msgid "Any"
+msgstr "Tous"
+
+#: src/CourseLifecycle.php:208
+msgid "In progress"
+msgstr "En cours"
+
+#: src/CourseLifecycle.php:216 src/CourseLifecycle.php:228
+msgid "Course has ended"
+msgstr "Le cours est terminé"
+
+#: src/CourseLifecycle.php:220 src/CourseLifecycle.php:232
+msgid "Booking opens soon"
+msgstr "La réservation ouvrira bientôt"
+
+#: src/CourseLifecycle.php:361
+msgid "Upcoming courses"
+msgstr "Prochains cours"
+
+#: src/CourseLifecycle.php:363
+msgid "Running now"
+msgstr "En avant"
+
+#: src/CourseLifecycle.php:365
+msgid "Past courses"
+msgstr "Cours passés"
+
+#: src/CourseLifecycle.php:367 src/PostTypes/Course.php:38
+#: src/PostTypes/Course.php:49
+msgid "Courses"
+msgstr "Cours"
+
+#: src/CourseLifecycle.php:389
+msgid "Ended"
+msgstr "Terminé"
+
+#: src/CourseLifecycle.php:391
+msgid "Running"
+msgstr "En avant"
+
+#: src/CourseLifecycle.php:394 src/CourseLifecycle.php:401
+#: src/Taxonomies/Semester.php:273 src/Taxonomies/Semester.php:363
+#: src/Taxonomies/Semester.php:564
+msgid "Open for booking"
+msgstr "Ouvert aux réservations"
+
+#: src/CourseLifecycle.php:405
+msgid "Upcoming"
+msgstr "À venir"
+
+#: src/FilterForm.php:110
+msgid "Applying filters…"
+msgstr "Application des filtres…"
+
+#: src/FilterForm.php:118
+msgid "Apply filters"
+msgstr "Appliquer des filtres"
+
+#: src/FilterForm.php:124
+msgid "Reset filters"
+msgstr "réinitialiser les filtres&#13;"
+
+#: src/FilterForm.php:144
+msgid "1 class shown."
+msgstr "1 cours est affiché."
+
+#. translators: %d: number of schedule class entries shown after filtering.
+#: src/FilterForm.php:146
+#, php-format
+msgid "%d classes shown."
+msgstr "%d cours sont affichés."
+
+#: src/FilterForm.php:152
+msgid "1 course found."
+msgstr "1 cours trouvé."
+
+#. translators: %d: number of courses shown after filtering.
+#: src/FilterForm.php:154
+#, php-format
+msgid "%d courses found."
+msgstr "%d cours ont été trouvés."
+
+#: src/Helpers.php:62
+msgid "Monday"
+msgstr "Lundi"
+
+#: src/Helpers.php:63
+msgid "Tuesday"
+msgstr "Mardi"
+
+#: src/Helpers.php:64
+msgid "Wednesday"
+msgstr "Mercredi"
+
+#: src/Helpers.php:65
+msgid "Thursday"
+msgstr "Jeudi"
+
+#: src/Helpers.php:66
+msgid "Friday"
+msgstr "Vendredi"
+
+#: src/Helpers.php:67
+msgid "Saturday"
+msgstr "Samedi"
+
+#: src/Helpers.php:68
+msgid "Sunday"
+msgstr "Dimanche"
+
+#: src/Helpers.php:95
+msgid "Mondays"
+msgstr "Les lundis"
+
+#: src/Helpers.php:96
+msgid "Tuesdays"
+msgstr "Les mardis"
+
+#: src/Helpers.php:97
+msgid "Wednesdays"
+msgstr "Les mercredis"
+
+#: src/Helpers.php:98
+msgid "Thursdays"
+msgstr "Les jeudis"
+
+#: src/Helpers.php:99
+msgid "Fridays"
+msgstr "Les vendredis"
+
+#: src/Helpers.php:100
+msgid "Saturdays"
+msgstr "Les samedis"
+
+#: src/Helpers.php:101
+msgid "Sundays"
+msgstr "Les dimanches"
+
+#: src/Helpers.php:867 src/Taxonomies/Semester.php:331
+#: src/Taxonomies/Semester.php:440
+msgid "Holidays / breaks"
+msgstr "Jours fériés/vacances"
+
+#: src/Helpers.php:1240
+msgid "(opens in a new tab)"
+msgstr "(s'ouvre dans un nouvel onglet)"
+
+#: src/Licensing.php:209
+msgid ""
+"Lektivo Professional activation is pending. Check the licence owner’s inbox "
+"for the confirmation email and confirm it."
+msgstr ""
+"L'activation de Lektivo Professional est en attente. Vérifiez la boîte de "
+"réception du titulaire de la licence pour trouver l'e-mail de confirmation "
+"et confirmez-le."
+
+#. translators: %s: plan name
+#: src/Licensing.php:223
+#, php-format
+msgid "Lektivo Professional trial is active (%s)."
+msgstr "L'essai de Lektivo Professional est actif (%s)."
+
+#. translators: %s: plan name
+#: src/Licensing.php:239
+#, php-format
+msgid "Lektivo Professional is active (%s)."
+msgstr "Lektivo Professional est actif (%s)."
+
+#: src/Lifecycle.php:236
+msgid ""
+"Lektivo cannot run while CourseKit is still active. Deactivate and delete "
+"the old CourseKit plugin, then activate Lektivo again. Your content will be "
+"migrated automatically."
+msgstr ""
+"Lektivo ne peut pas fonctionner tant que CourseKit est actif. Désactivez et "
+"supprimez l'ancien plugin CourseKit et réactivez Lektivo. Votre contenu sera"
+" migré automatiquement."
+
+#: src/Lifecycle.php:262
+msgid ""
+"Lektivo found an older copy installed under the coursekit/ folder and "
+"deactivated it so only the lektivo/ install stays active. Your courses, "
+"schedules, and settings are unchanged. You can delete the unused coursekit/ "
+"folder under wp-content/plugins/."
+msgstr ""
+"Lektivo a trouvé une ancienne copie installée dans le dossier coursekit/ et "
+"l'a désactivée afin que seule l'installation dans lektivo/ reste active. Vos"
+" cours, vos emplois du temps et vos paramètres n'ont pas changé. Vous pouvez"
+" supprimer le dossier coursekit/ inutilisé dans wp-content/plugins/."
+
+#: src/PostTypes/Course.php:40
+msgid "Add New Course"
+msgstr "Ajouter un cours"
+
+#: src/PostTypes/Course.php:41
+msgid "Edit Course"
+msgstr "Modifier le cours"
+
+#: src/PostTypes/Course.php:42
+msgid "New Course"
+msgstr "Nouveau Cours"
+
+#: src/PostTypes/Course.php:43
+msgid "View Course"
+msgstr "Voir le cours"
+
+#: src/PostTypes/Course.php:44
+msgid "View Courses"
+msgstr "Voir les cours"
+
+#: src/PostTypes/Course.php:45
+msgid "Search Courses"
+msgstr "Rechercher des cours"
+
+#: src/PostTypes/Course.php:47
+msgid "No courses found in Trash."
+msgstr "Il n'y a aucun cours dans la corbeille."
+
+#: src/PostTypes/Course.php:48
+msgid "All Courses"
+msgstr "Tous les cours"
+
+#: src/PostTypes/Course.php:77
+msgid "External booking URL for the course."
+msgstr "URL de réservation externe du cours."
+
+#: src/PostTypes/Course.php:78
+msgid "JSON-encoded pricing tiers (label/price pairs)."
+msgstr "Niveaux de prix codés en JSON (paires étiquette/prix)."
+
+#: src/PostTypes/Course.php:79
+msgid "Course duration text, e.g. \"55 min\" or \"10 weeks\"."
+msgstr ""
+"Texte indiquant la durée du cours, par exemple « 55 min » ou "
+"« 10 semaines »."
+
+#: src/PostTypes/Course.php:80
+msgid "Bullet-point highlights, one per line."
+msgstr "Points forts présentés sous forme de puces, une par ligne."
+
+#: src/PostTypes/Course.php:102
+msgid "Number of sessions in the course."
+msgstr "Nombre de séances du cours."
+
+#: src/PostTypes/Course.php:103
+msgid "Maximum number of participants."
+msgstr "Nombre de participants maximum"
+
+#: src/PostTypes/Course.php:104
+msgid "Optional upper difficulty level (term ID); 0 means single level."
+msgstr ""
+"Niveau de difficulté supérieur facultatif (ID du terme) ; 0 signifie un seul"
+" niveau."
+
+#: src/PostTypes/Instructor.php:38 src/PostTypes/Instructor.php:49
+msgid "Instructors"
+msgstr "Instructeurs"
+
+#: src/PostTypes/Instructor.php:40
+msgid "Add New Instructor"
+msgstr "Ajouter un instructeur"
+
+#: src/PostTypes/Instructor.php:41
+msgid "Edit Instructor"
+msgstr "Modifier l'instructeur"
+
+#: src/PostTypes/Instructor.php:42
+msgid "New Instructor"
+msgstr "Nouvel instructeur"
+
+#: src/PostTypes/Instructor.php:43
+msgid "View Instructor"
+msgstr "Voir l'instructeur"
+
+#: src/PostTypes/Instructor.php:44
+msgid "View Instructors"
+msgstr "Voir les instructeurs"
+
+#: src/PostTypes/Instructor.php:45
+msgid "Search Instructors"
+msgstr "Rechercher des instructeurs"
+
+#: src/PostTypes/Instructor.php:47
+msgid "No instructors found in Trash."
+msgstr "Il n'y a pas d'instructeurs dans la corbeille."
+
+#: src/PostTypes/Instructor.php:48
+msgid "All Instructors"
+msgstr "Tous les instructeurs"
+
+#: src/PostTypes/Instructor.php:74
+msgid "Role or title of the instructor, e.g. \"Lead Instructor\"."
+msgstr ""
+"Rôle ou fonction de l'instructeur, par exemple « Instructeur principal »."
+
+#: src/PostTypes/Instructor.php:75
+msgid "Contact email address for the instructor."
+msgstr "Adresse e-mail de contact de l'instructeur."
+
+#: src/PostTypes/Instructor.php:76
+msgid "JSON-encoded array of instructor specialties."
+msgstr "Tableau des spécialités de l'instructeur codé en JSON."
+
+#: src/PostTypes/Location.php:38 src/PostTypes/Location.php:49
+msgid "Locations"
+msgstr "Lieux"
+
+#: src/PostTypes/Location.php:40
+msgid "Add New Location"
+msgstr "Ajouter un lieu"
+
+#: src/PostTypes/Location.php:41
+msgid "Edit Location"
+msgstr "Modifier le lieu"
+
+#: src/PostTypes/Location.php:42
+msgid "New Location"
+msgstr "Nouveau lieu"
+
+#: src/PostTypes/Location.php:43
+msgid "View Location"
+msgstr "Voir la localisation"
+
+#: src/PostTypes/Location.php:44
+msgid "View Locations"
+msgstr "Voir les lieux"
+
+#: src/PostTypes/Location.php:45
+msgid "Search Locations"
+msgstr "Rechercher des lieux"
+
+#: src/PostTypes/Location.php:47
+msgid "No locations found in Trash."
+msgstr "Il n'y a aucun lieu dans la corbeille."
+
+#: src/PostTypes/Location.php:48
+msgid "All Locations"
+msgstr "Tous les lieux"
+
+#: src/PostTypes/Location.php:77
+msgid "Street address of the location."
+msgstr "Adresse postale du site."
+
+#: src/PostTypes/Location.php:78
+msgid "City where the location is situated."
+msgstr "Ville où se trouve le lieu."
+
+#: src/PostTypes/Location.php:79
+msgid "JSON-encoded array of room names at the location."
+msgstr "Tableau des noms des salles dans le lieu codé en JSON."
+
+#: src/PostTypes/Location.php:80
+msgid "Map coordinates as \"lat, lng\" (e.g. \"59.3293, 18.0686\")."
+msgstr ""
+"Coordonnées de la carte sous la forme « lat, lng » (par exemple, « 59.3293, "
+"18.0686 »)."
+
+#: src/PostTypes/Schedule.php:42 src/PostTypes/Schedule.php:53
+msgid "Schedules"
+msgstr "Horaires"
+
+#: src/PostTypes/Schedule.php:43 src/blocks/course-list/edit.js:330
+#: src/blocks/schedule-viewer/edit.js:60
+msgid "Schedule"
+msgstr "Horaire"
+
+#: src/PostTypes/Schedule.php:44
+msgid "Add New Schedule"
+msgstr "ajouter un horaire"
+
+#: src/PostTypes/Schedule.php:45
+msgid "Edit Schedule"
+msgstr "Modifier cet horaire"
+
+#: src/PostTypes/Schedule.php:46
+msgid "New Schedule"
+msgstr "Nouveaux horaires"
+
+#: src/PostTypes/Schedule.php:47
+msgid "View Schedule"
+msgstr "Voir les horaires"
+
+#: src/PostTypes/Schedule.php:48
+msgid "View Schedules"
+msgstr "Voir les horaires"
+
+#: src/PostTypes/Schedule.php:49
+msgid "Search Schedules"
+msgstr "Rechercher des horaires"
+
+#: src/PostTypes/Schedule.php:51
+msgid "No schedules found in Trash."
+msgstr "Il n'y a pas d'horaires dans la corbeille."
+
+#: src/PostTypes/Schedule.php:52
+msgid "All Schedules"
+msgstr "Tous les horaires"
+
+#: src/PostTypes/Schedule.php:81
+msgid "Links to a Course post."
+msgstr "Lien vers une entrée de cours."
+
+#: src/PostTypes/Schedule.php:82
+msgid "Links to an Instructor post."
+msgstr "Lien vers une entrée d'instructeur."
+
+#: src/PostTypes/Schedule.php:83
+msgid "Links to a Location post."
+msgstr "Associez-la à une entrée de localisation."
+
+#: src/PostTypes/Schedule.php:84
+msgid "Day of week, 0 = Monday through 6 = Sunday."
+msgstr "Jour de la semaine, 0 = lundi jusqu'à 6 = dimanche."
+
+#: src/PostTypes/Schedule.php:85
+msgid "Number of sessions for this schedule."
+msgstr "Nombre de séances de cet horaire."
+
+#: src/PostTypes/Schedule.php:103
+msgid "Start time in HH:MM format."
+msgstr "Heure de début au format HH:MM."
+
+#: src/PostTypes/Schedule.php:104
+msgid "End time in HH:MM format."
+msgstr "Heure de fin au format HH:MM."
+
+#: src/PostTypes/Schedule.php:105
+msgid "Override booking URL; falls back to the course booking URL."
+msgstr ""
+"URL de réservation alternative ; si elle n'est pas définie, utilisez l'URL "
+"du cours."
+
+#: src/PostTypes/Schedule.php:106
+msgid "Room name at the location."
+msgstr "Nom de la salle sur le site."
+
+#: src/PostTypes/Schedule.php:107
+msgid "Duration text for this schedule, e.g. \"55 min\" or \"10 weeks\"."
+msgstr ""
+"Texte indiquant la durée de cet horaire, par exemple « 55 min » ou "
+"« 10 semaines »."
+
+#: src/PostTypes/Schedule.php:108
+msgid "JSON-encoded pricing tiers (label/price pairs) for this schedule."
+msgstr ""
+"Niveaux de prix codés en JSON (paires étiquette/prix) pour cet horaire."
+
+#: src/PostTypes/Testimonial.php:45 src/PostTypes/Testimonial.php:56
+msgid "Testimonials"
+msgstr "Témoignages"
+
+#: src/PostTypes/Testimonial.php:46
+msgid "Testimonial"
+msgstr "Témoignage"
+
+#: src/PostTypes/Testimonial.php:47
+msgid "Add New Testimonial"
+msgstr "Ajouter un témoignage"
+
+#: src/PostTypes/Testimonial.php:48
+msgid "Edit Testimonial"
+msgstr "Modifier le témoignage"
+
+#: src/PostTypes/Testimonial.php:49
+msgid "New Testimonial"
+msgstr "Nouveau témoignage"
+
+#: src/PostTypes/Testimonial.php:50
+msgid "View Testimonial"
+msgstr "Voir le témoignage"
+
+#: src/PostTypes/Testimonial.php:51
+msgid "View Testimonials"
+msgstr "Voir les témoignages"
+
+#: src/PostTypes/Testimonial.php:52
+msgid "Search Testimonials"
+msgstr "Rechercher des témoignages"
+
+#: src/PostTypes/Testimonial.php:53
+msgid "No testimonials found."
+msgstr "Aucun témoignage n'a été trouvé."
+
+#: src/PostTypes/Testimonial.php:54
+msgid "No testimonials found in Trash."
+msgstr "Il n'y a aucun témoignage dans la corbeille."
+
+#: src/PostTypes/Testimonial.php:55
+msgid "All Testimonials"
+msgstr "Tous les témoignages"
+
+#: src/PostTypes/Testimonial.php:88
+msgid "Optional star rating from 1 to 5."
+msgstr "Évaluation en étoiles facultative de 1 à 5."
+
+#: src/PostTypes/Testimonial.php:130
+msgid "Name (who said this)"
+msgstr "Nom (auteur de la citation)"
+
+#: src/Schedule/ScheduleFilters.php:133
+msgid "Filter schedule"
+msgstr "Filtrer les horaires"
+
+#: src/Schedule/ScheduleQuery.php:229
+msgid "Unassigned"
+msgstr "Non affecté"
+
+#: src/Taxonomies/CourseCategory.php:39
+msgid "Course Categories"
+msgstr "Catégories de cours"
+
+#: src/Taxonomies/CourseCategory.php:40 src/blocks/course-list/edit.js:286
+msgid "Course Category"
+msgstr "Catégorie de cours"
+
+#: src/Taxonomies/CourseCategory.php:41
+msgid "Search Categories"
+msgstr "Rechercher des catégories"
+
+#: src/Taxonomies/CourseCategory.php:42 src/blocks/course-list/edit.js:89
+msgid "All Categories"
+msgstr "Toutes les catégories"
+
+#: src/Taxonomies/CourseCategory.php:43
+msgid "Parent Category"
+msgstr "Catégorie Principale"
+
+#: src/Taxonomies/CourseCategory.php:44
+msgid "Parent Category:"
+msgstr "Catégorie Principale"
+
+#: src/Taxonomies/CourseCategory.php:45
+msgid "Edit Category"
+msgstr "Modifier une catégorie"
+
+#: src/Taxonomies/CourseCategory.php:46
+msgid "Update Category"
+msgstr "Mettre à jour la catégorie"
+
+#: src/Taxonomies/CourseCategory.php:47
+msgid "Add New Category"
+msgstr "Ajouter une catégorie"
+
+#: src/Taxonomies/CourseCategory.php:48
+msgid "New Category Name"
+msgstr "Nom de la nouvelle catégorie"
+
+#: src/Taxonomies/CourseCategory.php:49
+msgid "Categories"
+msgstr "Catégories"
+
+#: src/Taxonomies/Difficulty.php:51
+msgid "Difficulty Levels"
+msgstr "Niveaux de difficulté"
+
+#: src/Taxonomies/Difficulty.php:52
+msgid "Difficulty Level"
+msgstr "Niveau de difficulté"
+
+#: src/Taxonomies/Difficulty.php:53
+msgid "Search Difficulty Levels"
+msgstr "Rechercher des niveaux de difficulté"
+
+#: src/Taxonomies/Difficulty.php:54 src/blocks/course-list/edit.js:97
+msgid "All Difficulty Levels"
+msgstr "Tous les niveaux de difficulté"
+
+#: src/Taxonomies/Difficulty.php:55
+msgid "Edit Difficulty Level"
+msgstr "Modifier le niveau de difficulté"
+
+#: src/Taxonomies/Difficulty.php:56
+msgid "Update Difficulty Level"
+msgstr "Mettre à jour le niveau de difficulté"
+
+#: src/Taxonomies/Difficulty.php:57
+msgid "Add New Difficulty Level"
+msgstr "Ajouter un niveau de difficulté"
+
+#: src/Taxonomies/Difficulty.php:58
+msgid "New Difficulty Level Name"
+msgstr "Nom du nouveau niveau de difficulté"
+
+#: src/Taxonomies/Difficulty.php:59
+msgid "No difficulty levels found."
+msgstr "Aucun niveau de difficulté n'a été trouvé."
+
+#: src/Taxonomies/Difficulty.php:91
+msgid "Hex colour for this difficulty level."
+msgstr "Couleur hexadécimale de ce niveau de difficulté."
+
+#: src/Taxonomies/Difficulty.php:106
+msgid "Sort order (lower = easier)."
+msgstr "Ordre (plus petit = plus facile)."
+
+#: src/Taxonomies/Difficulty.php:128 src/Taxonomies/Difficulty.php:168
+#: src/Taxonomies/Difficulty.php:232
+msgid "Color"
+msgstr "Couleur"
+
+#: src/Taxonomies/Difficulty.php:133 src/Taxonomies/Difficulty.php:176
+msgid "Accent colour shown on course cards for this difficulty level."
+msgstr ""
+"Couleur d'accentuation sur les cartes de cours pour ce niveau de difficulté."
+
+#: src/Taxonomies/Difficulty.php:138 src/Taxonomies/Difficulty.php:183
+#: src/Taxonomies/Difficulty.php:233
+msgid "Sort Order"
+msgstr "Ordre de tri"
+
+#: src/Taxonomies/Difficulty.php:143 src/Taxonomies/Difficulty.php:192
+msgid "Lower numbers sort first (e.g. 10 = beginner, 20 = intermediate)."
+msgstr ""
+"Les chiffres les plus bas sont classés en premier (par exemple, 10 = "
+"débutant, 20 = intermédiaire)."
+
+#: src/Taxonomies/Semester.php:64 src/Taxonomies/Semester.php:74
+msgid "Semesters"
+msgstr "Sessions"
+
+#: src/Taxonomies/Semester.php:65 templates/single-lektivo_schedule.php:94
+#: src/blocks/schedule-viewer/edit.js:62
+msgid "Semester"
+msgstr "Session"
+
+#: src/Taxonomies/Semester.php:66
+msgid "Search Semesters"
+msgstr "Rechercher des sessions"
+
+#: src/Taxonomies/Semester.php:67
+msgid "All Semesters"
+msgstr "Toutes les sessions"
+
+#: src/Taxonomies/Semester.php:68
+msgid "Parent Semester"
+msgstr "Session parente"
+
+#: src/Taxonomies/Semester.php:69
+msgid "Parent Semester:"
+msgstr "Session parente :"
+
+#: src/Taxonomies/Semester.php:70
+msgid "Edit Semester"
+msgstr "Modifier la session"
+
+#: src/Taxonomies/Semester.php:71
+msgid "Update Semester"
+msgstr "Mettre à jour la session"
+
+#: src/Taxonomies/Semester.php:72
+msgid "Add New Semester"
+msgstr "Ajouter une session"
+
+#: src/Taxonomies/Semester.php:73
+msgid "New Semester Name"
+msgstr "Nom de la nouvelle session"
+
+#: src/Taxonomies/Semester.php:110
+msgid ""
+"Date or date and time (site timezone) when this semester opens for public "
+"booking (YYYY-MM-DD or YYYY-MM-DD HH:MM)."
+msgstr ""
+"Date ou heure (fuseau horaire du site) à laquelle cette session ouvre aux "
+"réservations publiques (AAAA-MM-JJ ou AAAA-MM-JJ HH:MM)."
+
+#: src/Taxonomies/Semester.php:124
+msgid ""
+"Optional term start date for lifecycle grouping and display (YYYY-MM-DD)."
+msgstr ""
+"Date de début de la session facultative pour le regroupement par cycle de "
+"vie et la visualisation (AAAA-MM-JJ)."
+
+#: src/Taxonomies/Semester.php:125
+msgid ""
+"Optional term end date for lifecycle grouping and display (YYYY-MM-DD)."
+msgstr ""
+"Date de fin de la session facultative pour le regroupement par cycle de vie "
+"et la visualisation (AAAA-MM-JJ)."
+
+#: src/Taxonomies/Semester.php:150
+msgid ""
+"Optional plain-text holidays and breaks for this term (line breaks allowed)."
+msgstr ""
+"Texte brut facultatif sur les jours fériés et les vacances de cette session "
+"(les sauts de ligne sont autorisés)."
+
+#: src/Taxonomies/Semester.php:278 src/Taxonomies/Semester.php:371
+msgid "Open for booking time (optional)"
+msgstr "Heure d'ouverture des réservations (facultatif)"
+
+#: src/Taxonomies/Semester.php:284 src/Taxonomies/Semester.php:378
+msgid ""
+"From this date (inclusive), this semester may be selected as the public "
+"bookable semester. When several semesters are open, the latest open-for-"
+"booking date wins."
+msgstr ""
+"À partir de cette date (incluse), cette session peut être sélectionnée comme "
+"session ouverte aux réservations publiques. Lorsque plusieurs sessions sont "
+"ouvertes, la date d'ouverture aux réservations la plus récente prévaut."
+
+#: src/Taxonomies/Semester.php:292 src/Taxonomies/Semester.php:386
+msgid ""
+"Optional time of day uses your site timezone. Leave the time empty to open "
+"booking at the start of the chosen day."
+msgstr ""
+"L'heure facultative utilise le fuseau horaire du site. Laissez l'heure vide "
+"pour ouvrir les réservations au début de la journée choisie."
+
+#: src/Taxonomies/Semester.php:301 src/Taxonomies/Semester.php:397
+msgid "Term start date (optional)"
+msgstr "Date de début de la session (facultatif)"
+
+#: src/Taxonomies/Semester.php:307 src/Taxonomies/Semester.php:406
+msgid ""
+"Calendar start of this term. Together with the end date, this drives Course "
+"List upcoming, running, and past grouping, and it feeds archive heroes and "
+"week labels. When Open for booking is empty, booking opens on this date "
+"instead. Schedule rows only store weekday and time, so Lektivo cannot infer "
+"this range from schedules alone."
+msgstr ""
+"Début dans le calendrier de cette session. Avec la date de fin, elle "
+"détermine le regroupement À venir, En cours et Passés dans la liste des "
+"cours, et alimente les héros d'archive et les étiquettes de semaine. Si le "
+"champ Ouvert aux réservations est vide, les réservations s'ouvrent à cette "
+"date. Les lignes d'horaire ne conservent que le jour et l'heure, Lektivo ne "
+"peut donc pas déduire cette plage uniquement à partir des horaires."
+
+#: src/Taxonomies/Semester.php:316 src/Taxonomies/Semester.php:417
+msgid "Term end date (optional)"
+msgstr "Date de fin de la session (facultatif)"
+
+#: src/Taxonomies/Semester.php:322 src/Taxonomies/Semester.php:426
+msgid ""
+"Calendar end of this term. After this date, linked courses appear in the "
+"past lifecycle section when grouping is enabled. Also used for archive "
+"heroes and week labels."
+msgstr ""
+"Fin dans le calendrier de cette session. Après cette date, les cours "
+"associés apparaissent dans la section du cycle de vie passé lorsque le "
+"regroupement est actif. Elle est également utilisée dans les héros d'archive"
+" et les étiquettes de semaine."
+
+#: src/Taxonomies/Semester.php:336 src/Taxonomies/Semester.php:447
+msgid ""
+"Optional notice shown at the top of the Courses page for this term. Example:"
+" Autumn break week 44, no classes."
+msgstr ""
+"Avis facultatif en haut de la page des cours de cette session. Exemple : "
+"vacances d'automne semaine 44, pas de cours."
+
+#: src/Taxonomies/Semester.php:565
+msgid "Start date"
+msgstr "Date de début"
+
+#: src/Taxonomies/Semester.php:566
+msgid "End date"
+msgstr "Date de fin"
+
+#: src/Taxonomies/Semester.php:567
+msgid "Status"
+msgstr "État"
+
+#: src/Taxonomies/Semester.php:611
+msgid ""
+"Term start and end dates control Course List upcoming, running, and past "
+"grouping as well as archive date labels. Open for booking controls when a "
+"term becomes the public default."
+msgstr ""
+"Les dates de début et de fin de session déterminent le regroupement À venir, "
+"En cours et Passés dans la liste des cours ainsi que les libellés de date "
+"dans les archives. Le champ Ouvert aux réservations détermine quand une "
+"session devient la session publique par défaut."
+
+#: src/Taxonomies/Semester.php:628
+msgid ""
+"The term end date is before the start date. Your dates were saved, but "
+"Course List lifecycle grouping may not match what you expect until the range"
+" is corrected."
+msgstr ""
+"La date de fin de la session est antérieure à la date de début. Les dates "
+"ont été enregistrées, mais le regroupement par cycle de vie de la liste des "
+"cours peut ne pas correspondre à ce qui est attendu tant que l'intervalle "
+"n'a pas été corrigé."
+
+#: src/Taxonomies/Semester.php:633
+msgid ""
+"Only one of the term start or end dates is set. Your date was saved, but "
+"lifecycle grouping works best with both bounds; courses may stay in upcoming"
+" or unknown sections until the range is complete."
+msgstr ""
+"Seule la date de début ou la date de fin de session est renseignée. La date "
+"a été enregistrée, mais le regroupement par cycle de vie fonctionne mieux "
+"avec les deux bornes ; les cours peuvent rester dans les sections à venir ou "
+"indéterminées jusqu'à ce que la plage soit complète."
+
+#: src/Taxonomies/Semester.php:654 src/Taxonomies/Semester.php:659
+#: src/Taxonomies/Semester.php:671 src/Taxonomies/Semester.php:676
+msgid "—"
+msgstr "—"
+
+#: src/Taxonomies/Style.php:39
+msgid "Course Styles"
+msgstr "Styles de cours"
+
+#: src/Taxonomies/Style.php:40
+msgid "Course Style"
+msgstr "Style de cours"
+
+#: src/Taxonomies/Style.php:41
+msgid "Search Styles"
+msgstr "Rechercher des styles"
+
+#: src/Taxonomies/Style.php:42 src/blocks/course-list/edit.js:105
+msgid "All Styles"
+msgstr "Tous les styles"
+
+#: src/Taxonomies/Style.php:43
+msgid "Edit Style"
+msgstr "Modifier le style"
+
+#: src/Taxonomies/Style.php:44
+msgid "Update Style"
+msgstr "Actualiser le style"
+
+#: src/Taxonomies/Style.php:45
+msgid "Add New Style"
+msgstr "Ajouter un style"
+
+#: src/Taxonomies/Style.php:46
+msgid "New Style Name"
+msgstr "Nom du nouveau style"
+
+#: src/Taxonomies/Style.php:47
+msgid "No styles found."
+msgstr "Aucun style n'a été trouvé."
+
+#: src/Taxonomies/Style.php:48
+msgid "Styles"
+msgstr "Styles"
+
+#: templates/single-lektivo_course.php:146
+msgid "Day"
+msgstr "Jour"
+
+#: templates/single-lektivo_course.php:150
+msgid "Time"
+msgstr "Heure"
+
+#: templates/single-lektivo_course.php:158
+#: templates/single-lektivo_course.php:187
+msgid "Sessions"
+msgstr "Séances"
+
+#: templates/single-lektivo_course.php:172
+#: templates/single-lektivo_course.php:204
+#: templates/single-lektivo_schedule.php:104
+msgid "Book Now"
+msgstr "Réserver maintenant"
+
+#: templates/single-lektivo_location.php:74
+msgid "Map"
+msgstr "Carte"
+
+#: src/blocks/course-filters/edit.js:25
+msgid "Filters"
+msgstr "Filtres"
+
+#: src/blocks/course-filters/edit.js:27
+msgid "Show term filter"
+msgstr "Afficher le filtre de session"
+
+#: src/blocks/course-filters/edit.js:28
+msgid ""
+"Adds a semester (term) dropdown that filters courses via schedule links."
+msgstr ""
+"Ajoute un menu déroulant de sessions qui filtre les cours via les liens "
+"d'horaires."
+
+#: src/blocks/course-filters/edit.js:45
+msgid ""
+"Professional archive filters update the course list via URL parameters on "
+"the frontend."
+msgstr ""
+"Les filtres d'archivage professionnels mettent à jour la liste des cours à "
+"l'aide de paramètres d'URL sur le site."
+
+#: src/blocks/course-list/edit.js:114
+msgid "Current term (auto)"
+msgstr "Session actuelle (auto)"
+
+#: src/blocks/course-list/edit.js:118
+msgid "All terms"
+msgstr "Toutes les sessions"
+
+#: src/blocks/course-list/edit.js:132 src/blocks/instructor-grid/edit.js:42
+#: src/blocks/location-map/edit.js:43
+#: src/js/schedule-viewer-pro-controls.js:46
+msgid "Layout"
+msgstr "Design"
+
+#: src/blocks/course-list/edit.js:134 src/blocks/instructor-grid/edit.js:44
+#: src/blocks/location-map/edit.js:45
+msgid "Columns"
+msgstr "Colonnes"
+
+#: src/blocks/course-list/edit.js:143 src/blocks/instructor-grid/edit.js:53
+#: src/blocks/location-map/edit.js:54
+msgid "Posts per page"
+msgstr "Entrées par page"
+
+#: src/blocks/course-list/edit.js:152 src/blocks/instructor-grid/edit.js:62
+#: src/blocks/location-map/edit.js:63
+msgid "Display"
+msgstr "Visualisation"
+
+#: src/blocks/course-list/edit.js:154 src/blocks/instructor-grid/edit.js:64
+#: src/blocks/location-map/edit.js:65
+msgid "Show image"
+msgstr "Afficher l'image"
+
+#: src/blocks/course-list/edit.js:161
+msgid "Show excerpt"
+msgstr "Afficher l'extrait"
+
+#: src/blocks/course-list/edit.js:168
+msgid "Show difficulty"
+msgstr "Afficher la difficulté"
+
+#: src/blocks/course-list/edit.js:175
+msgid "Show style"
+msgstr "Afficher le style"
+
+#: src/blocks/course-list/edit.js:182
+msgid "Show pricing"
+msgstr "Afficher les prix"
+
+#: src/blocks/course-list/edit.js:190
+msgid "Lifecycle"
+msgstr "Cycle de vie"
+
+#: src/blocks/course-list/edit.js:194
+msgid "Group by upcoming, running, and past"
+msgstr "Grouper par à venir, en cours et passés"
+
+#: src/blocks/course-list/edit.js:198
+msgid ""
+"When enabled, courses are grouped under Upcoming courses, Running now, and "
+"optionally Past courses headings."
+msgstr ""
+"Lorsque vous l'activez, les cours sont regroupés sous les rubriques "
+"Prochains cours, En cours et, éventuellement, Cours passés."
+
+#: src/blocks/course-list/edit.js:209
+msgid "Lifecycle filter"
+msgstr "Filtre de cycle de vie"
+
+#: src/blocks/course-list/edit.js:213
+msgid "All courses"
+msgstr "Tous les cours"
+
+#: src/blocks/course-list/edit.js:217
+msgid "Upcoming only"
+msgstr "À venir uniquement"
+
+#: src/blocks/course-list/edit.js:221
+msgid "Running now only"
+msgstr "En cours uniquement"
+
+#: src/blocks/course-list/edit.js:225
+msgid "Past only"
+msgstr "Passés uniquement"
+
+#: src/blocks/course-list/edit.js:236
+msgid "Show past courses section"
+msgstr "Afficher la section des cours passés"
+
+#: src/blocks/course-list/edit.js:247
+msgid "Booking button"
+msgstr "Bouton de réservation"
+
+#: src/blocks/course-list/edit.js:251
+msgid "Always when a booking URL is set"
+msgstr "Toujours lorsqu'il y a une URL de réservation"
+
+#: src/blocks/course-list/edit.js:258
+msgid "Only on upcoming courses"
+msgstr "Uniquement dans les cours à venir"
+
+#: src/blocks/course-list/edit.js:270
+msgid "Filter"
+msgstr "Filtrer"
+
+#: src/blocks/course-list/edit.js:273
+msgid ""
+"Current term follows the active bookable semester (open-for-booking date, "
+"with calendar fallback), matching the Schedule Viewer. Choose All terms to "
+"list every published course, or lock the list to one semester."
+msgstr ""
+"La session actuelle suit la session réservable active (date d'ouverture aux "
+"réservations, avec repli sur le calendrier), comme la visionneuse "
+"d'horaires. Choisissez Toutes les sessions pour afficher tous les cours "
+"publiés, ou verrouillez la liste sur une session."
+
+#: src/blocks/course-list/edit.js:316 src/blocks/instructor-grid/edit.js:92
+#: src/blocks/location-map/edit.js:100
+msgid "Order"
+msgstr "Ordre"
+
+#: src/blocks/course-list/edit.js:318 src/blocks/instructor-grid/edit.js:94
+#: src/blocks/location-map/edit.js:102
+msgid "Order by"
+msgstr "Trier par"
+
+#: src/blocks/course-list/edit.js:322 src/blocks/instructor-grid/edit.js:98
+#: src/blocks/location-map/edit.js:106
+msgid "Title"
+msgstr "Titre"
+
+#: src/blocks/course-list/edit.js:326 src/blocks/instructor-grid/edit.js:102
+#: src/blocks/location-map/edit.js:110
+msgid "Date"
+msgstr "Date"
+
+#: src/blocks/instructor-grid/edit.js:71
+msgid "Show role"
+msgstr "Afficher le rôle"
+
+#: src/blocks/instructor-grid/edit.js:78
+msgid "Show specialties"
+msgstr "Afficher les spécialités"
+
+#: src/blocks/instructor-grid/edit.js:85
+msgid "Show email"
+msgstr "Afficher le courriel"
+
+#: src/blocks/location-map/edit.js:72
+msgid "Show address"
+msgstr "Afficher l'adresse"
+
+#: src/blocks/location-map/edit.js:79
+msgid "Show city"
+msgstr "Afficher la ville"
+
+#: src/blocks/location-map/edit.js:86
+msgid "Show rooms"
+msgstr "Afficher les salles"
+
+#: src/blocks/location-map/edit.js:93
+msgid "Show map link"
+msgstr "Afficher le lien vers la carte"
+
+#: src/blocks/schedule-viewer/edit.js:39
+msgid "Current semester (auto)"
+msgstr "Session actuelle (auto)"
+
+#: src/blocks/schedule-viewer/edit.js:52
+msgid ""
+"Weekly class schedule for the selected semester, listed by day and time."
+msgstr ""
+"Horaire hebdomadaire des cours pour la session sélectionnée, classé par jour "
+"et par heure."
+
+#: src/blocks/schedule-viewer/edit.js:63
+msgid ""
+"Leave on Current semester to follow the active bookable term (open-for-"
+"booking date, with calendar fallback). Choose a specific semester to lock "
+"the embed."
+msgstr ""
+"Laissez Session actuelle pour suivre la session réservable active (date "
+"d'ouverture aux réservations, avec repli sur le calendrier). Choisissez une "
+"session précise pour verrouiller l'intégration."
+
+#: src/blocks/schedule-viewer/edit.js:79
+msgid "Schedule Viewer"
+msgstr "Visualiseur d'horaires"
+
+#: src/js/schedule-viewer-pro-controls.js:44
+msgid "Timetable"
+msgstr "Horaires"
+
+#: src/js/schedule-viewer-pro-controls.js:47
+msgid ""
+"Responsive shows the timetable grid on large screens and day cards on "
+"phones. Compact list keeps the day cards on every screen size — useful on a "
+"front page."
+msgstr ""
+"Le mode adaptatif affiche la grille de l'emploi du temps sur les grands "
+"écrans et les cartes par jour sur les appareils mobiles. La liste compacte "
+"conserve les cartes par jour sur toutes les tailles d'écran : c'est utile "
+"sur la page d'accueil."
+
+#: src/js/schedule-viewer-pro-controls.js:54
+msgid "Responsive (grid on large screens)"
+msgstr "Adaptable (grille sur les grands écrans)"
+
+#: src/js/schedule-viewer-pro-controls.js:61
+msgid "Compact list (all screen sizes)"
+msgstr "Liste compacte (toutes les tailles d'écran)"
+
+#: src/js/schedule-viewer-pro-controls.js:77
+msgid "Show filters"
+msgstr "Afficher les filtres"
+
+#: src/js/schedule-viewer-pro-controls.js:78
+msgid ""
+"Show the archive filter form above the schedule. Turn off for a front-page "
+"embed without filters."
+msgstr ""
+"Affiche le formulaire de filtres d'archives sur l'horaire. Désactivez-le "
+"pour un encart en première page sans filtres."
+
+#: src/blocks/course-filters/block.json
+msgctxt "block title"
+msgid "Course Filters"
+msgstr "Filtres de cours"
+
+#: src/blocks/course-filters/block.json
+msgctxt "block description"
+msgid ""
+"Professional course archive filters: category, difficulty, style, "
+"instructor, and location."
+msgstr ""
+"Filtres professionnels pour l'archive des cours : catégorie, difficulté, "
+"style, instructeur et lieu."
+
+#: src/blocks/course-list/block.json
+msgctxt "block title"
+msgid "Course List"
+msgstr "Liste des cours"
+
+#: src/blocks/course-list/block.json
+msgctxt "block description"
+msgid ""
+"Displays a list of courses for the current term by default, with optional "
+"filtering by category, difficulty, style, semester, or lifecycle (upcoming, "
+"running, past)."
+msgstr ""
+"Affiche par défaut une liste des cours de la session en cours, avec un "
+"filtrage facultatif par catégorie, difficulté, style, session ou cycle de "
+"vie (à venir, en cours, passés)."
+
+#: src/blocks/instructor-grid/block.json
+msgctxt "block title"
+msgid "Instructor Grid"
+msgstr "Grille d'instructeurs"
+
+#: src/blocks/instructor-grid/block.json
+msgctxt "block description"
+msgid ""
+"Displays a grid of instructor cards with photo, name, role, and specialties."
+msgstr ""
+"Affiche une grille de cartes d'instructeurs avec photo, nom, rôle et "
+"spécialités."
+
+#: src/blocks/location-map/block.json
+msgctxt "block title"
+msgid "Location List"
+msgstr "Liste des lieux"
+
+#: src/blocks/location-map/block.json
+msgctxt "block description"
+msgid "Displays locations with address details and links to maps."
+msgstr ""
+"Affiche les lieux avec les données d'adresse et les liens vers les cartes."
+
+#: src/blocks/schedule-viewer/block.json
+msgctxt "block title"
+msgid "Schedule Viewer"
+msgstr "Visualiseur d'horaires"
+
+#: src/blocks/schedule-viewer/block.json
+msgctxt "block description"
+msgid "Weekly class schedule for a semester, listed by day and time."
+msgstr ""
+"Horaire hebdomadaire des cours d'une session, classé par jour et par heure."

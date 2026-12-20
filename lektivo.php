@@ -3,7 +3,7 @@
  * Plugin Name:       Lektivo
  * Plugin URI:        https://jugasit.com/lektivo
  * Description:       Manage courses, instructors, locations, and schedules with Gutenberg blocks. Booking stays with your external provider.
- * Version:           1.3.3
+ * Version:           1.4.0
  * Requires at least: 7.0
  * Requires PHP:      8.3
  * Author:            Jugas IT

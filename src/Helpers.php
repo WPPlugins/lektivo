@@ -213,14 +213,168 @@ class Helpers {
 	}
 
 	/**
-	 * Decodes the JSON-encoded pricing tiers for a course post.
+	 * Decodes the JSON-encoded pricing tiers for a course or schedule post.
+	 *
+	 * When a schedule ID is passed, reads schedule meta and falls back to the
+	 * linked course. When a course ID is passed with a schedule context, prefers
+	 * that schedule's values with course fallback.
 	 *
 	 * @since 0.1.0
-	 * @param int $post_id The course post ID.
+	 * @param int $post_id       Course or schedule post ID (course when using fallback context).
+	 * @param int $schedule_id   Preferred schedule (0 = infer from post type or course meta only).
 	 * @return array<int, array{label: string, price: string}>
 	 */
-	public static function get_pricing_tiers( int $post_id ): array {
-		$raw = (string) get_post_meta( $post_id, '_lektivo_course_pricing', true );
+	public static function get_pricing_tiers( int $post_id, int $schedule_id = 0 ): array {
+		if ( $schedule_id > 0 ) {
+			return self::decode_pricing_tiers_with_course_fallback( $schedule_id );
+		}
+
+		$post = get_post( $post_id );
+		if ( $post instanceof \WP_Post && 'lektivo_schedule' === $post->post_type ) {
+			return self::decode_pricing_tiers_with_course_fallback( $post_id );
+		}
+
+		return self::decode_pricing_json( (string) get_post_meta( $post_id, '_lektivo_course_pricing', true ) );
+	}
+
+	/**
+	 * Effective session count for display: schedule value, then course fallback.
+	 *
+	 * @since 1.4.0
+	 * @param int $course_id   Course post ID.
+	 * @param int $schedule_id Schedule post ID (0 = course meta only).
+	 * @return int
+	 */
+	public static function get_sessions_count( int $course_id, int $schedule_id = 0 ): int {
+		if ( $schedule_id > 0 ) {
+			$sessions = (int) get_post_meta( $schedule_id, '_lektivo_schedule_sessions_count', true );
+			if ( $sessions > 0 ) {
+				return $sessions;
+			}
+		}
+
+		return (int) get_post_meta( $course_id, '_lektivo_course_sessions_count', true );
+	}
+
+	/**
+	 * Effective duration text: schedule value, then course fallback.
+	 *
+	 * @since 1.4.0
+	 * @param int $course_id   Course post ID.
+	 * @param int $schedule_id Schedule post ID (0 = course meta only).
+	 * @return string
+	 */
+	public static function get_duration( int $course_id, int $schedule_id = 0 ): string {
+		if ( $schedule_id > 0 ) {
+			$duration = (string) get_post_meta( $schedule_id, '_lektivo_schedule_duration', true );
+			if ( '' !== $duration ) {
+				return $duration;
+			}
+		}
+
+		return (string) get_post_meta( $course_id, '_lektivo_course_duration', true );
+	}
+
+	/**
+	 * Whether published schedules resolve to different sessions, duration, or pricing.
+	 *
+	 * Compares effective values (schedule meta with course fallback). Used to decide
+	 * whether the single course template shows one shared block or per-schedule sections.
+	 *
+	 * @since 1.4.0
+	 * @param int                 $course_id      Course post ID.
+	 * @param array<int, WP_Post> $schedule_posts Published schedule posts for the course.
+	 * @return bool True when at least two schedules differ after fallback resolution.
+	 */
+	public static function course_schedules_differ_in_session_pricing( int $course_id, array $schedule_posts ): bool {
+		$signatures = array();
+
+		foreach ( $schedule_posts as $schedule_post ) {
+			if ( ! $schedule_post instanceof \WP_Post ) {
+				continue;
+			}
+			$signatures[] = self::resolved_session_pricing_signature(
+				$course_id,
+				(int) $schedule_post->ID
+			);
+		}
+
+		if ( count( $signatures ) < 2 ) {
+			return false;
+		}
+
+		return count( array_unique( $signatures, SORT_REGULAR ) ) > 1;
+	}
+
+	/**
+	 * Builds a comparable signature for resolved session, duration, and pricing.
+	 *
+	 * @since 1.4.0
+	 * @param int $course_id   Course post ID.
+	 * @param int $schedule_id Schedule post ID.
+	 * @return string
+	 */
+	private static function resolved_session_pricing_signature( int $course_id, int $schedule_id ): string {
+		$sessions = self::get_sessions_count( $course_id, $schedule_id );
+		$duration = self::get_duration( $course_id, $schedule_id );
+		$tiers    = self::get_pricing_tiers( $course_id, $schedule_id );
+
+		return (string) $sessions . "\0" . $duration . "\0" . self::pricing_tiers_signature( $tiers );
+	}
+
+	/**
+	 * Normalizes pricing tiers for stable comparison.
+	 *
+	 * @since 1.4.0
+	 * @param array<int, array{label: string, price: string}> $tiers Pricing tiers.
+	 * @return string
+	 */
+	private static function pricing_tiers_signature( array $tiers ): string {
+		if ( empty( $tiers ) ) {
+			return '';
+		}
+
+		$normalized = array();
+		foreach ( $tiers as $tier ) {
+			$normalized[] = array(
+				'label' => (string) ( $tier['label'] ?? '' ),
+				'price' => (string) ( $tier['price'] ?? '' ),
+			);
+		}
+
+		return (string) wp_json_encode( $normalized );
+	}
+
+	/**
+	 * Reads pricing tiers from a schedule post, then the linked course.
+	 *
+	 * @since 1.4.0
+	 * @param int $schedule_id Schedule post ID.
+	 * @return array<int, array{label: string, price: string}>
+	 */
+	private static function decode_pricing_tiers_with_course_fallback( int $schedule_id ): array {
+		$raw   = (string) get_post_meta( $schedule_id, '_lektivo_schedule_pricing', true );
+		$tiers = self::decode_pricing_json( $raw );
+		if ( ! empty( $tiers ) ) {
+			return $tiers;
+		}
+
+		$course_id = (int) get_post_meta( $schedule_id, '_lektivo_schedule_course_id', true );
+		if ( $course_id <= 0 ) {
+			return array();
+		}
+
+		return self::decode_pricing_json( (string) get_post_meta( $course_id, '_lektivo_course_pricing', true ) );
+	}
+
+	/**
+	 * Decodes stored JSON pricing tiers into a normalized array.
+	 *
+	 * @since 1.4.0
+	 * @param string $raw JSON-encoded tiers.
+	 * @return array<int, array{label: string, price: string}>
+	 */
+	private static function decode_pricing_json( string $raw ): array {
 		if ( '' === $raw ) {
 			return array();
 		}
@@ -302,11 +456,206 @@ class Helpers {
 	}
 
 	/**
+	 * Parses stored open-for-booking term meta to a site-timezone instant.
+	 *
+	 * Date-only values (`YYYY-MM-DD`) mean 00:00 on that calendar day.
+	 *
+	 * @since 1.4.0
+	 * @param string $stored Raw meta value.
+	 * @return \DateTimeImmutable|null Null when unset or invalid.
+	 */
+	public static function booking_opens_instant( string $stored ): ?\DateTimeImmutable {
+		$stored = sanitize_text_field( $stored );
+		if ( '' === $stored ) {
+			return null;
+		}
+
+		$timezone = wp_timezone();
+
+		if ( preg_match( '/^\d{4}-\d{2}-\d{2}$/', $stored ) ) {
+			$instant = \DateTimeImmutable::createFromFormat( 'Y-m-d H:i:s', $stored . ' 00:00:00', $timezone );
+			return false !== $instant ? $instant : null;
+		}
+
+		if ( preg_match( '/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/', $stored ) ) {
+			$instant = \DateTimeImmutable::createFromFormat( 'Y-m-d H:i', $stored, $timezone );
+			return false !== $instant ? $instant : null;
+		}
+
+		return null;
+	}
+
+	/**
+	 * Splits stored booking-opens meta into HTML date and time field values.
+	 *
+	 * @since 1.4.0
+	 * @param string $stored Raw meta value.
+	 * @return array{date: string, time: string}
+	 */
+	public static function split_booking_opens_stored( string $stored ): array {
+		if ( preg_match( '/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})$/', $stored, $matches ) ) {
+			return array(
+				'date' => $matches[1],
+				'time' => $matches[2],
+			);
+		}
+
+		if ( preg_match( '/^\d{4}-\d{2}-\d{2}$/', $stored ) ) {
+			return array(
+				'date' => $stored,
+				'time' => '',
+			);
+		}
+
+		return array(
+			'date' => '',
+			'time' => '',
+		);
+	}
+
+	/**
+	 * Returns the effective site-local instant for booking switch-over checks.
+	 *
+	 * Uses {@see lektivo_current_now} when set (`YYYY-MM-DD` or `YYYY-MM-DD HH:MM`).
+	 * When only {@see lektivo_current_date} is pinned, treats the moment as the end
+	 * of that calendar day so date-only open dates stay open for the whole day.
+	 *
+	 * @since 1.4.0
+	 * @return \DateTimeImmutable
+	 */
+	public static function current_site_datetime(): \DateTimeImmutable {
+		$timezone = wp_timezone();
+
+		/**
+		 * Filters the current date-time used for semester booking switch-over.
+		 *
+		 * @since 1.4.0
+		 * @param string|null $now Site-local `YYYY-MM-DD HH:MM`, `YYYY-MM-DD`, or null for the real clock.
+		 */
+		$filtered_now = apply_filters( 'lektivo_current_now', null );
+		if ( is_string( $filtered_now ) && '' !== $filtered_now ) {
+			if ( preg_match( '/^\d{4}-\d{2}-\d{2}$/', $filtered_now ) ) {
+				$filtered_now .= ' 00:00';
+			}
+
+			$parsed = self::booking_opens_instant( $filtered_now );
+			if ( null !== $parsed ) {
+				return $parsed;
+			}
+		}
+
+		$default_today = wp_date( 'Y-m-d' );
+		/** This filter is documented in Lektivo\Helpers::get_current_semester(). */
+		$pinned_date = (string) apply_filters( 'lektivo_current_date', $default_today );
+		if ( $pinned_date !== $default_today ) {
+			$end_of_day = \DateTimeImmutable::createFromFormat(
+				'Y-m-d H:i:s',
+				$pinned_date . ' 23:59:59',
+				$timezone
+			);
+			if ( false !== $end_of_day ) {
+				return $end_of_day;
+			}
+		}
+
+		return new \DateTimeImmutable( 'now', $timezone );
+	}
+
+	/**
+	 * Reference instant for booking-open comparisons.
+	 *
+	 * Uses {@see lektivo_current_now} when set. When callers pass an explicit
+	 * calendar day (`YYYY-MM-DD`), that day is treated as whole-day context (end
+	 * of day). Otherwise the real site clock applies.
+	 *
+	 * @since 1.4.0
+	 * @param string|null $explicit_calendar_day Optional pinned day from callers.
+	 * @return \DateTimeImmutable
+	 */
+	public static function booking_reference_datetime( ?string $explicit_calendar_day = null ): \DateTimeImmutable {
+		/**
+		 * This filter is documented in Lektivo\Helpers::current_site_datetime().
+		 *
+		 * @var string|null $filtered_now
+		 */
+		$filtered_now = apply_filters( 'lektivo_current_now', null );
+		if ( is_string( $filtered_now ) && '' !== $filtered_now ) {
+			return self::current_site_datetime();
+		}
+
+		if ( null !== $explicit_calendar_day && '' !== $explicit_calendar_day ) {
+			$timezone = wp_timezone();
+			$end      = \DateTimeImmutable::createFromFormat(
+				'Y-m-d H:i:s',
+				$explicit_calendar_day . ' 23:59:59',
+				$timezone
+			);
+			if ( false !== $end ) {
+				return $end;
+			}
+		}
+
+		return self::current_site_datetime();
+	}
+
+	/**
+	 * Whether booking has reached or passed the stored open-for-booking instant.
+	 *
+	 * @since 1.4.0
+	 * @param string                         $stored Raw `_lektivo_semester_booking_opens` value.
+	 * @param \DateTimeImmutable|string|null $reference Optional reference instant or explicit calendar day.
+	 * @return bool
+	 */
+	public static function is_booking_opens_effective( string $stored, \DateTimeImmutable|string|null $reference = null ): bool {
+		$opens = self::booking_opens_instant( $stored );
+		if ( null === $opens ) {
+			return false;
+		}
+
+		if ( $reference instanceof \DateTimeImmutable ) {
+			$moment = $reference;
+		} elseif ( is_string( $reference ) && '' !== $reference ) {
+			$moment = self::booking_reference_datetime( $reference );
+		} else {
+			$moment = self::current_site_datetime();
+		}
+
+		return $opens <= $moment;
+	}
+
+	/**
+	 * Compares two stored booking-opens values by effective instant (newest first).
+	 *
+	 * @since 1.4.0
+	 * @param string $left  Stored meta value.
+	 * @param string $right Stored meta value.
+	 * @return int -1, 0, or 1 like strcmp for the instant ordering.
+	 */
+	public static function compare_booking_opens_stored( string $left, string $right ): int {
+		$left_instant  = self::booking_opens_instant( $left );
+		$right_instant = self::booking_opens_instant( $right );
+
+		if ( null === $left_instant && null === $right_instant ) {
+			return 0;
+		}
+
+		if ( null === $left_instant ) {
+			return -1;
+		}
+
+		if ( null === $right_instant ) {
+			return 1;
+		}
+
+		return $left_instant <=> $right_instant;
+	}
+
+	/**
 	 * Returns data about the public bookable (or nearest) semester.
 	 *
 	 * Selection priority:
-	 *  1. Among semesters with `_lektivo_semester_booking_opens` ≤ today, choose
-	 *     the one with the latest booking-opens date. Equal dates break ties
+	 *  1. Among semesters with `_lektivo_semester_booking_opens` on or before now, choose
+	 *     the one with the latest booking-opens instant. Equal instants break ties
 	 *     by higher `term_id` (most recently created).
 	 *  2. Otherwise fall back to calendar start/end: date-in-range → nearest
 	 *     upcoming → most recent past (legacy behaviour for sites that have
@@ -316,7 +665,7 @@ class Helpers {
 	 * {@see self::get_semester_date_range()}. They may be empty when unset.
 	 *
 	 * @since 0.2.0
-	 * @return array{term_id: int, name: string, start: string, end: string, week_start: int, week_end: int}|null
+	 * @return array{term_id: int, name: string, start: string, end: string, week_start: int, week_end: int, holidays: string}|null
 	 */
 	public static function get_current_semester(): ?array {
 		if ( ! taxonomy_exists( 'lektivo_semester' ) ) {
@@ -363,14 +712,260 @@ class Helpers {
 			$week_end   = (int) gmdate( 'W', (int) strtotime( $range['end'] ) );
 		}
 
+		$term_id = (int) $term->term_id;
+
 		return array(
-			'term_id'    => (int) $term->term_id,
+			'term_id'    => $term_id,
 			'name'       => $term->name,
 			'start'      => $range['start'],
 			'end'        => $range['end'],
 			'week_start' => $week_start,
 			'week_end'   => $week_end,
+			'holidays'   => self::get_semester_holidays( $term_id, $today ),
 		);
+	}
+
+	/**
+	 * Returns holidays/breaks copy for a semester when the term is upcoming or running.
+	 *
+	 * @since 1.4.0
+	 * @param int         $term_id Semester term ID.
+	 * @param string|null $today   Optional YYYY-MM-DD for phase detection.
+	 * @return string Plain text or empty when past, unknown phase, or unset meta.
+	 */
+	public static function get_semester_holidays( int $term_id, ?string $today = null ): string {
+		if ( $term_id <= 0 ) {
+			return '';
+		}
+
+		$phase = CourseLifecycle::get_semester_phase( $term_id, $today );
+		if ( CourseLifecycle::PHASE_UPCOMING !== $phase && CourseLifecycle::PHASE_RUNNING !== $phase ) {
+			return '';
+		}
+
+		$stored = (string) get_term_meta( $term_id, '_lektivo_semester_holidays', true );
+		$stored = trim( $stored );
+		if ( '' === $stored ) {
+			return '';
+		}
+
+		return $stored;
+	}
+
+	/**
+	 * Resolves which semester term IDs may surface holidays for a course list.
+	 *
+	 * @since 1.4.0
+	 * @param int                  $semester_filter Block or archive semester (-1 all, 0 current, >0 fixed).
+	 * @param array<int, \WP_Post> $courses         Courses in the list (for all-terms scope).
+	 * @return array<int, int> Unique term IDs.
+	 */
+	public static function resolve_holidays_term_scope( int $semester_filter, array $courses ): array {
+		if ( $semester_filter > 0 ) {
+			return array( $semester_filter );
+		}
+
+		if ( 0 === $semester_filter ) {
+			$current = self::get_current_semester();
+			if ( null === $current ) {
+				return array();
+			}
+
+			return array( (int) $current['term_id'] );
+		}
+
+		$term_ids = array();
+		foreach ( $courses as $course ) {
+			$course_id = $course instanceof \WP_Post ? (int) $course->ID : (int) $course;
+			if ( $course_id <= 0 ) {
+				continue;
+			}
+
+			foreach ( CourseLifecycle::get_course_semester_term_ids( $course_id ) as $term_id ) {
+				$term_ids[ (int) $term_id ] = (int) $term_id;
+			}
+		}
+
+		ksort( $term_ids );
+
+		return array_values( $term_ids );
+	}
+
+	/**
+	 * Collects semester term IDs linked to courses that match a lifecycle phase and scope.
+	 *
+	 * @since 1.4.0
+	 * @param string               $phase           upcoming or running.
+	 * @param array<int, \WP_Post> $courses         Course posts in the section.
+	 * @param int                  $semester_filter Semester filter from the list (-1, 0, or term ID).
+	 * @return array<int, int>
+	 */
+	public static function collect_semester_term_ids_for_phase( string $phase, array $courses, int $semester_filter ): array {
+		if ( -1 !== $semester_filter ) {
+			$found = array();
+
+			foreach ( self::resolve_holidays_term_scope( $semester_filter, $courses ) as $term_id ) {
+				$term_id = (int) $term_id;
+				if ( CourseLifecycle::get_semester_phase( $term_id ) !== $phase ) {
+					continue;
+				}
+
+				if ( '' === self::get_semester_holidays( $term_id ) ) {
+					continue;
+				}
+
+				$found[ $term_id ] = $term_id;
+			}
+
+			ksort( $found );
+
+			return array_values( $found );
+		}
+
+		$found = array();
+
+		foreach ( $courses as $course ) {
+			$course_id = $course instanceof \WP_Post ? (int) $course->ID : (int) $course;
+			if ( $course_id <= 0 ) {
+				continue;
+			}
+
+			foreach ( CourseLifecycle::get_course_semester_term_ids( $course_id ) as $term_id ) {
+				$term_id = (int) $term_id;
+				if ( CourseLifecycle::get_semester_phase( $term_id ) !== $phase ) {
+					continue;
+				}
+
+				if ( '' === self::get_semester_holidays( $term_id ) ) {
+					continue;
+				}
+
+				$found[ $term_id ] = $term_id;
+			}
+		}
+
+		ksort( $found );
+
+		return array_values( $found );
+	}
+
+	/**
+	 * Renders one holidays/breaks notice block.
+	 *
+	 * @since 1.4.0
+	 * @param string $text      Plain notice body (already vetted via {@see get_semester_holidays()}).
+	 * @param string $term_name Optional semester name when several notices appear together.
+	 * @return string HTML or empty when body is empty.
+	 */
+	public static function render_semester_holidays_notice( string $text, string $term_name = '' ): string {
+		if ( '' === trim( $text ) ) {
+			return '';
+		}
+
+		$html  = '<div class="lektivo-semester-holidays-notice">';
+		$html .= '<h2 class="lektivo-semester-holidays-notice__heading">';
+		$html .= esc_html__( 'Holidays / breaks', 'lektivo' );
+		$html .= '</h2>';
+
+		if ( '' !== $term_name ) {
+			$html .= '<p class="lektivo-semester-holidays-notice__term">';
+			$html .= esc_html( $term_name );
+			$html .= '</p>';
+		}
+
+		$html .= '<div class="lektivo-semester-holidays-notice__body">';
+		$html .= nl2br( esc_html( $text ), false );
+		$html .= '</div>';
+		$html .= '</div>';
+
+		return $html;
+	}
+
+	/**
+	 * Renders holidays notices for the given semester term IDs.
+	 *
+	 * @since 1.4.0
+	 * @param array<int, int> $term_ids Unique semester term IDs (already scoped).
+	 * @return string Combined HTML or empty string.
+	 */
+	public static function render_semester_holidays_notices_for_terms( array $term_ids ): string {
+		$entries = array();
+
+		foreach ( $term_ids as $term_id ) {
+			$term_id = (int) $term_id;
+			$text    = self::get_semester_holidays( $term_id );
+			if ( '' === $text ) {
+				continue;
+			}
+
+			$term = get_term( $term_id, 'lektivo_semester' );
+			$name = ( $term instanceof \WP_Term && ! is_wp_error( $term ) ) ? $term->name : '';
+
+			$entries[] = array(
+				'text' => $text,
+				'name' => $name,
+			);
+		}
+
+		if ( empty( $entries ) ) {
+			return '';
+		}
+
+		$show_names = count( $entries ) > 1;
+		$html       = '';
+
+		foreach ( $entries as $entry ) {
+			$html .= self::render_semester_holidays_notice(
+				$entry['text'],
+				$show_names ? $entry['name'] : ''
+			);
+		}
+
+		return $html;
+	}
+
+	/**
+	 * Renders holidays notices for courses shown at the top of a flat list.
+	 *
+	 * @since 1.4.0
+	 * @param int                  $semester_filter Semester filter (-1, 0, or term ID).
+	 * @param array<int, \WP_Post> $courses         Course posts in the list.
+	 * @return string
+	 */
+	public static function render_course_list_holidays_notices( int $semester_filter, array $courses ): string {
+		$scope = self::resolve_holidays_term_scope( $semester_filter, $courses );
+
+		if ( -1 === $semester_filter ) {
+			$eligible = array();
+			foreach ( $scope as $term_id ) {
+				if ( '' !== self::get_semester_holidays( (int) $term_id ) ) {
+					$eligible[] = (int) $term_id;
+				}
+			}
+
+			return self::render_semester_holidays_notices_for_terms( $eligible );
+		}
+
+		return self::render_semester_holidays_notices_for_terms( $scope );
+	}
+
+	/**
+	 * Renders holidays notices for a grouped lifecycle section.
+	 *
+	 * @since 1.4.0
+	 * @param string               $phase           upcoming or running.
+	 * @param array<int, \WP_Post> $courses         Courses in that section.
+	 * @param int                  $semester_filter Semester filter from the block.
+	 * @return string
+	 */
+	public static function render_grouped_section_holidays_notices( string $phase, array $courses, int $semester_filter ): string {
+		if ( CourseLifecycle::PHASE_PAST === $phase ) {
+			return '';
+		}
+
+		$term_ids = self::collect_semester_term_ids_for_phase( $phase, $courses, $semester_filter );
+
+		return self::render_semester_holidays_notices_for_terms( $term_ids );
 	}
 
 	/**
@@ -421,19 +1016,21 @@ class Helpers {
 	 * @param string               $today Today as YYYY-MM-DD.
 	 * @return \WP_Term|null
 	 */
-	private static function select_semester_by_booking_opens( array $terms, string $today ): ?\WP_Term {
+	private static function select_semester_by_booking_opens( array $terms, string $today ): ?\WP_Term { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed
 		$best_term  = null;
 		$best_opens = '';
+		$now        = self::current_site_datetime();
 
 		foreach ( $terms as $term ) {
-			$opens = (string) get_term_meta( $term->term_id, '_lektivo_semester_booking_opens', true );
-			if ( '' === $opens || $opens > $today ) {
+			$opens   = (string) get_term_meta( $term->term_id, '_lektivo_semester_booking_opens', true );
+			$instant = self::booking_opens_instant( $opens );
+			if ( null === $instant || $instant > $now ) {
 				continue;
 			}
 
-			$is_newer_open = null === $best_term || $opens > $best_opens;
+			$is_newer_open = null === $best_term || self::compare_booking_opens_stored( $opens, $best_opens ) > 0;
 			$is_same_open  = null !== $best_term
-				&& $opens === $best_opens
+				&& 0 === self::compare_booking_opens_stored( $opens, $best_opens )
 				&& (int) $term->term_id > (int) $best_term->term_id;
 
 			if ( $is_newer_open || $is_same_open ) {
@@ -574,15 +1171,24 @@ class Helpers {
 	/**
 	 * Markup appended to links that open in a new tab.
 	 *
-	 * Includes a translated screen-reader cue and a visible indicator (#62).
+	 * Always includes a translated screen-reader cue. The visible ↗ indicator
+	 * (#62) is optional — address-card Directions omit it so themes are not
+	 * forced to restyle a separate blue arrow (#74).
 	 *
 	 * @since 1.3.3
+	 * @since 1.4.0 `$with_visible_icon` for callers that only need the SR cue.
+	 * @param bool $with_visible_icon Whether to append the visible ↗ span.
 	 * @return string Escaped HTML suffix for the link contents.
 	 */
-	public static function new_tab_link_suffix(): string {
-		return '<span class="screen-reader-text"> '
+	public static function new_tab_link_suffix( bool $with_visible_icon = true ): string {
+		$html = '<span class="screen-reader-text"> '
 			. esc_html__( '(opens in a new tab)', 'lektivo' )
-			. '</span>'
-			. '<span class="lektivo-new-tab" aria-hidden="true">&#8599;</span>';
+			. '</span>';
+
+		if ( $with_visible_icon ) {
+			$html .= '<span class="lektivo-new-tab" aria-hidden="true">&#8599;</span>';
+		}
+
+		return $html;
 	}
 }

@@ -78,6 +78,11 @@ class ScheduleMetaBox {
 		$end_time      = (string) get_post_meta( $post->ID, '_lektivo_schedule_end_time', true );
 		$room          = (string) get_post_meta( $post->ID, '_lektivo_schedule_room', true );
 		$booking_url   = (string) get_post_meta( $post->ID, '_lektivo_schedule_booking_url', true );
+		$duration      = (string) get_post_meta( $post->ID, '_lektivo_schedule_duration', true );
+		$sessions      = (int) get_post_meta( $post->ID, '_lektivo_schedule_sessions_count', true );
+		$raw_pricing   = (string) get_post_meta( $post->ID, '_lektivo_schedule_pricing', true );
+		$tiers         = json_decode( '' !== $raw_pricing ? $raw_pricing : '[]', true );
+		$tiers         = is_array( $tiers ) ? $tiers : array();
 
 		$courses     = get_posts(
 			array(
@@ -242,11 +247,72 @@ class ScheduleMetaBox {
 					<p class="description">
 						<?php
 						esc_html_e(
-							'Optional override. Falls back to the course booking URL.',
+							'Overrides the course booking URL for this schedule. Set a distinct URL per term when the same course runs in multiple semesters.',
 							'lektivo'
 						);
 						?>
 					</p>
+				</td>
+			</tr>
+			<tr>
+				<th scope="row">
+					<label for="lektivo_schedule_duration">
+						<?php esc_html_e( 'Duration', 'lektivo' ); ?>
+					</label>
+				</th>
+				<td>
+					<input type="text" id="lektivo_schedule_duration"
+						name="_lektivo_schedule_duration"
+						value="<?php echo esc_attr( $duration ); ?>"
+						class="regular-text"
+						placeholder="55 min">
+				</td>
+			</tr>
+			<tr>
+				<th scope="row">
+					<label for="lektivo_schedule_sessions">
+						<?php esc_html_e( 'Sessions Count', 'lektivo' ); ?>
+					</label>
+				</th>
+				<td>
+					<input type="number" id="lektivo_schedule_sessions"
+						name="_lektivo_schedule_sessions_count"
+						value="<?php echo esc_attr( (string) $sessions ); ?>"
+						min="0" class="small-text">
+				</td>
+			</tr>
+			<tr>
+				<th scope="row">
+					<?php esc_html_e( 'Pricing Tiers', 'lektivo' ); ?>
+				</th>
+				<td>
+					<div id="lektivo-pricing-tiers"
+						data-next-index="<?php echo (int) count( $tiers ); ?>"
+						data-field-prefix="_lektivo_schedule_pricing">
+					<?php foreach ( $tiers as $i => $tier ) : ?>
+						<div class="lektivo-row">
+							<input type="text"
+								name="_lektivo_schedule_pricing[<?php echo (int) $i; ?>][label]"
+								value="<?php echo esc_attr( (string) ( $tier['label'] ?? '' ) ); ?>"
+								placeholder="<?php esc_attr_e( 'Label', 'lektivo' ); ?>"
+								aria-label="<?php esc_attr_e( 'Label', 'lektivo' ); ?>"
+								class="regular-text">
+							<input type="text"
+								name="_lektivo_schedule_pricing[<?php echo (int) $i; ?>][price]"
+								value="<?php echo esc_attr( (string) ( $tier['price'] ?? '' ) ); ?>"
+								placeholder="<?php esc_attr_e( 'Price', 'lektivo' ); ?>"
+								aria-label="<?php esc_attr_e( 'Price', 'lektivo' ); ?>"
+								class="regular-text">
+							<button type="button" class="button lektivo-remove-row">
+								<?php esc_html_e( 'Remove', 'lektivo' ); ?>
+							</button>
+						</div>
+					<?php endforeach; ?>
+					</div>
+					<button type="button" class="button"
+						onclick="lektivoAddTierRow()">
+						<?php esc_html_e( 'Add Tier', 'lektivo' ); ?>
+					</button>
 				</td>
 			</tr>
 		</table>
@@ -312,7 +378,39 @@ class ScheduleMetaBox {
 		$booking_url = isset( $_POST['_lektivo_schedule_booking_url'] )
 			? esc_url_raw( wp_unslash( (string) $_POST['_lektivo_schedule_booking_url'] ) )
 			: '';
+
+		$duration = isset( $_POST['_lektivo_schedule_duration'] )
+			? sanitize_text_field( wp_unslash( (string) $_POST['_lektivo_schedule_duration'] ) )
+			: '';
+
+		$sessions = isset( $_POST['_lektivo_schedule_sessions_count'] )
+			? absint( $_POST['_lektivo_schedule_sessions_count'] )
+			: 0;
+
+		$raw_tiers = isset( $_POST['_lektivo_schedule_pricing'] )
+			&& is_array( $_POST['_lektivo_schedule_pricing'] )
+			? (array) wp_unslash( $_POST['_lektivo_schedule_pricing'] ) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			: array();
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
+
+		$tiers = array();
+		foreach ( $raw_tiers as $raw_tier ) {
+			if ( ! is_array( $raw_tier ) ) {
+				continue;
+			}
+			$label = isset( $raw_tier['label'] )
+				? sanitize_text_field( wp_unslash( (string) $raw_tier['label'] ) )
+				: '';
+			$price = isset( $raw_tier['price'] )
+				? sanitize_text_field( wp_unslash( (string) $raw_tier['price'] ) )
+				: '';
+			if ( '' !== $label || '' !== $price ) {
+				$tiers[] = array(
+					'label' => $label,
+					'price' => $price,
+				);
+			}
+		}
 
 		// Clamp day_of_week to valid range 0–6.
 		$day_of_week = min( 6, max( 0, $day_of_week ) );
@@ -325,5 +423,8 @@ class ScheduleMetaBox {
 		update_post_meta( $post_id, '_lektivo_schedule_end_time', $end_time );
 		update_post_meta( $post_id, '_lektivo_schedule_room', $room );
 		update_post_meta( $post_id, '_lektivo_schedule_booking_url', $booking_url );
+		update_post_meta( $post_id, '_lektivo_schedule_duration', $duration );
+		update_post_meta( $post_id, '_lektivo_schedule_sessions_count', $sessions );
+		update_post_meta( $post_id, '_lektivo_schedule_pricing', wp_json_encode( $tiers ) );
 	}
 }

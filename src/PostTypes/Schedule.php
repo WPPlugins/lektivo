@@ -78,10 +78,11 @@ class Schedule {
 	 */
 	public function register_meta(): void {
 		$integer_fields = array(
-			'_lektivo_schedule_course_id'     => __( 'Links to a Course post.', 'lektivo' ),
-			'_lektivo_schedule_instructor_id' => __( 'Links to an Instructor post.', 'lektivo' ),
-			'_lektivo_schedule_location_id'   => __( 'Links to a Location post.', 'lektivo' ),
-			'_lektivo_schedule_day_of_week'   => __( 'Day of week, 0 = Monday through 6 = Sunday.', 'lektivo' ),
+			'_lektivo_schedule_course_id'      => __( 'Links to a Course post.', 'lektivo' ),
+			'_lektivo_schedule_instructor_id'  => __( 'Links to an Instructor post.', 'lektivo' ),
+			'_lektivo_schedule_location_id'    => __( 'Links to a Location post.', 'lektivo' ),
+			'_lektivo_schedule_day_of_week'    => __( 'Day of week, 0 = Monday through 6 = Sunday.', 'lektivo' ),
+			'_lektivo_schedule_sessions_count' => __( 'Number of sessions for this schedule.', 'lektivo' ),
 		);
 
 		foreach ( $integer_fields as $key => $description ) {
@@ -103,6 +104,8 @@ class Schedule {
 			'_lektivo_schedule_end_time'    => __( 'End time in HH:MM format.', 'lektivo' ),
 			'_lektivo_schedule_booking_url' => __( 'Override booking URL; falls back to the course booking URL.', 'lektivo' ),
 			'_lektivo_schedule_room'        => __( 'Room name at the location.', 'lektivo' ),
+			'_lektivo_schedule_duration'    => __( 'Duration text for this schedule, e.g. "55 min" or "10 weeks".', 'lektivo' ),
+			'_lektivo_schedule_pricing'     => __( 'JSON-encoded pricing tiers (label/price pairs) for this schedule.', 'lektivo' ),
 		);
 
 		foreach ( $string_fields as $key => $description ) {

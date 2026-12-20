@@ -291,6 +291,7 @@ final class Lifecycle {
 		$plugin->register_content_types_now();
 		Migration\LegacyCourseKit::mark_pending();
 		Migration\LegacyCourseKit::maybe_run();
+		Migration\ScheduleFieldsFromCourse::maybe_run();
 		// CPTs are registered in this callback, so flush immediately. Front-end
 		// course URLs must work without waiting for an admin page load.
 		flush_rewrite_rules( false );
@@ -323,6 +324,7 @@ final class Lifecycle {
 		$plugin->register_content_types_now();
 		Migration\LegacyCourseKit::mark_pending();
 		Migration\LegacyCourseKit::maybe_run();
+		Migration\ScheduleFieldsFromCourse::maybe_run();
 		flush_rewrite_rules( false );
 		delete_option( self::OPTION_FLUSH_REWRITE_RULES );
 	}

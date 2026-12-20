@@ -100,7 +100,7 @@ class Shortcodes {
 				'group_by_lifecycle' => 'false',
 				'lifecycle_filter'   => 'all',
 				'booking_policy'     => CourseLifecycle::DEFAULT_BOOKING_POLICY,
-				'show_past_section'  => 'true',
+				'show_past_section'  => 'false',
 			),
 			(array) $atts,
 			'lektivo_course_list'
@@ -122,7 +122,7 @@ class Shortcodes {
 			'groupByLifecycle' => self::to_bool( $atts['group_by_lifecycle'], false ),
 			'lifecycleFilter'  => sanitize_key( $atts['lifecycle_filter'] ),
 			'bookingPolicy'    => sanitize_key( $atts['booking_policy'] ),
-			'showPastSection'  => self::to_bool( $atts['show_past_section'], true ),
+			'showPastSection'  => self::to_bool( $atts['show_past_section'], false ),
 		);
 
 		return $this->render_block_markup( 'lektivo/course-list', $attributes, CourseList::class );

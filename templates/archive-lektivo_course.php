@@ -38,6 +38,11 @@ lektivo_get_header();
 <div class="lektivo-archive lektivo-archive-course">
 	<header class="page-header">
 		<h1 class="page-title"><?php post_type_archive_title(); ?></h1>
+		<?php
+		if ( ! empty( $course_ids ) ) {
+			echo lektivo_render_course_archive_holidays( $course_ids ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside Helpers.
+		}
+		?>
 	</header>
 
 	<?php if ( ! empty( $course_ids ) ) : ?>

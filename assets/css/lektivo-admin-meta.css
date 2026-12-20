@@ -6,13 +6,62 @@
 
 .lektivo-row {
 	display: flex;
+	flex-wrap: wrap;
 	gap: 8px;
 	margin-bottom: 6px;
 	align-items: center;
+	max-width: 100%;
 }
 
 .lektivo-row input {
-	flex: 1;
+	flex: 1 1 auto;
+	min-width: 0;
+	max-width: 100%;
+}
+
+/* Pricing tiers: label/price inputs + Remove; stay inside the meta box. */
+#lektivo-pricing-tiers {
+	box-sizing: border-box;
+	max-width: 100%;
+	width: 100%;
+}
+
+#lektivo-pricing-tiers .lektivo-row {
+	flex-wrap: wrap;
+}
+
+#lektivo-pricing-tiers .lektivo-row input.regular-text {
+	flex: 1 1 9rem;
+	min-width: 0;
+	width: auto;
+	max-width: 100%;
+}
+
+#lektivo-pricing-tiers .lektivo-row input.regular-text:first-of-type {
+	flex: 2 1 11rem;
+}
+
+#lektivo-pricing-tiers .lektivo-row .button {
+	flex: 0 0 auto;
+}
+
+
+@media screen and (max-width: 782px) {
+
+	#lektivo-pricing-tiers .lektivo-row {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	#lektivo-pricing-tiers .lektivo-row input.regular-text,
+	#lektivo-pricing-tiers .lektivo-row input.regular-text:first-of-type {
+		flex: 0 0 auto;
+		width: 100%;
+	}
+
+	#lektivo-pricing-tiers .lektivo-row .button {
+		align-self: flex-start;
+	}
 }
 
 .lektivo-section {

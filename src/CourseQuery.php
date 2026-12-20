@@ -80,13 +80,7 @@ class CourseQuery {
 			);
 		}
 
-		if ( $filters['difficulty'] > 0 ) {
-			$tax_query[] = array(
-				'taxonomy' => 'lektivo_difficulty',
-				'field'    => 'term_id',
-				'terms'    => $filters['difficulty'],
-			);
-		}
+		$difficulty_filter = (int) $filters['difficulty'];
 
 		if ( $filters['style'] > 0 ) {
 			$tax_query[] = array(
@@ -103,7 +97,18 @@ class CourseQuery {
 			$query_args['tax_query'] = $tax_query; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
 		}
 
+		$clauses_filter = null;
+		if ( $difficulty_filter > 0 ) {
+			$query_args['lektivo_difficulty_filter_term'] = $difficulty_filter;
+			$clauses_filter                               = CourseDifficulty::build_posts_clauses_filter( $difficulty_filter );
+			add_filter( 'posts_clauses', $clauses_filter, 10, 2 );
+		}
+
 		$query = new \WP_Query( $query_args );
+
+		if ( null !== $clauses_filter ) {
+			remove_filter( 'posts_clauses', $clauses_filter, 10 );
+		}
 
 		return is_array( $query->posts ) ? $query->posts : array();
 	}
@@ -336,12 +341,7 @@ class CourseQuery {
 	 * @return int
 	 */
 	private static function get_difficulty_sort_order( int $post_id ): int {
-		$terms = get_the_terms( $post_id, 'lektivo_difficulty' );
-		if ( is_array( $terms ) && ! empty( $terms ) ) {
-			return (int) get_term_meta( $terms[0]->term_id, '_lektivo_difficulty_sort_order', true );
-		}
-
-		return 999;
+		return CourseDifficulty::get_from_sort_order( $post_id );
 	}
 
 	/**

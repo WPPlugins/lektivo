@@ -66,6 +66,11 @@
 	 * @param {HTMLElement} container Pricing tiers container.
 	 * @return {number} Index for the new row.
 	 */
+	function pricingFieldPrefix( container ) {
+		const prefix = container.dataset.fieldPrefix;
+		return prefix || '_lektivo_course_pricing';
+	}
+
 	function nextPricingIndex( container ) {
 		const fromDataset = container.dataset.nextIndex;
 		if ( undefined !== fromDataset && '' !== fromDataset ) {
@@ -75,13 +80,20 @@
 			return index;
 		}
 
+		const fieldPrefix = pricingFieldPrefix( container );
+
 		const max = Array.prototype.reduce.call(
-			container.querySelectorAll(
-				'input[name^="_lektivo_course_pricing["]'
-			),
+			container.querySelectorAll( 'input[name^="' + fieldPrefix + '["]' ),
 			function ( acc, input ) {
 				const match = input.name.match(
-					/^_lektivo_course_pricing\[(\d+)\]/
+					new RegExp(
+						'^' +
+							fieldPrefix.replace(
+								/[.*+?^${}()|[\]\\]/g,
+								'\\$&'
+							) +
+							'\\[(\\d+)\\]'
+					)
 				);
 				if ( ! match ) {
 					return acc;
@@ -104,13 +116,16 @@
 			return;
 		}
 		const index = nextPricingIndex( container );
+		const fieldPrefix = pricingFieldPrefix( container );
 		const row = document.createElement( 'div' );
 		row.className = 'lektivo-row';
 		const labelText = escapeAttr( labelPlaceholder() );
 		const priceText = escapeAttr( pricePlaceholder() );
 		row.innerHTML =
 			'<input type="text"' +
-			' name="_lektivo_course_pricing[' +
+			' name="' +
+			fieldPrefix +
+			'[' +
 			index +
 			'][label]"' +
 			' placeholder="' +
@@ -121,7 +136,9 @@
 			'"' +
 			' class="regular-text">' +
 			' <input type="text"' +
-			' name="_lektivo_course_pricing[' +
+			' name="' +
+			fieldPrefix +
+			'[' +
 			index +
 			'][price]"' +
 			' placeholder="' +

@@ -59,11 +59,12 @@ if ( ! function_exists( 'lektivo_get_pricing_tiers' ) ) {
 	 * Returns the decoded pricing tiers array for a course post.
 	 *
 	 * @since 0.1.0
-	 * @param int $post_id Course post ID.
+	 * @param int $post_id     Course or schedule post ID.
+	 * @param int $schedule_id Optional schedule for course-level fallback resolution.
 	 * @return array<int, array{label: string, price: string}>
 	 */
-	function lektivo_get_pricing_tiers( int $post_id ): array {
-		return \Lektivo\Helpers::get_pricing_tiers( $post_id );
+	function lektivo_get_pricing_tiers( int $post_id, int $schedule_id = 0 ): array {
+		return \Lektivo\Helpers::get_pricing_tiers( $post_id, $schedule_id );
 	}
 }
 
@@ -105,7 +106,7 @@ if ( ! function_exists( 'lektivo_get_current_semester' ) ) {
 	 * start/end meta. Display dates may be empty.
 	 *
 	 * @since 0.2.0
-	 * @return array{term_id: int, name: string, start: string, end: string, week_start: int, week_end: int}|null
+	 * @return array{term_id: int, name: string, start: string, end: string, week_start: int, week_end: int, holidays: string}|null
 	 */
 	function lektivo_get_current_semester(): ?array {
 		return \Lektivo\Helpers::get_current_semester();
@@ -137,6 +138,38 @@ if ( ! function_exists( 'lektivo_query_courses' ) ) {
 	 */
 	function lektivo_query_courses( array $filters, array $args = array() ): array {
 		return \Lektivo\CourseQuery::query( $filters, $args );
+	}
+}
+
+if ( ! function_exists( 'lektivo_render_course_archive_holidays' ) ) {
+	/**
+	 * Renders semester holidays/breaks notices for the course archive header area.
+	 *
+	 * @since 1.4.0
+	 * @param array<int, int> $course_ids Course post IDs shown on the archive page.
+	 * @return string Rendered HTML or empty string.
+	 */
+	function lektivo_render_course_archive_holidays( array $course_ids ): string {
+		$courses = array();
+		foreach ( $course_ids as $course_id ) {
+			$course_id = (int) $course_id;
+			if ( $course_id <= 0 ) {
+				continue;
+			}
+
+			$post = get_post( $course_id );
+			if ( $post instanceof \WP_Post ) {
+				$courses[] = $post;
+			}
+		}
+
+		$semester_filter = -1;
+		$active          = \Lektivo\CourseQuery::get_active_filters();
+		if ( (int) ( $active['semester'] ?? 0 ) > 0 ) {
+			$semester_filter = (int) $active['semester'];
+		}
+
+		return \Lektivo\Helpers::render_course_list_holidays_notices( $semester_filter, $courses );
 	}
 }
 

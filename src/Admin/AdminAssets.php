@@ -52,6 +52,7 @@ class AdminAssets {
 		'lektivo_course',
 		'lektivo_instructor',
 		'lektivo_location',
+		'lektivo_schedule',
 	);
 
 	/**

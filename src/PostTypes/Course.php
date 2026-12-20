@@ -101,6 +101,7 @@ class Course {
 		$integer_fields = array(
 			'_lektivo_course_sessions_count'   => __( 'Number of sessions in the course.', 'lektivo' ),
 			'_lektivo_course_max_participants' => __( 'Maximum number of participants.', 'lektivo' ),
+			'_lektivo_course_difficulty_to'    => __( 'Optional upper difficulty level (term ID); 0 means single level.', 'lektivo' ),
 		);
 
 		foreach ( $integer_fields as $key => $description ) {

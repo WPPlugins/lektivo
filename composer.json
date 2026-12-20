@@ -3,44 +3,9 @@
 	"description": "WordPress plugin for managing courses, instructors, locations, and schedules.",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",
-	"repositories": [
-		{
-			"type": "package",
-			"package": {
-				"name": "freemius/wordpress-sdk",
-				"version": "2.13.5",
-				"type": "library",
-				"dist": {
-					"url": "tools/freemius/wordpress-sdk-2.13.5.zip",
-					"type": "zip",
-					"shasum": "88058a3b0571cdb99cf53f01f88b5223f1d65c4f"
-				},
-				"require": {
-					"php": ">=5.6"
-				},
-				"autoload": {
-					"files": [
-						"start.php"
-					]
-				},
-				"license": "GPL-3.0-only",
-				"description": "Freemius WordPress SDK",
-				"homepage": "https://freemius.com",
-				"keywords": [
-					"freemius",
-					"plugin",
-					"sdk",
-					"theme",
-					"wordpress",
-					"wordpress-plugin",
-					"wordpress-theme"
-				]
-			}
-		}
-	],
 	"require": {
 		"php": ">=8.3",
-		"freemius/wordpress-sdk": "^2.13"
+		"freemius/wordpress-sdk": "2.13.5"
 	},
 	"require-dev": {
 		"phpunit/phpunit": "^10",
@@ -69,13 +34,19 @@
 			"@test:release"
 		],
 		"test:phpunit": "phpunit",
-		"test:release": "bash tests/bin/test-release-script.sh",
+		"test:release": [
+			"bash tests/bin/test-release-script.sh",
+			"bash tests/bin/test-notify-slack-release.sh"
+		],
 		"i18n:pot": "wp i18n make-pot . i18n/lektivo.pot --domain=lektivo --slug=lektivo --exclude=vendor,node_modules,tests,build,tools,i18n",
-		"i18n:json": "bash bin/i18n-make-json.sh",
-		"i18n:mo": "msgfmt -o languages/lektivo-sv_SE.mo i18n/lektivo-sv_SE.po && cp i18n/lektivo-sv_SE.po languages/lektivo-sv_SE.po",
+		"i18n:json": "bash bin/i18n-make-json.sh sv_SE languages && bash bin/i18n-make-json.sh de_DE languages && bash bin/i18n-make-json.sh es_ES languages && bash bin/i18n-make-json.sh fr_FR languages",
+		"i18n:mo": "msgfmt -o languages/lektivo-sv_SE.mo i18n/lektivo-sv_SE.po && cp i18n/lektivo-sv_SE.po languages/lektivo-sv_SE.po && msgfmt -o languages/lektivo-de_DE.mo i18n/lektivo-de_DE.po && cp i18n/lektivo-de_DE.po languages/lektivo-de_DE.po && msgfmt -o languages/lektivo-es_ES.mo i18n/lektivo-es_ES.po && cp i18n/lektivo-es_ES.po languages/lektivo-es_ES.po && msgfmt -o languages/lektivo-fr_FR.mo i18n/lektivo-fr_FR.po && cp i18n/lektivo-fr_FR.po languages/lektivo-fr_FR.po",
 		"i18n": [
 			"@i18n:pot",
 			"msgmerge --update --backup=none i18n/lektivo-sv_SE.po i18n/lektivo.pot",
+			"msgmerge --update --backup=none i18n/lektivo-de_DE.po i18n/lektivo.pot",
+			"msgmerge --update --backup=none i18n/lektivo-es_ES.po i18n/lektivo.pot",
+			"msgmerge --update --backup=none i18n/lektivo-fr_FR.po i18n/lektivo.pot",
 			"@i18n:mo",
 			"@i18n:json"
 		]

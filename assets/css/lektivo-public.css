@@ -35,7 +35,13 @@
 	font-weight: 600;
 }
 
-/* ── Pricing tiers ───────────────────────────────────────────────── */
+.lektivo-details dd,
+.lektivo-schedule-details dd {
+	min-width: 0;
+	word-break: break-word;
+}
+
+/* Legacy list markup; single course uses dt/dd in .lektivo-details dl. */
 
 .lektivo-pricing {
 	margin-bottom: 1.5em;
@@ -142,6 +148,97 @@
 	display: inline-block;
 	font-weight: 600;
 	margin-inline-start: 0.2em;
+
+	/* Match link/button text — never a separate accent/blue (#74). */
+	color: currentcolor;
+}
+
+/*
+ * Shared location card shell (map + directions). Surface / type / radius come
+ * from the theme’s `.contact-card` tokens via the shared class on the card
+ * (#74, #76). Contain the media slot so iframes/actions cannot force horizontal
+ * overflow on narrow viewports (#76).
+ */
+.location-map-embed {
+	box-sizing: border-box;
+	max-width: 100%;
+	min-width: 0;
+}
+
+.location-map-embed .location-map-embed__card {
+	box-sizing: border-box;
+	position: relative;
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+}
+
+.location-map-embed .location-map-embed__link {
+	color: inherit;
+	text-decoration: none;
+}
+
+/*
+ * Stretch the venue-name permalink across the card (padding, address,
+ * description). The media slot stays above that layer so the map iframe
+ * and Directions / Apple Maps links keep their own clicks.
+ */
+.location-map-embed .location-map-embed__link::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+}
+
+.location-map-embed .location-map-embed__media {
+	box-sizing: border-box;
+	margin-block-start: 0.75em;
+	max-width: 100%;
+	min-width: 0;
+	overflow-x: clip;
+	position: relative;
+	z-index: 2;
+}
+
+.location-map-embed .location-map-embed__media iframe {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+}
+
+.location-map-embed .location-map-embed__actions {
+	box-sizing: border-box;
+	max-width: 100%;
+	min-width: 0;
+	flex-wrap: wrap;
+}
+
+.location-map-embed .location-map-embed__directions {
+	box-sizing: border-box;
+	max-width: 100%;
+	min-width: 0;
+}
+
+/*
+ * Only the map and the directions links take clicks inside the media slot.
+ * Gaps around those controls fall through to the location link.
+ */
+.location-map-embed .location-map-embed__media,
+.location-map-embed .location-map-embed__media * {
+	pointer-events: none;
+}
+
+.location-map-embed .location-map-embed__media iframe,
+.location-map-embed .location-map-embed__media .location-map-embed__directions,
+.location-map-embed .location-map-embed__media .location-map-embed__directions *,
+.location-map-embed .location-map-embed__media .location-map-embed__apple-maps,
+.location-map-embed .location-map-embed__media .location-map-embed__apple-maps * {
+	pointer-events: auto;
+}
+
+.location-map-embed .lektivo-new-tab {
+	color: currentcolor;
 }
 
 .screen-reader-text:focus {
@@ -198,6 +295,33 @@
 	font-size: var(--wp--preset--font-size--large, 1.35rem);
 	font-weight: 600;
 	line-height: 1.3;
+}
+
+.lektivo-semester-holidays-notice {
+	margin: 0 0 var(--wp--preset--spacing--40, 1.5rem);
+	padding: var(--wp--preset--spacing--30, 1rem) var(--wp--preset--spacing--40, 1.25rem);
+	border: 1px solid color-mix(in srgb, currentcolor 18%, transparent);
+	border-radius: 4px;
+}
+
+.lektivo-semester-holidays-notice__heading {
+	margin: 0 0 0.5rem;
+	font-size: var(--wp--preset--font-size--medium, 1.125rem);
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.lektivo-semester-holidays-notice__term {
+	margin: 0 0 0.35rem;
+	font-size: var(--wp--preset--font-size--small, 0.95rem);
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.lektivo-semester-holidays-notice__body {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--small, 0.95rem);
+	line-height: 1.5;
 }
 
 .lektivo-schedule-viewer__grid-location {
